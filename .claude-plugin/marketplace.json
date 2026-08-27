@@ -1,0 +1,25 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "dmytro-ndp",
+  "description": "Маркетплейс Claude Code з інструментами специфікаційно-керованого життєвого циклу освітнього компонента.",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Dmytro Nochevnov"
+  },
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "edu-spec",
+      "displayName": "Edu.Spec: життєвий цикл освітнього компонента",
+      "source": "./plugins/edu-spec",
+      "description": "16 skill-ів життєвого циклу освітнього компонента — від конституції та специфікації до реалізації лекцій, завдань, засобів оцінювання й навчальних ресурсів, з перевіркою узгодженості та трасуванням джерел.",
+      "author": {
+        "name": "Dmytro Nochevnov"
+      },
+      "category": "education",
+      "tags": ["education", "spec-driven", "lifecycle", "curriculum", "ukrainian"]
+    }
+  ]
+}

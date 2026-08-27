@@ -1,0 +1,9 @@
+{
+  "name": "edu-spec",
+  "version": "1.0.0",
+  "description": "Специфікаційно-керований життєвий цикл освітнього компонента: адаптація GitHub Spec Kit для створення й супроводу силабусів, лекцій, практичних робіт, засобів оцінювання та навчальних ресурсів. Не залежить від CLI specify.",
+  "author": {
+    "name": "Dmytro Nochevnov"
+  },
+  "keywords": ["education", "spec-driven", "lifecycle", "curriculum", "assessment", "speckit"]
+}

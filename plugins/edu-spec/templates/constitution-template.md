@@ -1,0 +1,40 @@
+# [EDUCATIONAL_COMPONENT_NAME] Constitution
+<!-- Engineering-methodological governance; complements but does not replace the approved syllabus/work programme. -->
+
+## Core Principles
+
+### I. Normative Primacy and Source Traceability
+[PRINCIPLE_1_DESCRIPTION]
+<!-- Identify authoritative regulatory, programme, curriculum, institutional, and syllabus sources. Never let this constitution, an epic, or AI output override them. -->
+
+### II. Authorial Pedagogical Vision and Student-Centred Learning
+[PRINCIPLE_2_DESCRIPTION]
+<!-- Record durable choices about structure, teaching, learning, assessment, feedback, and permitted variability while preserving educator judgment and learner agency. -->
+
+### III. Constructive Alignment
+[PRINCIPLE_3_DESCRIPTION]
+<!-- Require traceability among programme and component outcomes, teaching/learning activities, and assessment methods and criteria. -->
+
+### IV. Responsible AI and Proportional Human Oversight
+[PRINCIPLE_4_DESCRIPTION]
+<!-- Define AI-use and integrity rules. Use risk-proportionate oversight and reserve final consequential learner decisions for an authorized human. -->
+
+### V. Lifecycle Traceability and Flow-Forward Change
+[PRINCIPLE_5_DESCRIPTION]
+<!-- Version specs, skills, sources, outputs, and required reviews; register authoritative artifacts; create a new epic for each later significant change. -->
+
+## Educational Component Boundaries
+
+[Define the syllabus/work programme reference, component and programme learning outcomes, teaching/learning/assessment invariants, artifact systems of record, academic-integrity rules, AI integration boundaries, personal-data constraints, and decisions reserved for the educator.]
+
+## Lifecycle Workflow and Quality Gates
+
+[Define required context and approvals for development, delivery, monitoring, review, and update; source-conflict escalation; alignment checks; artifact review; provenance/registry updates; external-system verification; and feedback returning as a later epic.]
+
+## Governance
+<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+
+[The constitution governs engineering-methodological artifacts but remains subordinate to authoritative requirements and the approved syllabus. Amendments require rationale, impact analysis, educator approval, versioning, and review of dependent specs, materials, assessments, integrations, and skills.]
+
+**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
+<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->

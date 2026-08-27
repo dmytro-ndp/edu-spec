@@ -1,0 +1,17 @@
+schema_version: 1
+educational_component:
+  id: "[COMPONENT_ID]"
+  name: "[COMPONENT_NAME]"
+artifacts:
+  - id: "[STABLE_ARTIFACT_ID]"
+    type: "[syllabus|work-programme|guidelines|presentation|assignment|assessment-criteria|control-material|other]"
+    title: "[TITLE]"
+    authoritative_system: "[google-drive|lms|repository|other]"
+    location: "[STABLE_URL_OR_PATH]"
+    version_or_status: "[VERSION_OR_APPROVAL_STATUS]"
+    source_epic: "specs/[###-epic-name]"
+    source_refs: []
+    learning_outcomes: []
+    dependencies: []
+    contains_personal_data: false
+    last_verified: "[YYYY-MM-DD]"
