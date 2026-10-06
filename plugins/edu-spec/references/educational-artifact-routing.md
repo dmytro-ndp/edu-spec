@@ -24,7 +24,7 @@
 | `assignment` | індивідуальне/групове завдання, кейс, набір варіантів | `/edu-spec:implement-assignment` |
 | `assessment` | контроль, рубрика, тест, МКР, ключ | `/edu-spec:implement-assessment` |
 | `learning-resource` | посібник, приклад, handout, каталог ресурсів | `/edu-spec:implement-learning-resource` |
-| `assessment-tooling` | інструмент перевірки поданих робіт (`.claude/skills/check-report-*`) | `/edu-spec:implement-assessment` |
+| `assessment-tooling` | інструмент перевірки поданих робіт (skill `check-report-*` плагіна маркетплейсу курсу для Claude Code і Codex) | `/edu-spec:implement-assessment` |
 
 Маршрутизуй за педагогічною функцією, не за форматом файла. Якщо результат
 поєднує класи, розбий його на окремі задачі й докази.
