@@ -148,7 +148,7 @@ Markdown чи ресурс LMS визначають спосіб зберіга�
 
 | Плагін | Зміст | Докладно |
 |---|---|---|
-| `edu-spec` | 14 skill-ів життєвого циклу освітнього компонента | [README плагіна](plugins/edu-spec/README.md) |
+| `edu-spec` | 16 skill-ів життєвого циклу освітнього компонента | [README плагіна](plugins/edu-spec/README.md) |
 
 ```bash
 claude plugin marketplace add git@github.com:dmytro-ndp/edu-spec.git
