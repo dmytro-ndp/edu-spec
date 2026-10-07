@@ -117,7 +117,7 @@ Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/python/check_prerequisites.py --json 
 - TASKS = FEATURE_DIR/tasks.md
 - CONSTITUTION = `.specify/memory/constitution.md` (if present)
 If `spec.md`, `plan.md`, or `tasks.md` is missing, STOP with a clear, actionable message naming the
-prerequisite command to run (`/edu-spec:define` for a missing spec, `/edu-spec:design` for a missing plan,
+prerequisite command to run (`/edu-spec:define` for a missing spec, `/edu-spec:plan` for a missing plan,
 `/edu-spec:tasks` for missing tasks). Do not produce partial output.
 For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
 

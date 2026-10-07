@@ -6,7 +6,7 @@ def main() -> int:
     parser=argparse.ArgumentParser(); parser.add_argument("--json",action="store_true"); args=parser.parse_args()
     try:
         paths=get_feature_paths()
-        if not paths.impl_plan.is_file(): raise RuntimeError(f"plan.md not found; run {command_name('design',paths.repo_root)} first")
+        if not paths.impl_plan.is_file(): raise RuntimeError(f"plan.md not found; run {command_name('plan',paths.repo_root)} first")
         if not paths.feature_spec.is_file(): raise RuntimeError(f"spec.md not found; run {command_name('define',paths.repo_root)} first")
         template=resolve_template(paths.repo_root,"tasks-template")
     except RuntimeError as exc: print(f"ERROR: {exc}",file=sys.stderr); return 1

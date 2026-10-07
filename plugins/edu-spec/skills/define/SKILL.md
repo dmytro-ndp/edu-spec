@@ -114,7 +114,7 @@ Given that edition description, do this:
      }
      ```
      Write the actual resolved directory path value (for example, `specs/003-user-auth`), not the literal string `SPECIFY_FEATURE_DIRECTORY`.
-     This allows downstream commands (`/edu-spec:design`, `/edu-spec:tasks`, etc.) to locate the feature directory without relying on git branch name conventions.
+     This allows downstream commands (`/edu-spec:plan`, `/edu-spec:tasks`, etc.) to locate the feature directory without relying on git branch name conventions.
 
    **IMPORTANT**:
    - You must only create one feature per `/edu-spec:define` invocation
@@ -197,7 +197,7 @@ Given that edition description, do this:
       
       ## Notes
       
-      - Items marked incomplete require spec updates before `/edu-spec:clarify` or `/edu-spec:design`
+      - Items marked incomplete require spec updates before `/edu-spec:clarify` or `/edu-spec:plan`
       ```
 
    b. **Run Validation Check**: Review the spec against each checklist item:
@@ -292,7 +292,7 @@ Report completion to the user with:
 - `SPECIFY_FEATURE_DIRECTORY` — the feature directory path
 - `SPEC_FILE` — the spec file path
 - Checklist results summary
-- Readiness for the next phase (`/edu-spec:clarify` or `/edu-spec:design`)
+- Readiness for the next phase (`/edu-spec:clarify` or `/edu-spec:plan`)
 
 **NOTE:** Branch creation is handled by the `before_specify` hook (git extension). Spec directory and file creation are always handled by this core command.
 
