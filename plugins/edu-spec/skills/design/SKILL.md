@@ -1,5 +1,5 @@
 ---
-name: "plan"
+name: "design"
 description: "Plan implementation of an educational-component edition and its Educational Needs, including artifact systems of record, traceability, pedagogical alignment, controlled integrations, provenance, and review gates."
 ---
 

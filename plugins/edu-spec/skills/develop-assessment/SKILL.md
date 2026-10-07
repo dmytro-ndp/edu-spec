@@ -1,9 +1,9 @@
 ---
-name: "implement-assessment"
+name: "develop-assessment"
 description: "Створювати або оновлювати засоби оцінювання, рубрики, тести, контрольні роботи та ключі з узгодженням результатів, справедливістю, валідністю, доброчесністю й контрольованим розкриттям."
 ---
 
-# Реалізація засобу оцінювання
+# Розроблення засобу оцінювання
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md), the
 project constitution, applicable IDs in `spec.md`, and the single
@@ -76,7 +76,7 @@ evidence. Publication or an answer key alone never establishes validity or
 
 Окремий клас результату цього skill — **інструмент перевірки поданих робіт**
 (`check-report-*`), яким викладач оцінює звіти. Це не освітній артефакт і не
-потребує власного `/edu-spec:implement-*` виконавця: правила рубрики, доказів
+потребує власного `/edu-spec:develop-*` виконавця: правила рубрики, доказів
 і розкриття однакові, тому такі інструменти створюють і супроводжують за цим
 skill-ом.
 

@@ -7,7 +7,7 @@
 
 **Вхід**: специфікація редакції з `/specs/[###-назва-редакції]/spec.md`
 
-**Note**: This template is filled in by the `/edu-spec:plan` command. See `${CLAUDE_PLUGIN_ROOT}/templates/plan-template.md` for the execution workflow.
+**Note**: This template is filled in by the `/edu-spec:design` command. See `${CLAUDE_PLUGIN_ROOT}/templates/plan-template.md` for the execution workflow.
 
 ## Summary
 
@@ -69,12 +69,12 @@ Also gate on: no conflict with the authoritative syllabus; complete source trace
 
 ```text
 specs/[###-feature]/
-├── plan.md              # This file (/edu-spec:plan command output)
-├── research.md          # Phase 0 output (/edu-spec:plan command)
-├── data-model.md        # Phase 1 output (/edu-spec:plan command)
-├── quickstart.md        # Phase 1 output (/edu-spec:plan command)
-├── contracts/           # Phase 1 output (/edu-spec:plan command)
-└── tasks.md             # Phase 2 output (/edu-spec:tasks command - NOT created by /edu-spec:plan)
+├── plan.md              # This file (/edu-spec:design command output)
+├── research.md          # Phase 0 output (/edu-spec:design command)
+├── data-model.md        # Phase 1 output (/edu-spec:design command)
+├── quickstart.md        # Phase 1 output (/edu-spec:design command)
+├── contracts/           # Phase 1 output (/edu-spec:design command)
+└── tasks.md             # Phase 2 output (/edu-spec:tasks command - NOT created by /edu-spec:design)
 ```
 
 ### Artifacts and implementation (repository root)

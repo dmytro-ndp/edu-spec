@@ -1,9 +1,9 @@
 ---
-name: "implement-lecture"
+name: "develop-lecture"
 description: "Створювати або оновлювати придатний для викладача лекційний комплект: наратив, візуальні форми слайдів, сценарій, нотатки доповідача, прив’язані джерела, таймінг, доступність і візуальну перевірку."
 ---
 
-# Реалізація лекції
+# Розроблення лекції
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md) and the
 project constitution. Use the appropriate presentation/document skill; preserve

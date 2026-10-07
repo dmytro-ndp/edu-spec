@@ -1,5 +1,5 @@
 ---
-name: "taskstoissues"
+name: "issues"
 description: "Convert educational-component lifecycle tasks into actionable, dependency-aware GitHub issues while preserving Educational Need traceability, review gates, and privacy boundaries."
 ---
 

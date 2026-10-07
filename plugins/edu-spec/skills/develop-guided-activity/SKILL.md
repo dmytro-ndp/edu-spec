@@ -1,9 +1,9 @@
 ---
-name: "implement-guided-activity"
+name: "develop-guided-activity"
 description: "Створювати або оновлювати матеріали практичного, семінарського чи лабораторного заняття: рубрикація методичних вказівок ЧДБК, операційний хід виконання, відпрацьований приклад, результати, ресурси, безпека, оцінювання, доступність, вимоги до навчально-методичного видання та докази перевірки."
 ---
 
-# Реалізація керованого навчального заняття
+# Розроблення керованого навчального заняття
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md) and the
 project constitution. Select the explicit mode: practical, seminar or

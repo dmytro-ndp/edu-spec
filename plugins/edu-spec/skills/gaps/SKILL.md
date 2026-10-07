@@ -1,5 +1,5 @@
 ---
-name: "converge"
+name: "gaps"
 description: "Assess implementation or educational artifacts against spec, plan, and tasks, then append remaining work, including missing alignment, review, provenance, registry, and external-system updates."
 ---
 
@@ -80,8 +80,8 @@ educational work, authoritative sources retaining normative precedence), assess 
 state of educational artifacts, determine which вимоги до реалізації, критерії відповідності вимогам, plan decisions, and
 existing tasks are unmet, incomplete, or only partially satisfied, and **append each piece
 of remaining work as a new, traceable task** at the bottom of `tasks.md` so that
-`/edu-spec:implement` can complete it. This command MUST run only after
-`/edu-spec:implement` has run on the current `tasks.md`, and after `/edu-spec:tasks` has produced a complete `tasks.md`.
+`/edu-spec:develop` can complete it. This command MUST run only after
+`/edu-spec:develop` has run on the current `tasks.md`, and after `/edu-spec:tasks` has produced a complete `tasks.md`.
 
 This is **not** a diff tool and does **not** track changes. It assesses present implementation
 state relative to the edition artifacts — no git, no branch comparison, no history. For educational
@@ -96,7 +96,7 @@ work, use read-only evidence from authoritative external systems when available 
 - rewrite, renumber, reorder, or delete any existing task (including tasks from a prior
   Convergence phase);
 - modify, create, or delete any application code — completing the appended tasks is the
-  job of `/edu-spec:implement`.
+  job of `/edu-spec:develop`.
 
 When the implementation already satisfies everything, the command MUST leave `tasks.md`
 **byte-for-byte unchanged** (no empty Convergence header) and report a clean result.
@@ -117,7 +117,7 @@ Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/python/check_prerequisites.py --json 
 - TASKS = FEATURE_DIR/tasks.md
 - CONSTITUTION = `.specify/memory/constitution.md` (if present)
 If `spec.md`, `plan.md`, or `tasks.md` is missing, STOP with a clear, actionable message naming the
-prerequisite command to run (`/edu-spec:specify` for a missing spec, `/edu-spec:plan` for a missing plan,
+prerequisite command to run (`/edu-spec:define` for a missing spec, `/edu-spec:design` for a missing plan,
 `/edu-spec:tasks` for missing tasks). Do not produce partial output.
 For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
 
@@ -173,7 +173,7 @@ For each item in the intent inventory, inspect the current code in scope and pro
 - **`contradicts`**: the code does something that conflicts with stated intent or a
   constitution MUST principle.
 - **`unrequested`**: the code contains work not called for by the spec, plan, or tasks
-  (surfaced for awareness — converge does **not** delete code, it only appends a task to
+  (surfaced for awareness — gaps does **not** delete code, it only appends a task to
   review/justify or remove it).
 
 Each `Finding` records: a stable id, the `source-ref` it traces to, the `gap-type`, a
@@ -248,8 +248,8 @@ Append to the **end** of `tasks.md`, per the append contract:
 ### 8. Provide Next Actions (Handoff)
 
 - On `tasks_appended`: state how many tasks were appended under which phase, and recommend
-  running `/edu-spec:implement` to complete them; note that a follow-up converge
-  run will find fewer or no remaining items.
+  running `/edu-spec:develop` to complete them; note that a follow-up
+  `/edu-spec:gaps` run will find fewer or no remaining items.
 - On `converged`: recommend proceeding to review / opening a PR. No further implement pass
   is needed for this edition's specified scope.
 

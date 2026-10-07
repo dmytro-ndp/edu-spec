@@ -1,9 +1,9 @@
 ---
-name: "implement-course-document"
+name: "develop-course-document"
 description: "Створювати або оновлювати робочу програму, силабус чи нормативний опис освітнього компонента з трасуванням джерел і дотриманням установлених закладом меж затвердження."
 ---
 
-# Реалізація нормативного документа освітнього компонента
+# Розроблення нормативного документа освітнього компонента
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md) and the
 project constitution. Use this skill for a work programme, syllabus, or

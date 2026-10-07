@@ -28,7 +28,7 @@ class FeaturePaths:
 def get_feature_paths() -> FeaturePaths:
     root = find_repo_root()
     configured = os.environ.get("SPECIFY_FEATURE_DIRECTORY", "") or str(_read_json(root / ".specify/feature.json").get("feature_directory", ""))
-    if not configured: raise RuntimeError(f"Feature directory not found. Run {command_name('specify')} or set SPECIFY_FEATURE_DIRECTORY.")
+    if not configured: raise RuntimeError(f"Feature directory not found. Run {command_name('define')} or set SPECIFY_FEATURE_DIRECTORY.")
     feature = Path(configured); feature = (root / feature).resolve() if not feature.is_absolute() else feature.resolve()
     return FeaturePaths(root, os.environ.get("SPECIFY_FEATURE", "") or feature.name, feature, feature / "spec.md", feature / "plan.md", feature / "tasks.md", feature / "research.md", feature / "data-model.md", feature / "quickstart.md", feature / "contracts")
 

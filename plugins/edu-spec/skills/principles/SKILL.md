@@ -1,5 +1,5 @@
 ---
-name: "constitution"
+name: "principles"
 description: "Create or update project governance or an educational component's durable engineering-methodological constitution, keeping templates and dependent artifacts consistent without replacing the syllabus."
 ---
 

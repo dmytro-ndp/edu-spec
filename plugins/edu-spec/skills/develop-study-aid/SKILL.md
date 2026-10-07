@@ -1,33 +1,33 @@
 ---
-name: "implement-assignment"
-description: "Створювати або оновлювати індивідуальні, групові, кейсові чи варіантні завдання з повними інструкціями та доказами справедливості, зіставності, доброчесності й розв’язуваності."
+name: "develop-study-aid"
+description: "Створювати або оновлювати навчальні посібники, роздаткові матеріали, розв’язані приклади, збірники кейсів, ілюстрації та впорядковані каталоги освітніх ресурсів."
 ---
 
-# Реалізація навчального завдання
+# Розроблення навчального ресурсу
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md), the
 project constitution, applicable IDs in `spec.md`, and the single
-`checklists/requirements.md`. Do not invent assessment policy.
+`checklists/requirements.md`. Use this for a reusable explanatory/reference
+resource that is not a lecture, guided activity, assignment, assessment or
+normative course document.
 
 State the outcome level explicitly. **ПРН** are the programme's verbatim
 outcomes; **ДРН** are the constitution's and specification's decomposition and
-must each trace to at least one ПРН. An assignment may target ДРН, but its stated
-alignment must reach ПРН.
+must each trace to at least one ПРН. A resource may be organized around ДРН, but
+its declared alignment must reach ПРН.
 
-Define purpose and outcomes, prerequisites, inputs, task, constraints,
-deliverables, stages, submission/defence, resources, assessment linkage,
-integrity and AI rules, accessibility and adaptations. Provide a worked example
-or template that clarifies method without disclosing the required solution.
+Define users, learning purpose, scope, prerequisites, intended use, alignment
+and accessibility. Provide accurate explanation, appropriate worked examples or
+cases, navigation, terminology and boundaries.
 
-For variants, define equivalence dimensions before generation: outcomes,
-cognitive operations, input scale, decisions, effort, dependencies and scoring
-opportunity. Check every variant for completeness, solvability, required
-uniqueness, no hidden instructions or personal data, and comparable difficulty.
-Equal subtask counts are not evidence of comparability.
+Map claims and non-original media to specific sources; distinguish authoritative,
+recommended, illustrative, inherited and synthetic content. Verify licenses,
+attribution and practical access. Inspect the exact distributed format using the
+relevant artifact skill.
 
-Record evidence for common instructions and every variant or a deterministic
-coverage table. Separate restricted keys from learner-facing material. Missing
-solvability, fairness, source or approval evidence blocks `ready for use`.
+Record criterion-level evidence by page, section, item or asset. Publication or
+technical readability does not establish `ready for use`; missing accuracy,
+source, access, accessibility or authorized-review evidence keeps it incomplete.
 
 ## Артефакт містить лише те, що потрібно його адресатові
 

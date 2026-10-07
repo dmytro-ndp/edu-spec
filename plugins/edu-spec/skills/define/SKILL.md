@@ -1,5 +1,5 @@
 ---
-name: "specify"
+name: "define"
 description: "Create or update a specification for an educational-component edition, organized around Educational Needs, with authoritative-source traceability, learning alignment, AI governance, and human-oversight requirements."
 ---
 
@@ -68,7 +68,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Outline
 
-The text the user typed after `/edu-spec:specify` in the triggering message **is** the edition description. Assume you always have it available in this conversation even if `$ARGUMENTS` appears literally below. Do not ask the user to repeat it unless they provided an empty command.
+The text the user typed after `/edu-spec:define` in the triggering message **is** the edition description. Assume you always have it available in this conversation even if `$ARGUMENTS` appears literally below. Do not ask the user to repeat it unless they provided an empty command.
 
 Given that edition description, do this:
 
@@ -114,10 +114,10 @@ Given that edition description, do this:
      }
      ```
      Write the actual resolved directory path value (for example, `specs/003-user-auth`), not the literal string `SPECIFY_FEATURE_DIRECTORY`.
-     This allows downstream commands (`/edu-spec:plan`, `/edu-spec:tasks`, etc.) to locate the feature directory without relying on git branch name conventions.
+     This allows downstream commands (`/edu-spec:design`, `/edu-spec:tasks`, etc.) to locate the feature directory without relying on git branch name conventions.
 
    **IMPORTANT**:
-   - You must only create one feature per `/edu-spec:specify` invocation
+   - You must only create one feature per `/edu-spec:define` invocation
    - The spec directory name and the git branch name are independent — they may be the same but that is the user's choice
    - The spec directory and file are always created by this command, never by the hook
 
@@ -197,7 +197,7 @@ Given that edition description, do this:
       
       ## Notes
       
-      - Items marked incomplete require spec updates before `/edu-spec:clarify` or `/edu-spec:plan`
+      - Items marked incomplete require spec updates before `/edu-spec:clarify` or `/edu-spec:design`
       ```
 
    b. **Run Validation Check**: Review the spec against each checklist item:
@@ -292,7 +292,7 @@ Report completion to the user with:
 - `SPECIFY_FEATURE_DIRECTORY` — the feature directory path
 - `SPEC_FILE` — the spec file path
 - Checklist results summary
-- Readiness for the next phase (`/edu-spec:clarify` or `/edu-spec:plan`)
+- Readiness for the next phase (`/edu-spec:clarify` or `/edu-spec:design`)
 
 **NOTE:** Branch creation is handled by the `before_specify` hook (git extension). Spec directory and file creation are always handled by this core command.
 
