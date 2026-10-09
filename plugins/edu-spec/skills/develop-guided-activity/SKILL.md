@@ -8,7 +8,7 @@ description: "Створювати або оновлювати матеріал�
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md) and the
 project constitution. Select the explicit mode: practical, seminar or
 laboratory; do not treat them as interchangeable. Read applicable IDs from
-`spec.md` and the single `checklists/requirements.md`.
+`specification.md` and the single `checklists/requirements.md`.
 
 Establish audience, duration, outcomes, prerequisites, organization,
 environment, inputs, expected outputs, assessment relationship, accessibility
@@ -34,7 +34,7 @@ value to guess.
 укладача, переліки прогалин, метатекст про те, як матеріал узгоджено з результатами
 навчання, і розділи «Стан доказу».
 
-Простежуваність, стан, прогалини й докази ведуться в `spec.md`, `checklists/`,
+Простежуваність, стан, прогалини й докази ведуться в `specification.md`, `checklists/`,
 `reviews/`, записах походження та `artifacts/registry.yaml` — не в матеріалі, який
 отримує здобувач освіти або викладач-користувач. Виняток — відомості, яких вимагає
 сама форма документа: бібліографічні посилання, рядок «Джерело:» під таблицею чи

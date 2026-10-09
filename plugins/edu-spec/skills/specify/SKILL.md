@@ -1,5 +1,5 @@
 ---
-name: "define"
+name: "specify"
 description: "Create or update a specification for an educational-component edition, organized around Educational Needs, with authoritative-source traceability, learning alignment, AI governance, and human-oversight requirements."
 ---
 
@@ -68,7 +68,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Outline
 
-The text the user typed after `/edu-spec:define` in the triggering message **is** the edition description. Assume you always have it available in this conversation even if `$ARGUMENTS` appears literally below. Do not ask the user to repeat it unless they provided an empty command.
+The text the user typed after `/edu-spec:specify` in the triggering message **is** the edition description. Assume you always have it available in this conversation even if `$ARGUMENTS` appears literally below. Do not ask the user to repeat it unless they provided an empty command.
 
 Given that edition description, do this:
 
@@ -104,9 +104,9 @@ Given that edition description, do this:
 
    **Create the directory and spec file**:
    - `mkdir -p SPECIFY_FEATURE_DIRECTORY`
-   - Resolve the active `spec-template`: use `.specify/templates/spec-template.md` from the consuming repository if it exists, otherwise `${CLAUDE_PLUGIN_ROOT}/templates/spec-template.md`
-   - Copy the resolved `spec-template` file to `SPECIFY_FEATURE_DIRECTORY/spec.md` as the starting point
-   - Set `SPEC_FILE` to `SPECIFY_FEATURE_DIRECTORY/spec.md`
+   - Resolve the active `specification-template`: use `.specify/templates/specification-template.md` from the consuming repository if it exists, else the legacy `.specify/templates/spec-template.md` if it exists, otherwise `${CLAUDE_PLUGIN_ROOT}/templates/specification-template.md`
+   - Copy the resolved `specification-template` file to `SPECIFY_FEATURE_DIRECTORY/specification.md` as the starting point
+   - Set `SPEC_FILE` to `SPECIFY_FEATURE_DIRECTORY/specification.md`
    - Persist the resolved path to `.specify/feature.json`:
      ```json
      {
@@ -117,11 +117,11 @@ Given that edition description, do this:
      This allows downstream commands (`/edu-spec:plan`, `/edu-spec:tasks`, etc.) to locate the feature directory without relying on git branch name conventions.
 
    **IMPORTANT**:
-   - You must only create one feature per `/edu-spec:define` invocation
+   - You must only create one feature per `/edu-spec:specify` invocation
    - The spec directory name and the git branch name are independent — they may be the same but that is the user's choice
    - The spec directory and file are always created by this command, never by the hook
 
-4. Load the resolved active `spec-template` file to understand required sections.
+4. Load the resolved active `specification-template` file to understand required sections.
 
 5. **IF EXISTS**: Load `.specify/memory/constitution.md` for project principles and governance constraints.
 
@@ -165,7 +165,7 @@ Given that edition description, do this:
       
       **Purpose**: Validate specification completeness and quality before proceeding to planning
       **Created**: [DATE]
-      **Feature**: [Link to spec.md]
+      **Feature**: [Link to specification.md]
       
       ## Content Quality
       

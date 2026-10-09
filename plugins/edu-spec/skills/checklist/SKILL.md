@@ -130,7 +130,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Infer any missing context from spec/plan/tasks (do NOT hallucinate)
 
 5. **Load edition context**: Read from FEATURE_DIR:
-   - spec.md: Educational Needs, edition requirements, and scope
+   - specification.md: Educational Needs, edition requirements, and scope
    - plan.md (if exists): Technical details, dependencies
    - tasks.md (if exists): Implementation tasks
    - authoritative programme, curriculum, syllabus/work-programme references needed to evaluate the Educational Component Profile; if unavailable, require the checklist to expose the gap rather than infer values

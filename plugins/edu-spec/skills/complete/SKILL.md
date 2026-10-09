@@ -74,7 +74,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 ## Goal
 
 Close the gap between what an edition's specification, plan, and tasks call for and what the
-implementation currently provides. Read `spec.md`, `plan.md`, and `tasks.md` as the
+implementation currently provides. Read `specification.md`, `plan.md`, and `tasks.md` as the
 engineering statement of intent (with the constitution as governing constraints and, for
 educational work, authoritative sources retaining normative precedence), assess the current
 state of educational artifacts, determine which вимоги до реалізації, критерії відповідності вимогам, plan decisions, and
@@ -92,7 +92,7 @@ work, use read-only evidence from authoritative external systems when available 
 **APPEND-ONLY, NEVER REWRITE**: The command's **only** write is appending a new
 `## Phase N: Convergence` section to `tasks.md`. It MUST NOT:
 
-- modify `spec.md` or `plan.md` in any way;
+- modify `specification.md` or `plan.md` in any way;
 - rewrite, renumber, reorder, or delete any existing task (including tasks from a prior
   Convergence phase);
 - modify, create, or delete any application code — completing the appended tasks is the
@@ -112,12 +112,12 @@ skip constitution checks gracefully rather than failing.
 
 Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/python/check_prerequisites.py --json --require-tasks --include-tasks` once from repo root and parse JSON for FEATURE_DIR and AVAILABLE_DOCS. Derive absolute paths:
 
-- SPEC = FEATURE_DIR/spec.md
+- SPEC = FEATURE_DIR/specification.md (an edition created before this file was renamed may still use FEATURE_DIR/spec.md)
 - PLAN = FEATURE_DIR/plan.md
 - TASKS = FEATURE_DIR/tasks.md
 - CONSTITUTION = `.specify/memory/constitution.md` (if present)
-If `spec.md`, `plan.md`, or `tasks.md` is missing, STOP with a clear, actionable message naming the
-prerequisite command to run (`/edu-spec:define` for a missing spec, `/edu-spec:plan` for a missing plan,
+If `specification.md`, `plan.md`, or `tasks.md` is missing, STOP with a clear, actionable message naming the
+prerequisite command to run (`/edu-spec:specify` for a missing spec, `/edu-spec:plan` for a missing plan,
 `/edu-spec:tasks` for missing tasks). Do not produce partial output.
 For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
 
@@ -125,7 +125,7 @@ For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot
 
 Load only the minimal necessary context from each artifact:
 
-**From spec.md:**
+**From specification.md:**
 
 - Вимоги до реалізації (IR-###)
 - Success Criteria (SC-###) — include only items requiring buildable work; exclude

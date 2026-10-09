@@ -35,11 +35,11 @@ claude plugin install edu-spec@dmytro-ndp
 | Виклик | Роль |
 |---|---|
 | `/edu-spec:principles` | сталі інженерно-методичні принципи компонента; доповнює, але не заміняє силабус |
-| `/edu-spec:define` | специфікація однієї значущої зміни, організована навколо Educational Needs |
+| `/edu-spec:specify` | специфікація однієї значущої зміни, організована навколо Educational Needs |
 | `/edu-spec:clarify` | розв'язання суттєвої невизначеності перед плануванням |
 | `/edu-spec:plan` | план реалізації: системи запису, трасування, точки рішення викладача |
 | `/edu-spec:tasks` | задачі в порядку залежностей |
-| `/edu-spec:analyze` | недеструктивний аналіз узгодженості `spec.md` / `plan.md` / `tasks.md` |
+| `/edu-spec:analyze` | недеструктивний аналіз узгодженості `specification.md` / `plan.md` / `tasks.md` |
 | `/edu-spec:checklist` | чеклист якості вимог під конкретну редакцію |
 | `/edu-spec:develop` | виконання затверджених задач із зупинками на рішеннях людини |
 | `/edu-spec:complete` | звірка створеного зі специфікацією та дозапис незакритої роботи |
@@ -64,7 +64,7 @@ claude plugin install edu-spec@dmytro-ndp
 |---|---|---|
 | `.specify/memory/constitution.md` | конституція компонента | створюється `/edu-spec:principles` |
 | `.specify/feature.json` | покажчик на активну редакцію (`feature_directory`) | так |
-| `specs/<редакція>/` | `spec.md`, `plan.md`, `tasks.md`, `checklists/`, `reviews/`, `provenance/` | так |
+| `specs/<редакція>/` | `specification.md`, `plan.md`, `tasks.md`, `checklists/`, `reviews/`, `provenance/` | так |
 | `artifacts/registry.yaml` | реєстр артефактів зі стабільними ідентифікаторами | за конвенцією курсу |
 | `.specify/templates/<назва>.md` | локальне перевизначення шаблону | ні |
 | `.specify/extensions.yml` | гуки `before_*` / `after_*` | ні |

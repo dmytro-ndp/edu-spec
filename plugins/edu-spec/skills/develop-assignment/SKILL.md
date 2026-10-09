@@ -6,7 +6,7 @@ description: "Створювати або оновлювати індивіду�
 # Розроблення навчального завдання
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md), the
-project constitution, applicable IDs in `spec.md`, and the single
+project constitution, applicable IDs in `specification.md`, and the single
 `checklists/requirements.md`. Do not invent assessment policy.
 
 State the outcome level explicitly. **ПРН** are the programme's verbatim
@@ -38,7 +38,7 @@ solvability, fairness, source or approval evidence blocks `ready for use`.
 укладача, переліки прогалин, метатекст про те, як матеріал узгоджено з результатами
 навчання, і розділи «Стан доказу».
 
-Простежуваність, стан, прогалини й докази ведуться в `spec.md`, `checklists/`,
+Простежуваність, стан, прогалини й докази ведуться в `specification.md`, `checklists/`,
 `reviews/`, записах походження та `artifacts/registry.yaml` — не в матеріалі, який
 отримує здобувач освіти або викладач-користувач. Виняток — відомості, яких вимагає
 сама форма документа: бібліографічні посилання, рядок «Джерело:» під таблицею чи

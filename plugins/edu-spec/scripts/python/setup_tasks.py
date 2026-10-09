@@ -7,7 +7,7 @@ def main() -> int:
     try:
         paths=get_feature_paths()
         if not paths.impl_plan.is_file(): raise RuntimeError(f"plan.md not found; run {command_name('plan',paths.repo_root)} first")
-        if not paths.feature_spec.is_file(): raise RuntimeError(f"spec.md not found; run {command_name('define',paths.repo_root)} first")
+        if not paths.feature_spec.is_file(): raise RuntimeError(f"specification.md not found; run {command_name('specify',paths.repo_root)} first")
         template=resolve_template(paths.repo_root,"tasks-template")
     except RuntimeError as exc: print(f"ERROR: {exc}",file=sys.stderr); return 1
     payload={"FEATURE_DIR":str(paths.feature_dir),"AVAILABLE_DOCS":available_docs(paths),"TASKS_TEMPLATE":str(template)}

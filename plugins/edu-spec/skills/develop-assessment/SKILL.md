@@ -6,7 +6,7 @@ description: "Створювати або оновлювати засоби оц
 # Розроблення засобу оцінювання
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md), the
-project constitution, applicable IDs in `spec.md`, and the single
+project constitution, applicable IDs in `specification.md`, and the single
 `checklists/requirements.md`. Use this skill for evidence-producing assessment,
 not ordinary practice. Do not invent grading rules or treat inherited material
 as authorization.
@@ -39,7 +39,7 @@ evidence. Publication or an answer key alone never establishes validity or
 укладача, переліки прогалин, метатекст про те, як матеріал узгоджено з результатами
 навчання, і розділи «Стан доказу».
 
-Простежуваність, стан, прогалини й докази ведуться в `spec.md`, `checklists/`,
+Простежуваність, стан, прогалини й докази ведуться в `specification.md`, `checklists/`,
 `reviews/`, записах походження та `artifacts/registry.yaml` — не в матеріалі, який
 отримує здобувач освіти або викладач-користувач. Виняток — відомості, яких вимагає
 сама форма документа: бібліографічні посилання, рядок «Джерело:» під таблицею чи
