@@ -1,5 +1,5 @@
 ---
-name: "gaps"
+name: "complete"
 description: "Assess implementation or educational artifacts against spec, plan, and tasks, then append remaining work, including missing alignment, review, provenance, registry, and external-system updates."
 ---
 
@@ -173,7 +173,7 @@ For each item in the intent inventory, inspect the current code in scope and pro
 - **`contradicts`**: the code does something that conflicts with stated intent or a
   constitution MUST principle.
 - **`unrequested`**: the code contains work not called for by the spec, plan, or tasks
-  (surfaced for awareness — gaps does **not** delete code, it only appends a task to
+  (surfaced for awareness — complete does **not** delete code, it only appends a task to
   review/justify or remove it).
 
 Each `Finding` records: a stable id, the `source-ref` it traces to, the `gap-type`, a
@@ -249,7 +249,7 @@ Append to the **end** of `tasks.md`, per the append contract:
 
 - On `tasks_appended`: state how many tasks were appended under which phase, and recommend
   running `/edu-spec:develop` to complete them; note that a follow-up
-  `/edu-spec:gaps` run will find fewer or no remaining items.
+  `/edu-spec:complete` run will find fewer or no remaining items.
 - On `converged`: recommend proceeding to review / opening a PR. No further implement pass
   is needed for this edition's specified scope.
 
