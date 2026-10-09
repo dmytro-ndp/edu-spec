@@ -1,7 +1,7 @@
 # Маршрутизація освітніх артефактів
 
 Цей профіль визначає виконавця задачі, але не дублює нормативні вимоги
-редакції: їхнім джерелом залишаються `spec.md` і єдиний
+редакції: їхнім джерелом залишаються `specification.md` і єдиний
 `checklists/requirements.md`.
 
 ## Нормативна межа
@@ -18,13 +18,13 @@
 
 | Artifact type | Приклади | Executor |
 |---|---|---|
-| `course-document` | робоча програма, силабус, опис компонента | `/edu-spec:implement-course-document` |
-| `lecture` | конспект, розширений план, презентація, нотатки викладача | `/edu-spec:implement-lecture` |
-| `guided-activity` | практичне, семінарське або лабораторне заняття | `/edu-spec:implement-guided-activity` |
-| `assignment` | індивідуальне/групове завдання, кейс, набір варіантів | `/edu-spec:implement-assignment` |
-| `assessment` | контроль, рубрика, тест, МКР, ключ | `/edu-spec:implement-assessment` |
-| `learning-resource` | посібник, приклад, handout, каталог ресурсів | `/edu-spec:implement-learning-resource` |
-| `assessment-tooling` | інструмент перевірки поданих робіт (skill `check-report-*` плагіна маркетплейсу курсу для Claude Code і Codex) | `/edu-spec:implement-assessment` |
+| `course-document` | робоча програма, силабус, опис компонента | `/edu-spec:develop-course-document` |
+| `lecture` | конспект, розширений план, презентація, нотатки викладача | `/edu-spec:develop-lecture` |
+| `guided-activity` | практичне, семінарське або лабораторне заняття | `/edu-spec:develop-guided-activity` |
+| `assignment` | індивідуальне/групове завдання, кейс, набір варіантів | `/edu-spec:develop-assignment` |
+| `assessment` | контроль, рубрика, тест, МКР, ключ | `/edu-spec:develop-assessment` |
+| `learning-resource` | посібник, приклад, handout, каталог ресурсів | `/edu-spec:develop-study-aid` |
+| `assessment-tooling` | інструмент перевірки поданих робіт (skill `check-report-*` плагіна маркетплейсу курсу для Claude Code і Codex) | `/edu-spec:develop-assessment` |
 
 Маршрутизуй за педагогічною функцією, не за форматом файла. Якщо результат
 поєднує класи, розбий його на окремі задачі й докази.

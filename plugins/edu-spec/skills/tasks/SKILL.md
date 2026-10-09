@@ -71,15 +71,15 @@ You **MUST** consider the user input before proceeding (if not empty).
 1. **Setup**: Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/python/setup_tasks.py --json` from repo root and parse FEATURE_DIR, TASKS_TEMPLATE, and AVAILABLE_DOCS list. `FEATURE_DIR` and `TASKS_TEMPLATE` must be absolute paths when provided. `AVAILABLE_DOCS` is a list of document names/relative paths available under `FEATURE_DIR` (for example `research.md` or `contracts/`).
 
 2. **Load design documents**: Read from FEATURE_DIR:
-   - **Required**: plan.md (artifact approach and structure), spec.md (Educational Needs with priorities)
+   - **Required**: plan.md (artifact approach and structure), specification.md (Educational Needs with priorities)
    - **Optional**: data-model.md (entities), contracts/ (interface contracts), research.md (decisions), quickstart.md (test scenarios)
    - **IF EXISTS**: Load `.specify/memory/constitution.md` for project principles and governance constraints
-   - **For educational editions**: Load `artifacts/registry.yaml` if present and the source/artifact references named in spec.md and plan.md
+   - **For educational editions**: Load `artifacts/registry.yaml` if present and the source/artifact references named in specification.md and plan.md
    - Note: Not all projects have all documents. Generate tasks based on what's available.
 
 3. **Execute task generation workflow**:
    - Load plan.md and extract tech stack, libraries, project structure
-   - Load spec.md and extract Educational Needs (`EN1`, `EN2`, ...) with their priorities
+   - Load specification.md and extract Educational Needs (`EN1`, `EN2`, ...) with their priorities
    - Validate that each Educational Need states the participant, desired result/capability, and educational, methodological, or organizational value
    - Extract Вимоги до реалізації (`IR-###`), Особливі випадки, and Критерії відповідності вимогам (`CC-###`)
    - If data-model.md exists: Extract entities and map them to Educational Needs
@@ -95,7 +95,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Correct edition name from plan.md
    - Phase 1: Setup tasks (project initialization)
    - Phase 2: Foundational tasks (blocking prerequisites for all Educational Needs)
-   - Phase 3+: One phase per Educational Need (in priority order from spec.md)
+   - Phase 3+: One phase per Educational Need (in priority order from specification.md)
    - Each phase includes: need, participant/value statement, independent verification criteria, verification work, and implementation tasks
    - Final Phase: Polish & cross-cutting concerns
    - All задачі must follow the strict checklist format (see Правила формування задач below)
@@ -173,7 +173,7 @@ Every task MUST strictly follow this format:
 2. **Task ID**: Sequential number (T001, T002, T003...) in execution order
 3. **[P] marker**: Include ONLY if task is parallelizable (different files, no dependencies on incomplete tasks)
 4. **[Need] label**: REQUIRED for Educational Need phase tasks only
-   - Format: [EN1], [EN2], [EN3], etc. (maps to Educational Needs from spec.md)
+   - Format: [EN1], [EN2], [EN3], etc. (maps to Educational Needs from specification.md)
    - Setup phase: NO story label
    - Foundational phase: NO story label  
    - Educational Need phases: MUST have an `EN#` label
@@ -193,7 +193,7 @@ Every task MUST strictly follow this format:
 
 ### Організація задач
 
-1. **From Educational Needs (spec.md)** - PRIMARY ORGANIZATION:
+1. **From Educational Needs (specification.md)** - PRIMARY ORGANIZATION:
    - Each Educational Need (`EN#`, P1/P2/P3...) gets its own phase
    - Map all related artifacts and decisions to the need:
      - Models needed for that story

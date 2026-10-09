@@ -6,6 +6,10 @@ Use this profile when a Spec Kit operation creates, changes, checks, or implemen
 
 This profile adapts Spec Kit as an infrastructure-level **Core Skill**. It governs specification, planning, traceability, controlled transformation, verification, and change management. It is not itself a teaching method, a subject-area skill, an assessment runtime, or an authoritative educational document.
 
+## Edition specification file
+
+The edition specification is `specs/NNN-<short-name>/specification.md`. An edition created before this file was renamed may still hold `spec.md`: treat it as the same file and do not create a second one beside it.
+
 ## Domain terminology
 
 - Use this canonical SDD-to-education mapping in every human-facing educational artifact:

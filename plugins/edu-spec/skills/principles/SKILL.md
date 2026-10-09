@@ -1,5 +1,5 @@
 ---
-name: "constitution"
+name: "principles"
 description: "Create or update project governance or an educational component's durable engineering-methodological constitution, keeping templates and dependent artifacts consistent without replacing the syllabus."
 ---
 
@@ -98,7 +98,7 @@ Follow this execution flow:
 
 4. Consistency propagation checklist (convert prior checklist into active validations):
    - Read `${CLAUDE_PLUGIN_ROOT}/templates/plan-template.md` and ensure any "Constitution Check" or rules align with updated principles.
-   - Read `${CLAUDE_PLUGIN_ROOT}/templates/spec-template.md` for scope/requirements alignment—update if constitution adds/removes mandatory sections or constraints.
+   - Read `${CLAUDE_PLUGIN_ROOT}/templates/specification-template.md` for scope/requirements alignment—update if constitution adds/removes mandatory sections or constraints.
    - Read `${CLAUDE_PLUGIN_ROOT}/templates/tasks-template.md` and ensure task categorization reflects new or removed principle-driven task types (e.g., observability, versioning, testing discipline).
    - Read each command file in `${CLAUDE_PLUGIN_ROOT}/templates/commands/*.md` (including this one) to verify no outdated references (agent-specific names like CLAUDE only) remain when generic guidance is required.
    - Read any runtime guidance docs (e.g., `README.md`, `docs/quickstart.md`, or agent-specific guidance files if present). Update references to principles changed.

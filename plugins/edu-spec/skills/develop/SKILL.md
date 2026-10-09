@@ -1,5 +1,5 @@
 ---
-name: "implement"
+name: "develop"
 description: "Execute tasks for an educational-component edition while respecting Educational Needs, authoritative sources, controlled external systems, educator decision gates, privacy, provenance, and artifact traceability."
 ---
 
@@ -9,7 +9,7 @@ If implementation affects an educational component, read and apply [the shared l
 
 ## Обов'язкова маршрутизація реалізації
 
-Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Цей skill є оркестратором і не підміняє предметну реалізацію. Перед виконанням задачі визнач її `Artifact type` і застосуй указаний спеціалізований `/edu-spec:implement-*`. Якщо задача поєднує кілька типів або не має однозначного виконавця, спочатку виправ декомпозицію `tasks.md`. Спеціалізований skill повертає адресні докази; лише вони разом з уповноваженим рішенням і синхронізованим реєстром можуть обґрунтувати виконання або `ready for use`.
+Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Цей skill є оркестратором і не підміняє предметну реалізацію. Перед виконанням задачі визнач її `Artifact type` і застосуй указаний спеціалізований `/edu-spec:develop-*`. Якщо задача поєднує кілька типів або не має однозначного виконавця, спочатку виправ декомпозицію `tasks.md`. Спеціалізований skill повертає адресні докази; лише вони разом з уповноваженим рішенням і синхронізованим реєстром можуть обґрунтувати виконання або `ready for use`.
 
 ## Артефакт містить лише те, що потрібно його адресатові
 
@@ -20,7 +20,7 @@ If implementation affects an educational component, read and apply [the shared l
 укладача, переліки прогалин, метатекст про те, як матеріал узгоджено з результатами
 навчання, і розділи «Стан доказу».
 
-Простежуваність, стан, прогалини й докази ведуться в `spec.md`, `checklists/`,
+Простежуваність, стан, прогалини й докази ведуться в `specification.md`, `checklists/`,
 `reviews/`, записах походження та `artifacts/registry.yaml` — не в матеріалі, який
 отримує здобувач освіти або викладач-користувач. Виняток — відомості, яких вимагає
 сама форма документа: бібліографічні посилання, рядок «Джерело:» під таблицею чи

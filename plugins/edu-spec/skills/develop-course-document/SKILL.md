@@ -1,16 +1,16 @@
 ---
-name: "implement-course-document"
+name: "develop-course-document"
 description: "Створювати або оновлювати робочу програму, силабус чи нормативний опис освітнього компонента з трасуванням джерел і дотриманням установлених закладом меж затвердження."
 ---
 
-# Реалізація нормативного документа освітнього компонента
+# Розроблення нормативного документа освітнього компонента
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md) and the
 project constitution. Use this skill for a work programme, syllabus, or
 normative component description; use another specialized skill for teaching
 materials.
 
-Read applicable IDs from `spec.md` and the single `checklists/requirements.md`.
+Read applicable IDs from `specification.md` and the single `checklists/requirements.md`.
 Treat the educational programme, curriculum, standards, approved matrices and
 local regulations as authoritative according to the source register. Do not
 infer missing outcomes, workload, assessment rules, approval bodies, signatures
@@ -44,7 +44,7 @@ when an authoritative source or authorized approval is absent.
 укладача, переліки прогалин, метатекст про те, як матеріал узгоджено з результатами
 навчання, і розділи «Стан доказу».
 
-Простежуваність, стан, прогалини й докази ведуться в `spec.md`, `checklists/`,
+Простежуваність, стан, прогалини й докази ведуться в `specification.md`, `checklists/`,
 `reviews/`, записах походження та `artifacts/registry.yaml` — не в матеріалі, який
 отримує здобувач освіти або викладач-користувач. Виняток — відомості, яких вимагає
 сама форма документа: бібліографічні посилання, рядок «Джерело:» під таблицею чи

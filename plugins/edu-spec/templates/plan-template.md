@@ -5,7 +5,7 @@
 
 **Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
 
-**Вхід**: специфікація редакції з `/specs/[###-назва-редакції]/spec.md`
+**Вхід**: специфікація редакції з `/specs/[###-назва-редакції]/specification.md`
 
 **Note**: This template is filled in by the `/edu-spec:plan` command. See `${CLAUDE_PLUGIN_ROOT}/templates/plan-template.md` for the execution workflow.
 

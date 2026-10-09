@@ -2,7 +2,7 @@
 
 **Purpose**: [Brief description of what this checklist covers]
 **Created**: [DATE]
-**Feature**: [Link to spec.md or relevant documentation]
+**Feature**: [Link to specification.md or relevant documentation]
 
 **Примітка**: Checklist створено командою `/edu-spec:checklist` на основі контексту, освітніх потреб і вимог редакції.
 
@@ -14,7 +14,7 @@ For educational-component lifecycle work, cover authority/source traceability, l
   
   The /edu-spec:checklist command MUST replace these with actual items based on:
   - User's specific checklist request
-  - Освітні потреби й вимоги редакції зі spec.md
+  - Освітні потреби й вимоги редакції зі specification.md
   - Technical context from plan.md
   - Implementation details from tasks.md
   

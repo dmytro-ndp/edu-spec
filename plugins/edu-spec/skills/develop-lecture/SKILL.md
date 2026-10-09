@@ -1,15 +1,15 @@
 ---
-name: "implement-lecture"
+name: "develop-lecture"
 description: "Створювати або оновлювати придатний для викладача лекційний комплект: наратив, візуальні форми слайдів, сценарій, нотатки доповідача, прив’язані джерела, таймінг, доступність і візуальну перевірку."
 ---
 
-# Реалізація лекції
+# Розроблення лекції
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md) and the
 project constitution. Use the appropriate presentation/document skill; preserve
 the required native format and authorized external-write path.
 
-Read applicable IDs from `spec.md` and the single `checklists/requirements.md`.
+Read applicable IDs from `specification.md` and the single `checklists/requirements.md`.
 Resolve audience, scheduled time, outcomes, topic sequence, prerequisites,
 follow-on activity/assessment, language, accessibility and source policy. Do not
 invent missing normative facts.
@@ -34,7 +34,7 @@ invent missing normative facts.
 укладача, переліки прогалин, метатекст про те, як матеріал узгоджено з результатами
 навчання, і розділи «Стан доказу».
 
-Простежуваність, стан, прогалини й докази ведуться в `spec.md`, `checklists/`,
+Простежуваність, стан, прогалини й докази ведуться в `specification.md`, `checklists/`,
 `reviews/`, записах походження та `artifacts/registry.yaml` — не в матеріалі, який
 отримує здобувач освіти або викладач-користувач. Виняток — відомості, яких вимагає
 сама форма документа: бібліографічні посилання, рядок «Джерело:» під таблицею чи

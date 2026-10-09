@@ -25,12 +25,17 @@ class FeaturePaths:
     repo_root: Path; branch: str; feature_dir: Path; feature_spec: Path; impl_plan: Path
     tasks: Path; research: Path; data_model: Path; quickstart: Path; contracts_dir: Path
 
+def _feature_spec(feature: Path) -> Path:
+    """``specification.md``; editions created before the rename may still hold ``spec.md``."""
+    current, legacy = feature / "specification.md", feature / "spec.md"
+    return legacy if not current.exists() and legacy.is_file() else current
+
 def get_feature_paths() -> FeaturePaths:
     root = find_repo_root()
     configured = os.environ.get("SPECIFY_FEATURE_DIRECTORY", "") or str(_read_json(root / ".specify/feature.json").get("feature_directory", ""))
     if not configured: raise RuntimeError(f"Feature directory not found. Run {command_name('specify')} or set SPECIFY_FEATURE_DIRECTORY.")
     feature = Path(configured); feature = (root / feature).resolve() if not feature.is_absolute() else feature.resolve()
-    return FeaturePaths(root, os.environ.get("SPECIFY_FEATURE", "") or feature.name, feature, feature / "spec.md", feature / "plan.md", feature / "tasks.md", feature / "research.md", feature / "data-model.md", feature / "quickstart.md", feature / "contracts")
+    return FeaturePaths(root, os.environ.get("SPECIFY_FEATURE", "") or feature.name, feature, _feature_spec(feature), feature / "plan.md", feature / "tasks.md", feature / "research.md", feature / "data-model.md", feature / "quickstart.md", feature / "contracts")
 
 def available_docs(paths: FeaturePaths, include_tasks: bool = False) -> list[str]:
     result = [label for path, label in ((paths.research,"research.md"),(paths.data_model,"data-model.md"),(paths.quickstart,"quickstart.md")) if path.is_file()]

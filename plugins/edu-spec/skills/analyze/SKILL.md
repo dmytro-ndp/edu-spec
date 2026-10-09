@@ -1,6 +1,6 @@
 ---
 name: "analyze"
-description: "Perform non-destructive consistency and quality analysis across spec.md, plan.md, and tasks.md, including educational authority, outcome/activity/assessment alignment, oversight, provenance, and lifecycle impact."
+description: "Perform non-destructive consistency and quality analysis across specification.md, plan.md, and tasks.md, including educational authority, outcome/activity/assessment alignment, oversight, provenance, and lifecycle impact."
 ---
 
 ## Educational Component Core Profile
@@ -16,7 +16,7 @@ If the artifacts concern an educational component, read and apply [the shared li
 
 ## Аналіз маршрутизації артефактів
 
-Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Перевір, що кожен запланований освітній артефакт має педагогічний тип, спеціалізований `Executor`, атомарну задачу, застосовні ID вимог і заплановані докази. Цей skill аналізує `spec.md`, `plan.md` і `tasks.md`; він не має права робити висновок про фактичну готовність артефакту.
+Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Перевір, що кожен запланований освітній артефакт має педагогічний тип, спеціалізований `Executor`, атомарну задачу, застосовні ID вимог і заплановані докази. Цей skill аналізує `specification.md`, `plan.md` і `tasks.md`; він не має права робити висновок про фактичну готовність артефакту.
 
 ## Єдиний checklist редакції
 
@@ -68,7 +68,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Goal
 
-Identify inconsistencies, duplications, ambiguities, and underspecified items across the three core artifacts (`spec.md`, `plan.md`, `tasks.md`) before implementation. This command MUST run only after `/edu-spec:tasks` has successfully produced a complete `tasks.md`.
+Identify inconsistencies, duplications, ambiguities, and underspecified items across the three core artifacts (`specification.md`, `plan.md`, `tasks.md`) before implementation. This command MUST run only after `/edu-spec:tasks` has successfully produced a complete `tasks.md`.
 
 ## Operating Constraints
 
@@ -82,7 +82,7 @@ Identify inconsistencies, duplications, ambiguities, and underspecified items ac
 
 Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/python/check_prerequisites.py --json --require-tasks --include-tasks` once from repo root and parse JSON for FEATURE_DIR and AVAILABLE_DOCS. Derive absolute paths:
 
-- SPEC = FEATURE_DIR/spec.md
+- SPEC = FEATURE_DIR/specification.md (an edition created before this file was renamed may still use FEATURE_DIR/spec.md)
 - PLAN = FEATURE_DIR/plan.md
 - TASKS = FEATURE_DIR/tasks.md
 
@@ -93,7 +93,7 @@ For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot
 
 Load only the minimal necessary context from each artifact:
 
-**From spec.md:**
+**From specification.md:**
 
 - Overview/Context
 - Вимоги до реалізації (Implementation Requirements, IR-###)
@@ -197,7 +197,7 @@ Output a Markdown report (no file writes) with the following structure:
 
 | ID | Category | Severity | Location(s) | Summary | Recommendation |
 |----|----------|----------|-------------|---------|----------------|
-| A1 | Duplication | HIGH | spec.md:L120-134 | Two similar requirements ... | Merge phrasing; keep clearer version |
+| A1 | Duplication | HIGH | specification.md:L120-134 | Two similar requirements ... | Merge phrasing; keep clearer version |
 
 (Add one row per finding; generate stable IDs prefixed by category initial.)
 
@@ -223,7 +223,7 @@ Output a Markdown report (no file writes) with the following structure:
 
 At end of report, output a concise Next Actions block:
 
-- If CRITICAL issues exist: Recommend resolving before `/edu-spec:implement`
+- If CRITICAL issues exist: Recommend resolving before `/edu-spec:develop`
 - If only LOW/MEDIUM: User may proceed, but provide improvement suggestions
 - Provide explicit command suggestions: e.g., "Run /edu-spec:specify with refinement", "Run /edu-spec:plan to adjust architecture", "Manually edit tasks.md to add coverage for 'performance-metrics'"
 
