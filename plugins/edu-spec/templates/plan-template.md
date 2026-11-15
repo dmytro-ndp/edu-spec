@@ -1,43 +1,38 @@
 # План редакції освітнього компонента: [РЕДАКЦІЯ]
 
-> Увесь план повинен вестися українською мовою. Англійська може застосовуватися лише для
-> усталених термінів предметної області баз даних і точних технічних позначень.
+> План ведеться українською мовою. Англійська застосовується лише для усталених
+> предметних термінів і точних технічних позначень.
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
+**Редакція**: `[###-назва-редакції]` | **Дата**: [ДАТА] | **Специфікація**: [посилання]
 
 **Вхід**: специфікація редакції з `/specs/[###-назва-редакції]/specification.md`
 
-**Note**: This template is filled in by the `/edu-spec:plan` command. See `${CLAUDE_PLUGIN_ROOT}/templates/plan-template.md` for the execution workflow.
+**Note**: This template is filled in by the `/edu-spec:plan` command; the execution workflow is defined in that skill.
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+[Освітні потреби редакції, головний очікуваний результат і обраний спосіб його досягнення — за специфікацією та research.md]
 
 ## Technical Context
 
 <!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
+  Заповніть лише те, що стосується редакції. Невідоме позначайте NEEDS CLARIFICATION;
+  нормативні значення не вгадуйте — посилайтеся на профіль освітнього компонента.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Артефакти редакції**: [перелік із типом за профілем маршрутизації: course-document / lecture / guided-activity / assignment / assessment / learning-resource / assessment-tooling]
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Системи обліку**: [де зберігається кожен артефакт: офісний пакет, LMS, репозиторій; стабільні ID або шляхи]
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Формати**: [документ, презентація, таблиця, Markdown, ресурс LMS — як спосіб зберігання, не як критерій готовності]
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Інструменти й маршрути доступу**: [CLI офісного пакета, MCP-сервіс LMS, локальні скрипти — за конституцією компонента; або NEEDS CLARIFICATION]
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Перевірка**: [як перевіряється кожен тип артефакту: рендеринг, звірка джерел, матриця узгодження, читання зовнішнього стану після запису]
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Обмеження**: [обсяг, тривалість занять, строки, доступність, ліцензії джерел, межі затвердження]
 
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
-
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
-
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Програмна складова** *(лише якщо редакція містить код або плагін курсу)*: [мова й версія, залежності, тести, цільове середовище; інакше — «не застосовується»]
 
 ## Educational Lifecycle Context
 
@@ -47,7 +42,9 @@
 
 **Outputs and authoritative systems**: [artifact -> system of record]
 
-**Alignment impact**: [programme/component outcomes, activities, and assessment affected]
+**Routing**: [Artifact type -> Executor (`/edu-spec:develop-*`) -> system of record -> tool -> evidence -> decision role]
+
+**Alignment impact**: [ПРН як успадкований контекст; ДРН редакції з відображенням ДРН -> ПРН; зачеплені активності й оцінювання]
 
 **AI and oversight profile**: [integration depth, risk rationale, oversight mode/decision point/escalation]
 
@@ -59,74 +56,47 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+[Gates determined based on the constitution file. If the educator accepted planning without a constitution, record that decision and the resulting gap here.]
 
-Also gate on: no conflict with the authoritative syllabus; complete source traceability; preserved authorial pedagogical vision; aligned outcomes/activities/assessment; proportionate human oversight; academic-integrity, privacy, and provenance requirements; Google Workspace operations routed through `gws CLI`, or a documented constitution-compliant exception; every planned verification is explicitly required by a task or active skill, otherwise separately authorized by the user.
+Also gate on: no conflict with the authoritative syllabus; complete source traceability; preserved authorial pedagogical vision; aligned outcomes/activities/assessment; proportionate human oversight; academic-integrity, privacy, and provenance requirements; external systems accessed only through the route defined by the constitution, or a documented constitution-compliant exception; every planned verification is explicitly required by a task or active skill, otherwise separately authorized by the user.
 
 ## Project Structure
 
-### Documentation (this feature)
+### Documentation (this edition)
 
 ```text
-specs/[###-feature]/
-├── plan.md              # This file (/edu-spec:plan command output)
-├── research.md          # Phase 0 output (/edu-spec:plan command)
-├── data-model.md        # Phase 1 output (/edu-spec:plan command)
-├── quickstart.md        # Phase 1 output (/edu-spec:plan command)
-├── contracts/           # Phase 1 output (/edu-spec:plan command)
-└── tasks.md             # Phase 2 output (/edu-spec:tasks command - NOT created by /edu-spec:plan)
+specs/[###-назва-редакції]/
+├── specification.md     # /edu-spec:specify
+├── checklists/
+│   └── requirements.md  # єдиний checklist: «Якість вимог» і «Відповідність результату»
+├── plan.md              # this file (/edu-spec:plan)
+├── research.md          # Phase 0 output: sources, context and policy decisions
+├── quickstart.md        # Phase 1 output: how to verify the edition end to end (if applicable)
+├── data-model.md        # Phase 1 output, only when a persistent data model is involved
+├── contracts/           # Phase 1 output, only when controlled interfaces are involved
+├── context/             # source inventory, profile, data boundaries
+├── matrices/            # alignment: ПРН -> ДРН -> activity -> assessment -> evidence
+├── drafts/              # local authoring drafts, never the system of record
+├── reviews/             # review records and educator decisions
+├── provenance/          # log of external writes and source provenance
+└── tasks.md             # /edu-spec:tasks (NOT created by /edu-spec:plan)
 ```
 
 ### Artifacts and implementation (repository root)
-<!--
-  For educational authoring, prefer the actual lifecycle topology when applicable:
-  artifacts/registry.yaml, integrations/, plugins/, tests/skill-fixtures/, plus external
-  authoritative Google Workspace/LMS identifiers. Never copy credentials or learner work here.
 
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+<!--
+  Replace the tree below with the concrete layout of this course repository and delete what
+  is unused. Never copy credentials, learner work, or grades here.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+artifacts/registry.yaml      # link between editions and authoritative external artifacts
+integrations/                # non-sensitive integration metadata (IDs, scopes), no secrets
+plugins/<course-plugin>/     # course-specific teaching/runtime skills, if the edition changes them
+tests/skill-fixtures/        # control examples for course skills, if applicable
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: [Document the selected structure, the systems of record, and the stable identifiers of external artifacts]
 
 ## Complexity Tracking
 
@@ -134,5 +104,4 @@ directories captured above]
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| [e.g., external write without the constitution-defined route] | [current need] | [why the defined route is insufficient] |

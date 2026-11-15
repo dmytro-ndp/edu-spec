@@ -12,7 +12,7 @@ If the constitution governs an educational component, read and apply [the shared
 
 Розрізняй **програмні результати навчання (ПРН)**, визначені затвердженою ОПП та її матрицею відповідності, і **деталізовані результати навчання (ДРН)**, визначені конституцією та специфікацією редакції. ПРН нормативні: коди й формулювання відтворюються дослівно за рядком компонента в матриці ОП, не перенумеровуються й не переформульовуються. ДРН — авторська методична декомпозиція; кожен ДРН MUST трасуватися щонайменше до одного ПРН. У нормативних документах перелік результатів складається лише з ПРН; у навчальних і контрольних матеріалах ДРН допустимі за видимого зв'язку з ПРН.
 
-Конституція є місцем визначення ДРН і правил їх трасування, але MUST NOT встановлювати, змінювати чи дублювати ПРН: вони належать ОПП і лише цитуються.
+ДРН визначаються у специфікації редакції; конституція задає правила їх формулювання й трасування та може вести сталий перелік ДРН компонента, на який посилаються редакції, але MUST NOT встановлювати, змінювати чи дублювати ПРН: вони належать ОПП і лише цитуються.
 
 ## Управління спеціалізованою реалізацією
 
@@ -68,9 +68,9 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Outline
 
-You are updating the project constitution at `.specify/memory/constitution.md`. This file is a TEMPLATE containing placeholder tokens in square brackets (e.g. `[PROJECT_NAME]`, `[PRINCIPLE_1_NAME]`). Your job is to (a) collect/derive concrete values, (b) fill the template precisely, and (c) propagate any amendments across dependent artifacts.
+You are updating the project constitution at `.specify/memory/constitution.md`. This file is a TEMPLATE containing placeholder tokens in square brackets (e.g. `[EDUCATIONAL_COMPONENT_NAME]`, `[PRINCIPLE_1_DESCRIPTION]`). Your job is to (a) collect/derive concrete values, (b) fill the template precisely, and (c) propagate any amendments across dependent artifacts.
 
-**Note**: If `.specify/memory/constitution.md` does not exist yet, it should have been initialized from `${CLAUDE_PLUGIN_ROOT}/templates/constitution-template.md` during project setup. If it's missing, copy the template first.
+**Note**: If `.specify/memory/constitution.md` does not exist yet, create `.specify/memory/` in the course repository and copy `${CLAUDE_PLUGIN_ROOT}/templates/constitution-template.md` (or the course override `.specify/templates/constitution-template.md`) there first.
 
 Follow this execution flow:
 
@@ -96,19 +96,18 @@ Follow this execution flow:
    - Ensure Governance section lists amendment procedure, versioning policy, and compliance review expectations.
    - For an educational component, reference rather than duplicate the syllabus; distinguish durable pedagogical principles from edition-specific requirements; require educator confirmation for principles inferred from prior materials.
 
-4. Consistency propagation checklist (convert prior checklist into active validations):
-   - Read `${CLAUDE_PLUGIN_ROOT}/templates/plan-template.md` and ensure any "Constitution Check" or rules align with updated principles.
-   - Read `${CLAUDE_PLUGIN_ROOT}/templates/specification-template.md` for scope/requirements alignment—update if constitution adds/removes mandatory sections or constraints.
-   - Read `${CLAUDE_PLUGIN_ROOT}/templates/tasks-template.md` and ensure task categorization reflects new or removed principle-driven task types (e.g., observability, versioning, testing discipline).
-   - Read each command file in `${CLAUDE_PLUGIN_ROOT}/templates/commands/*.md` (including this one) to verify no outdated references (agent-specific names like CLAUDE only) remain when generic guidance is required.
-   - Read any runtime guidance docs (e.g., `README.md`, `docs/quickstart.md`, or agent-specific guidance files if present). Update references to principles changed.
+4. Consistency propagation checklist (convert prior checklist into active validations). The bundled templates under `${CLAUDE_PLUGIN_ROOT}/templates/` are shared by every course and are READ-ONLY here: never edit them for one component.
+   - Read the active plan, specification, and tasks templates: the course override in `.specify/templates/<name>-template.md` when it exists, otherwise the bundled copy. Check that the "Constitution Check" and any principle-driven rules still agree with the updated principles.
+   - If the constitution adds or removes a mandatory section, constraint, or task type, propose creating or updating the corresponding override in the course repository under `.specify/templates/`, and list it in the Sync Impact Report as pending until the educator approves it.
+   - Review the existing editions under `specs/` and `artifacts/registry.yaml` for references to changed principles; list editions that need a follow-up edition instead of rewriting completed ones.
+   - Read runtime guidance of the course repository (for example `README.md` and the course plugin's skill files) and flag references to principles that changed.
 
 5. Produce a Sync Impact Report (prepend as an HTML comment at top of the constitution file after update):
    - Version change: old → new
    - List of modified principles (old title → new title if renamed)
    - Added sections
    - Removed sections
-   - Templates requiring updates (✅ updated / ⚠ pending) with file paths
+   - Course template overrides requiring updates (✅ updated / ⚠ pending) with file paths; bundled plugin templates are never listed as updated
    - Follow-up TODOs if any placeholders intentionally deferred.
 
 6. Validation before final output:

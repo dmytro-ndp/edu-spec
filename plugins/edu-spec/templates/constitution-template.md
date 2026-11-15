@@ -5,7 +5,7 @@
 
 ### I. Normative Primacy and Source Traceability
 [PRINCIPLE_1_DESCRIPTION]
-<!-- Identify authoritative regulatory, programme, curriculum, institutional, and syllabus sources. Never let this constitution, an epic, or AI output override them. -->
+<!-- Identify authoritative regulatory, programme, curriculum, institutional, and syllabus sources. Never let this constitution, an edition, or AI output override them. -->
 
 ### II. Authorial Pedagogical Vision and Student-Centred Learning
 [PRINCIPLE_2_DESCRIPTION]
@@ -21,7 +21,7 @@
 
 ### V. Lifecycle Traceability and Flow-Forward Change
 [PRINCIPLE_5_DESCRIPTION]
-<!-- Version specs, skills, sources, outputs, and required reviews; register authoritative artifacts; create a new epic for each later significant change. -->
+<!-- Version specs, skills, sources, outputs, and required reviews; register authoritative artifacts; create a new edition for each later significant change. -->
 
 ## Educational Component Boundaries
 
@@ -29,10 +29,10 @@
 
 ## Lifecycle Workflow and Quality Gates
 
-[Define required context and approvals for development, delivery, monitoring, review, and update; source-conflict escalation; alignment checks; artifact review; provenance/registry updates; external-system verification; and feedback returning as a later epic.]
+[Define required context and approvals for development, delivery, monitoring, review, and update; source-conflict escalation; alignment checks; artifact review; provenance/registry updates; external-system verification; and feedback returning as a later edition.]
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+<!-- Example: the constitution governs engineering-methodological artifacts and stays subordinate to authoritative sources; amendments require documentation, educator approval, and a review of dependent artifacts -->
 
 [The constitution governs engineering-methodological artifacts but remains subordinate to authoritative requirements and the approved syllabus. Amendments require rationale, impact analysis, educator approval, versioning, and review of dependent specs, materials, assessments, integrations, and skills.]
 

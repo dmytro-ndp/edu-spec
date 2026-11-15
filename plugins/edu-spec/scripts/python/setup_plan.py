@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create an epic plan from the active plan template and report its paths."""
+"""Create an edition plan from the active plan template and report its paths."""
 import argparse, json, shutil, sys
 from common import get_feature_paths, resolve_template
 def main() -> int:

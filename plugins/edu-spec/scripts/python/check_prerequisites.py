@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve the active epic and validate Spec Kit prerequisites."""
+"""Resolve the active edition and validate its prerequisites."""
 import argparse, json, sys
 from common import available_docs, command_name, get_feature_paths
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate an epic before task generation and resolve the task template."""
+"""Validate an edition before task generation and resolve the task template."""
 import argparse, json, sys
 from common import available_docs, command_name, get_feature_paths, resolve_template
 def main() -> int:

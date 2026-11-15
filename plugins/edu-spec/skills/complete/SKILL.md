@@ -102,7 +102,7 @@ When the implementation already satisfies everything, the command MUST leave `ta
 **byte-for-byte unchanged** (no empty Convergence header) and report a clean result.
 
 **Constitution Authority**: The project constitution (`.specify/memory/constitution.md`) is
-**non-negotiable**. Code that violates a MUST principle is the highest-severity finding and
+**non-negotiable** among engineering artifacts (it remains subordinate to authoritative sources and the approved syllabus). Work that violates a MUST principle is the highest-severity finding and
 produces a corresponding remediation task. If the constitution is an unfilled template,
 skip constitution checks gracefully rather than failing.
 
@@ -154,8 +154,7 @@ Load only the minimal necessary context from each artifact:
 
 Create an internal model (do not echo raw artifacts):
 
-- **Requirements inventory**: one stable key per IR-### / SC-### / Educational Need acceptance criterion
-  educational need and acceptance case (e.g. `EN1/AC2`), plus the plan decisions and constitution principles that
+- **Requirements inventory**: one stable key per `IR-###` / `CC-###` / `SC-###` and per Educational Need (`EN#`), plus the plan decisions and constitution principles that
   impose buildable obligations.
 - **Code-scope map**: from the file paths named in `plan.md` and `tasks.md`, plus a keyword
   search for the concepts each requirement describes, derive the set of source files and
@@ -226,11 +225,17 @@ Append to the **end** of `tasks.md`, per the append contract:
    zero-padded IDs `T{M+1:03d}, T{M+2:03d}, …`:
 
    ```markdown
-   - [ ] T042 <imperative description> per <source-ref> (<gap-type>)
+   - [ ] T042 `Artifact type: <type>; Executor: /edu-spec:develop-<specialisation>` — <imperative description> per <source-ref> (<gap-type>); evidence: <expected evidence>
    ```
 
-   `<source-ref>` traces the task to its origin: e.g. `IR-003`, `SC-002`,
-   `EN1/AC2`, `plan: storage decision`, `Constitution II`.
+   The routing annotation is REQUIRED for every task that creates, changes, or substantively checks an educational
+   artifact, so that `/edu-spec:develop` can route it without re-decomposition; take the type and executor from
+   `${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md`. Omit it only for tasks that touch no artifact
+   (a recorded educator decision, a registry or provenance update). One finding that spans several artifact types is
+   emitted as several tasks, one per type.
+
+   `<source-ref>` traces the task to its origin: e.g. `IR-003`, `CC-004`, `SC-002`,
+   `EN1`, `plan: system-of-record decision`, `Constitution II`.
 
    `<gap-type>` is one of `missing`, `partial`, `contradicts`, `unrequested`.
 

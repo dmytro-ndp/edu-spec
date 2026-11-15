@@ -78,7 +78,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Note: Not all projects have all documents. Generate tasks based on what's available.
 
 3. **Execute task generation workflow**:
-   - Load plan.md and extract tech stack, libraries, project structure
+   - Load plan.md and extract artifacts, systems of record, tools, and the `Artifact type → Executor` mapping
    - Load specification.md and extract Educational Needs (`EN1`, `EN2`, ...) with their priorities
    - Validate that each Educational Need states the participant, desired result/capability, and educational, methodological, or organizational value
    - Extract Вимоги до реалізації (`IR-###`), Особливі випадки, and Критерії відповідності вимогам (`CC-###`)
@@ -164,7 +164,7 @@ The tasks.md should be immediately executable - each task must be specific enoug
 Every task MUST strictly follow this format:
 
 ```text
-- [ ] [TaskID] [P?] [EN#?] Description with file path
+- [ ] [TaskID] [P?] [EN#?] [Routing?] Description with file path
 ```
 
 **Format Components**:
@@ -174,32 +174,34 @@ Every task MUST strictly follow this format:
 3. **[P] marker**: Include ONLY if task is parallelizable (different files, no dependencies on incomplete tasks)
 4. **[Need] label**: REQUIRED for Educational Need phase tasks only
    - Format: [EN1], [EN2], [EN3], etc. (maps to Educational Needs from specification.md)
-   - Setup phase: NO story label
-   - Foundational phase: NO story label  
+   - Setup phase: NO `EN#` label
+   - Foundational phase: NO `EN#` label
    - Educational Need phases: MUST have an `EN#` label
-   - Polish phase: NO story label
-5. **Description**: Clear action with exact file path
+   - Final phase: NO `EN#` label
+5. **Routing annotation**: REQUIRED for every task that creates, changes, or substantively checks an educational artifact; written literally as
+   `Artifact type: <type>; Executor: /edu-spec:develop-<specialisation>` followed by ` — `.
+   Take the type and executor from the routing reference. Omit it only for tasks that touch no artifact (context registration, a recorded educator decision, registry or provenance updates).
+6. **Description**: Clear action with exact file path or stable external ID, the applicable `IR`/`CC`/CHK identifiers, the expected evidence and where it is recorded
 
 **Examples**:
 
-- ✅ CORRECT: `- [ ] T001 Create project structure per implementation plan`
-- ✅ CORRECT: `- [ ] T005 [P] Implement authentication middleware in src/middleware/auth.py`
-- ✅ CORRECT: `- [ ] T012 [P] [EN1] Draft practical-work guidance in specs/001-edition/drafts/practical-01.md`
+- ✅ CORRECT: `- [ ] T001 Register required sources in specs/001-edition/context/source-inventory.md`
+- ✅ CORRECT: `- [ ] T012 [P] [EN1] `Artifact type: guided-activity; Executor: /edu-spec:develop-guided-activity` — draft practical work 1 guidance in specs/001-edition/drafts/practical-01.md (IR-004, CC-002); evidence: specs/001-edition/reviews/practical-01-review.md`
 - ✅ CORRECT: `- [ ] T014 [EN1] Record educator approval in specs/001-edition/reviews/practical-01-approval.md`
 - ❌ WRONG: `- [ ] Create material` (missing ID and Educational Need label)
 - ❌ WRONG: `T001 [EN1] Create material` (missing checkbox)
 - ❌ WRONG: `- [ ] [EN1] Create material` (missing Task ID)
 - ❌ WRONG: `- [ ] T001 [EN1] Create material` (missing file path)
+- ❌ WRONG: `- [ ] T013 [EN1] Draft lecture 2 in specs/001-edition/drafts/lecture-02.md` (artifact task without routing annotation)
 
 ### Організація задач
 
 1. **From Educational Needs (specification.md)** - PRIMARY ORGANIZATION:
    - Each Educational Need (`EN#`, P1/P2/P3...) gets its own phase
    - Map all related artifacts and decisions to the need:
-     - Models needed for that story
-     - Services needed for that story
-     - Interfaces/UI needed for that story
-     - If tests requested: Tests specific to that story
+     - Artifacts to create or change, one task per independently reviewable artifact
+     - Verification of conformance criteria and the educator decision for each artifact
+     - Controlled external write, post-write verification, and registry/provenance update
    - Mark need dependencies (most needs should be independently verifiable)
 
 2. **From Contracts**:

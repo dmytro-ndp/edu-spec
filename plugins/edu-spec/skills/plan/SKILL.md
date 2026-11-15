@@ -70,7 +70,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 1. **Setup**: Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/python/setup_plan.py --json` from repo root and parse JSON for FEATURE_SPEC, IMPL_PLAN, SPECS_DIR, BRANCH.
 
-2. **Load context**: Read FEATURE_SPEC and `.specify/memory/constitution.md`. Load IMPL_PLAN template (already copied). For an educational edition, also load `artifacts/registry.yaml` if present and the required authoritative sources referenced by the spec.
+2. **Load context**: Read FEATURE_SPEC and `.specify/memory/constitution.md`. If the constitution is missing or is an unfilled template, STOP and recommend `/edu-spec:principles`; continue without it only when the educator explicitly accepts planning without governing principles, and record that decision and the resulting gap in the plan's Constitution Check. Load IMPL_PLAN template (already copied). For an educational edition, also load `artifacts/registry.yaml` if present and the required authoritative sources referenced by the spec.
 
 3. **Execute plan workflow**: Follow the structure in IMPL_PLAN template to:
    - Fill Technical Context (mark unknowns as "NEEDS CLARIFICATION")
@@ -78,7 +78,6 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Evaluate gates (ERROR if violations unjustified)
    - Phase 0: Generate research.md (resolve all NEEDS CLARIFICATION)
    - Phase 1: Generate data-model.md, contracts/, quickstart.md
-   - Phase 1: Update agent context by running the agent script
    - Re-evaluate Constitution Check post-design
    - For an educational edition, use research.md for source/context and policy decisions; create only the design artifacts that fit the work rather than forcing a software data model or API contract
    - Map every output to its authoritative system, plan least-privilege external access, define educator review/decision gates, and plan registry/provenance updates
@@ -120,7 +119,7 @@ Check if `.specify/extensions.yml` exists in the project root.
 
 ## Completion Report
 
-Command ends after Phase 2 planning. Report branch, IMPL_PLAN path, and generated artifacts.
+The command ends after Phase 1 (design); task generation is done by `/edu-spec:tasks`. Report branch, IMPL_PLAN path, and generated artifacts.
 
 ## Phases
 

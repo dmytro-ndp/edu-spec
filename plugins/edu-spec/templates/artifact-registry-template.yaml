@@ -1,17 +1,25 @@
-schema_version: 1
+schema_version: 2
 educational_component:
   id: "[COMPONENT_ID]"
   name: "[COMPONENT_NAME]"
+verified_at: "[YYYY-MM-DD]"            # date on which the registry was last reconciled with the systems of record
 artifacts:
   - id: "[STABLE_ARTIFACT_ID]"
-    type: "[syllabus|work-programme|guidelines|presentation|assignment|assessment-criteria|control-material|other]"
     title: "[TITLE]"
+    # type: one of the routing types in references/educational-artifact-routing.md
+    type: "[course-document|lecture|guided-activity|assignment|assessment|learning-resource|assessment-tooling]"
     authoritative_system: "[google-drive|lms|repository|other]"
-    location: "[STABLE_URL_OR_PATH]"
-    version_or_status: "[VERSION_OR_APPROVAL_STATUS]"
-    source_epic: "specs/[###-epic-name]"
-    source_refs: []
-    learning_outcomes: []
-    dependencies: []
+    authoritative_location: "[STABLE_URL_OR_PATH]"
+    # status: one of the readiness states of the lifecycle profile; "retired" for a superseded artifact
+    status: "[draft|reviewed|approved|published|ready-for-use|retired]"
+    incomplete: false                 # true when published or handed over with accepted, recorded limitations
+    version: "[VERSION_OR_REVISION_ID]"
+    source_edition: "specs/[###-edition-name]"
+    source_refs: []                   # authoritative sources: stable ID, URL or path, version, effective date
+    learning_outcomes: []             # ДРН identifiers with their ПРН, e.g. "ДРН-2 -> ПРН-4"
+    dependencies: []                  # ids of artifacts whose change requires a review of this one
+    ai_contributors: []               # assistants whose substantive contribution is present in the current version
     contains_personal_data: false
-    last_verified: "[YYYY-MM-DD]"
+    last_verified: "[YYYY-MM-DD]"     # date of the last read-back of the external state
+    notes: ""
+pending_sources: []                   # unresolved authoritative sources or accepted gaps, each with an owner

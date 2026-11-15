@@ -108,34 +108,23 @@ You **MUST** consider the user input before proceeding (if not empty).
 2. **Check checklists status** (if FEATURE_DIR/checklists/ exists):
    - Read only `FEATURE_DIR/checklists/requirements.md`, the edition's single cumulative checklist.
    - If other checklist files exist, report them as a consolidation defect; do not treat them as additional gates and do not continue implementation until their unique requirements are merged into `requirements.md` without duplication.
-   - Count:
-     - Total items: All lines matching `- [ ]` or `- [X]` or `- [x]`
-     - Completed items: Lines matching `- [X]` or `- [x]`
-     - Incomplete items: Lines matching `- [ ]`
+   - Count items separately in the two sections of the file (see the shared profile, «Єдиний checklist вимог»):
+     - `## Якість вимог`: total, completed (`- [X]` / `- [x]`), incomplete (`- [ ]`)
+     - `## Відповідність результату`: total, completed, incomplete
+     - A legacy file without these sections is treated entirely as «Якість вимог»; report this and propose adding the sections.
    - Create a status table:
 
      ```text
-     | Checklist | Total | Completed | Incomplete | Status |
-     |-----------|-------|-----------|------------|--------|
-     | ux.md     | 12    | 12        | 0          | ✓ PASS |
-     | test.md   | 8     | 5         | 3          | ✗ FAIL |
-     | security.md | 6   | 6         | 0          | ✓ PASS |
+     | Section of requirements.md | Total | Completed | Incomplete | Status |
+     |----------------------------|-------|-----------|------------|--------|
+     | Якість вимог               | 24    | 22        | 2          | ✗ FAIL |
+     | Відповідність результату   | 11    | 0         | 11         | (filled during development) |
      ```
 
-   - Calculate checklist status:
-     - **PASS**: `requirements.md` has 0 incomplete items
-     - **FAIL**: `requirements.md` has one or more incomplete items
-
-   - **If any checklist is incomplete**:
-     - Display the table with incomplete item counts
-     - **STOP** and ask: "Some checklists are incomplete. Do you want to proceed with implementation anyway? (yes/no)"
-     - Wait for user response before continuing
-     - If user says "no" or "wait" or "stop", halt execution
-     - If user says "yes" or "proceed" or "continue", proceed to step 3
-
-   - **If all checklists are complete**:
-     - Display the table showing all checklists passed
-     - Automatically proceed to step 3
+   - The gate before development uses only «Якість вимог»:
+     - **PASS**: 0 incomplete items in «Якість вимог» → proceed to step 3.
+     - **FAIL**: display the table, **STOP** and ask: "Some requirement-quality items are incomplete. Do you want to proceed with development anyway? (yes/no)"; continue only on an explicit yes.
+   - Incomplete items in «Відповідність результату» never block the start of development: they are closed during development, each only with addressed evidence and, where required, a recorded educator decision.
 
 3. Load and analyze the implementation context:
    - **REQUIRED**: Read `tasks.md` for the complete перелік задач and execution plan
@@ -193,24 +182,21 @@ You **MUST** consider the user input before proceeding (if not empty).
    - **Kubernetes/k8s**: `*.secret.yaml`, `secrets/`, `.kube/`, `kubeconfig*`, `*.key`, `*.crt`
 
 5. Parse tasks.md structure and extract:
-   - **Task phases**: Setup, Tests, Core, Integration, Polish
+   - **Task phases**: preparation, foundational prerequisites, one phase per Educational Need (`EN#`), final cross-cutting phase, and any appended `Convergence` phases
    - **Task dependencies**: Sequential vs parallel execution rules
-   - **Task details**: ID, description, file paths, parallel markers [P]
+   - **Task details**: ID, `EN#` label, routing annotation (`Artifact type` / `Executor`), description, file paths or external IDs, parallel markers [P]
    - **Execution flow**: Order and dependency requirements
 
 6. Execute implementation following the task plan:
    - **Phase-by-phase execution**: Complete each phase before moving to the next
    - **Respect dependencies**: Run sequential tasks in order, parallel tasks [P] can run together  
-   - **Follow TDD approach**: Execute test tasks before their corresponding implementation tasks
+   - **Verification order**: run a verification task only after the artifact task it verifies; for software or plugin work, execute test tasks before the corresponding implementation tasks
    - **File-based coordination**: Задачі, що змінюють ті самі файли, виконуються послідовно
    - **Validation checkpoints**: Verify each phase completion before proceeding
 
 7. Implementation execution rules:
-   - **Setup first**: Initialize project structure, dependencies, configuration
-   - **Tests before code**: If you need to write tests for contracts, entities, and integration scenarios
-   - **Core development**: Implement models, services, CLI commands, endpoints
-   - **Integration work**: Database connections, middleware, logging, external services
-   - **Polish and validation**: Unit tests, performance optimization, documentation
+   - **Preparation first**: edition structure, registered context, registry entries
+   - **Software or plugin work only**: when the plan includes code, follow its setup, test, implementation, and integration tasks as written
    - **Educational artifacts**: Edit each output in its declared authoritative system, preserve source links and authorial pedagogical choices, and verify the written state
    - **Human decisions**: Pause at an explicit human-in-the-loop task; do not mark it complete until the authorized educator supplies the decision
    - **Traceability**: Update affected dependencies, provenance, and `artifacts/registry.yaml`; do not commit credentials or learner submissions/grades
@@ -226,9 +212,8 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 9. Completion validation:
    - Verify all required tasks are completed
-   - Check that implemented features match the original specification
-   - Validate that tests pass and coverage meets requirements
-   - Confirm the implementation follows the technical plan
+   - Check that delivered artifacts match the specification and the plan
+   - For software or plugin work, validate that tests pass
    - For educational editions, apply the shared lifecycle completion gate, including authoritative-source consistency, learning alignment, required educator review, downstream impact, external-state verification, and registry/provenance currency
    - Confirm that no outline, skeleton, placeholder set, or minimally populated artifact is represented as a completed teaching artifact unless the requirements explicitly define that limited deliverable and the educator accepts its status
 
@@ -275,8 +260,8 @@ Report final status with summary of completed work.
 
 ## Done When
 
-- [ ] All tasks in tasks.md completed and marked `[X]`
-- [ ] Implementation validated against specification, plan, and test coverage
+- [ ] Every task in tasks.md is either completed and marked `[X]` or explicitly left open at a recorded human decision point, external dependency, or accepted gap
+- [ ] Delivered artifacts validated against the specification and plan; «Відповідність результату» items closed only with evidence
 - [ ] Extension hooks dispatched or skipped according to the rules in Mandatory Post-Execution Hooks above
 - [ ] Completion reported to user with summary of completed work
 
@@ -302,3 +287,8 @@ Report final status with summary of completed work.
 - позначення оновлюють, якщо артефакт суттєво змінює інший асистент.
 
 Артефакт без цього позначення не вважається готовим до передавання чи публікації.
+
+Позначення стверджує, що автор перевірив і відредагував зміст, тому воно набуває чинності лише після
+фактичної перевірки: доки рішення викладача щодо цього артефакту не зафіксовано в `reviews/`, артефакт
+лишається чернеткою і не отримує статусів `approved`, `published` чи `ready for use`, навіть якщо
+позначення вже розміщено.

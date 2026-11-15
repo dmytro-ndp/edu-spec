@@ -123,7 +123,7 @@ Given that edition description, do this:
 
 4. Load the resolved active `specification-template` file to understand required sections.
 
-5. **IF EXISTS**: Load `.specify/memory/constitution.md` for project principles and governance constraints.
+5. Load `.specify/memory/constitution.md` for the component's governing principles. If it does not exist or is still an unfilled template, tell the educator once, recommend `/edu-spec:principles`, record the absence under «Відсутній або суперечливий контекст», and continue.
 
    For educational-component editions, also load `artifacts/registry.yaml` if present and resolve the authoritative syllabus/work programme and relevant programme/curriculum sources before inventing requirements.
 
@@ -133,12 +133,13 @@ Given that edition description, do this:
     2. Extract key concepts from description
        Identify: actors, actions, data, constraints; for educational editions also identify lifecycle operation, required/optional context, learning outcomes, affected artifacts and systems of record, reserved educator decisions, and downstream impact
     3. For unclear aspects:
-       - Make informed guesses based on context and industry standards
+       - Make informed guesses only for non-normative details that do not change the normative, programme, assessment, or organizational context of the edition
+       - NEVER guess a characteristic of the Educational Component Profile or another normative or programme value (credits, hours, semesters, forms of control, ПРН, point allocation): take it from an authoritative source, or record it under «Відсутній або суперечливий контекст» with an owner and leave it for `/edu-spec:clarify`
        - Only mark with [NEEDS CLARIFICATION: specific question] if:
          - The choice significantly impacts feature scope or user experience
          - Multiple reasonable interpretations exist with different implications
          - No reasonable default exists
-       - **LIMIT: Maximum 3 [NEEDS CLARIFICATION] markers total**
+       - **LIMIT: Maximum 3 [NEEDS CLARIFICATION] markers total**; this limit applies to design choices only and never justifies guessing a normative value — record such gaps as missing context instead
        - Prioritize clarifications by impact: scope > security/privacy > user experience > technical details
     4. Fill the **Освітні потреби** section
        If no educational need can be determined: ERROR "Cannot determine educational needs"
@@ -154,27 +155,29 @@ Given that edition description, do this:
     9. Identify Key Entities (if data involved)
     10. Return: SUCCESS (spec ready for planning)
 
-6. Write the specification to SPEC_FILE using the template structure, replacing placeholders with concrete details derived from the feature description (arguments) while preserving section order and headings.
+7. Write the specification to SPEC_FILE using the template structure, replacing placeholders with concrete details derived from the feature description (arguments) while preserving section order and headings.
 
-7. **Specification Quality Validation**: After writing the initial spec, validate it against quality criteria:
+8. **Specification Quality Validation**: After writing the initial spec, validate it against quality criteria:
 
    a. **Create Spec Quality Checklist**: Generate a checklist file at `SPECIFY_FEATURE_DIRECTORY/checklists/requirements.md` using the checklist template structure with these validation items:
 
       ```markdown
-      # Specification Quality Checklist: [FEATURE NAME]
+      # Checklist вимог редакції: [НАЗВА РЕДАКЦІЇ]
+
+      ## Якість вимог
       
       **Purpose**: Validate specification completeness and quality before proceeding to planning
       **Created**: [DATE]
       **Feature**: [Link to specification.md]
       
-      ## Content Quality
+      ### Content Quality
       
       - [ ] No implementation details (languages, frameworks, APIs)
       - [ ] Focused on educational, methodological, or organizational value
       - [ ] Written for non-technical stakeholders
       - [ ] All mandatory sections completed
       
-      ## Requirement Completeness
+      ### Requirement Completeness
       
       - [ ] No [NEEDS CLARIFICATION] markers remain
       - [ ] Requirements are testable and unambiguous
@@ -188,16 +191,21 @@ Given that edition description, do this:
       - [ ] Scope is clearly bounded
       - [ ] Dependencies and assumptions identified
       
-      ## Feature Readiness
+      ### Readiness for planning
       
       - [ ] Усі вимоги до реалізації мають чіткі критерії відповідності вимогам
       - [ ] Educational Needs cover the edition's intended value
       - [ ] Edition meets measurable outcomes defined in Success Criteria
       - [ ] No implementation details leak into specification
       
-      ## Notes
+      ### Notes
       
       - Items marked incomplete require spec updates before `/edu-spec:clarify` or `/edu-spec:plan`
+      - All sections above belong to «Якість вимог»
+
+      ## Відповідність результату
+
+      <!-- Filled during development: one item per conformance criterion or readiness requirement of a delivered artifact; `[X]` only with addressed evidence. -->
       ```
 
    b. **Run Validation Check**: Review the spec against each checklist item:
