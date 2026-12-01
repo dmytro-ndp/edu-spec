@@ -1,227 +1,247 @@
 # edu-spec
 
-**Edu.Spec — це [GitHub Spec Kit](https://github.com/github/spec-kit), адаптований
-до освітніх цілей.** Spec Kit задає специфікаційно-керований підхід до розробки
-програмного забезпечення: спершу специфікація, потім план, задачі й реалізація.
-Edu.Spec переносить цей підхід на життєвий цикл освітнього компонента — силабус,
-лекції, практичні роботи, засоби оцінювання й навчальні ресурси розробляють і
-супроводжують так само.
+**Edu.Spec is [GitHub Spec Kit](https://github.com/github/spec-kit) adapted for
+educational purposes.** Spec Kit establishes a specification-driven approach to
+software development: the specification comes first, followed by the plan, the
+tasks, and the implementation. Edu.Spec transfers this approach to the lifecycle
+of an educational component, so that the syllabus, lectures, practical
+assignments, assessment instruments, and learning resources are developed and
+maintained in the same manner.
 
-Зміщено й предмет роботи, і критерії якості. Замість коду — навчальні артефакти;
-замість тестів — трасування до авторитетних джерел, педагогічна узгодженість,
-академічна доброчесність, прозорість використання AI та обов'язкові точки
-рішення викладача.
+Both the object of work and the quality criteria are shifted accordingly. Code is
+replaced by learning artifacts, and tests are replaced by traceability to
+authoritative sources, pedagogical alignment, academic integrity, transparency
+of AI use, and mandatory educator decision points.
 
-Концептуальна основа — *Specification-Driven AI Integration for Educational
+The conceptual foundation is *Specification-Driven AI Integration for Educational
 Component Lifecycle*.
 
-Розповсюджується як маркетплейс плагінів Claude Code **`dmytro-ndp`**.
+The project is distributed as the Claude Code plugin marketplace **`dmytro-ndp`**.
 
-## Центральна теза
+## Central Thesis
 
-Підхід **не змінює нормативну структуру освітнього процесу** і не встановлює
-нового нормативного циклу. Він накладає AI-інструментарій на нормативно зумовлені
-процеси розроблення, реалізації, моніторингу й оновлення освітньої програми та
-похідних документів компонента.
+The approach **does not alter the normative structure of the educational
+process**, nor does it introduce a new normative cycle. Rather, it overlays AI
+tooling on the normatively determined processes of developing, implementing,
+monitoring, and updating the educational programme and the documents of the
+component derived from it.
 
-Керований контур — специфікації, skills, версії, контекст і простежуваність —
-використовує **сам викладач** для авторського проєктування й розвитку компонента.
-Git, Spec Kit, плагіни та AI-агент є інструментальним середовищем,
-**а не суб'єктом освітньої діяльності**.
+The managed framework — specifications, skills, versions, context, and
+traceability — is employed **by the educator themselves** for the authorial
+design and further development of the component. Git, Spec Kit, the plugins,
+and the AI agent constitute an instrumental environment **and are not a subject
+of educational activity**.
 
-Монолітного документа «специфікація освітнього компонента» не існує. Формальну
-ідентичність дисципліни задає **силабус**; гнучкі governing principles —
-`constitution.md`; окремі значущі роботи — специфікації в `specs/`.
+There is no monolithic document entitled "educational component specification".
+The formal identity of the course is defined by the **syllabus**; flexible
+governing principles are recorded in `constitution.md`; and individual
+substantial pieces of work are described by the specifications in `specs/`.
 
-## Канонічне мапування термінів
+## Canonical Terminology Mapping
 
-Терміни інженерії програмного забезпечення адаптовані до освітньої діяльності.
-Це не переклад, а доменна домовленість — вона розводить потребу учасника
-освітнього процесу, цілісну роботу зі зміни компонента, окремі задачі та
-зафіксований стан.
+Software engineering terms have been adapted to educational activity. This is
+not a mere translation but a domain convention: it distinguishes the need of a
+participant in the educational process, a coherent body of work that changes the
+component, individual tasks, and a recorded state.
 
-| Термін SDD / Spec Kit | Доменний термін | Значення |
+| SDD / Spec Kit term | Domain term | Meaning |
 |---|---|---|
-| User Story | **Освітня потреба** (Educational Need) | потреба здобувача, викладача або іншого учасника: кому потрібен результат, який саме і яку освітню, методичну чи організаційну цінність має. Не задача і не результат навчання |
-| Functional Requirements | **Вимоги до реалізації** (Implementation Requirements) | перевірювані вимоги, що має бути забезпечено в результаті редакції |
-| Edge Cases | **Особливі випадки** | нетипові, граничні або виняткові ситуації, які треба явно врахувати |
-| Acceptance Criteria | **Критерії відповідності вимогам** (Conformance Criteria) | умови, за якими визначається відповідність результату потребам і вимогам |
-| Epic / Feature | **Редакція** (Edition) | іменована цілісна робота зі створення, оновлення або модифікації компонента чи артефактів; одна редакція — одна `specs/NNN-<short-name>/` |
-| Task | **Задача** | одиниця роботи в межах редакції; деталізується в `tasks.md` |
-| Version / Revision | **Версія** | зафіксований опублікований стан компонента; кілька редакцій можуть увійти до однієї версії |
+| User Story | **Educational Need** | the need of a learner, an educator, or another participant: who requires a result, which result precisely, and what educational, methodological, or organisational value it carries. It is neither a task nor a learning outcome |
+| Functional Requirements | **Implementation Requirements** | verifiable requirements that must be satisfied as a result of the edition |
+| Edge Cases | **Special Cases** | atypical, boundary, or exceptional situations that must be explicitly taken into account |
+| Acceptance Criteria | **Conformance Criteria** | conditions under which the conformance of the result to the needs and requirements is determined |
+| Epic / Feature | **Edition** | a named, coherent body of work that creates, updates, or modifies the component or its artifacts; one edition corresponds to one `specs/NNN-<short-name>/` directory |
+| Task | **Task** | a unit of work within an edition, elaborated in `tasks.md` |
+| Version / Revision | **Version** | a recorded, published state of the component; several editions may be included in a single version |
 
-Канонічний ланцюг специфікації:
+The canonical specification chain is as follows:
 
 ```
-освітня потреба → вимоги до реалізації → особливі випадки
-    → критерії відповідності вимогам → план → задачі
+educational need → implementation requirements → special cases
+    → conformance criteria → plan → tasks
 ```
 
-**Критерії відповідності вимогам ≠ критерії оцінювання.** Перші стосуються
-результату редакції, другі — результатів навчання здобувачів. Терміни навмисно
-розрізнені.
+**Conformance criteria ≠ assessment criteria.** The former concern the result of
+an edition, whereas the latter concern the learning outcomes attained by
+learners. The two terms are deliberately kept distinct.
 
-## Два рівні результатів навчання
+## Two Levels of Learning Outcomes
 
-| Рівень | Де визначається | Роль |
+| Level | Where it is defined | Role |
 |---|---|---|
-| **ПРН** (Program Learning Outcomes) | освітня програма спеціальності | успадкований авторитетний контекст; у редакції **не перевизначаються** — визначається, які з них підтримує компонент і як це простежується |
-| **ДРН** (Detailed Component Learning Outcomes) | специфікація редакції; сталий перелік компонента може вестися в `constitution.md` | операціоналізують пов'язані ПРН для конкретного змісту, активностей і оцінювання; достатньо конкретні, щоб на них проєктувати артефакти |
+| **PLO** (Programme Learning Outcomes) | the educational programme of the specialty | inherited authoritative context; PLOs are **not redefined** within an edition — the edition determines which of them the component supports and how this is traced |
+| **DLO** (Detailed Component Learning Outcomes) | the edition specification; a stable list for the component may be maintained in `constitution.md` | operationalise the related PLOs for specific content, activities, and assessment; they are sufficiently concrete to serve as a basis for artifact design |
 
-Один ПРН може деталізуватися кількома ДРН; кожен ДРН пов'язується щонайменше з
-одним ПРН. **Твердження про покриття формулюються на рівні ПРН** — покриття ДРН
-саме собою нічого не доводить, доки не показано зіставлення. ДРН не може
-непомітно створити новий програмний результат або суперечити програмі.
+A single PLO may be elaborated into several DLOs, and each DLO is linked to at
+least one PLO. **Coverage claims are formulated at the PLO level**: coverage of
+DLOs proves nothing in itself until the mapping has been demonstrated. A DLO may
+neither covertly create a new programme outcome nor contradict the programme.
 
 ```
-освітня програма → ПРН → ДРН → зміст і активності
-    → завдання й засоби оцінювання → свідчення досягнення → перегляд
+educational programme → PLO → DLO → content and activities
+    → assignments and assessment instruments → evidence of attainment → review
 ```
 
-## Профіль освітнього компонента
+## Educational Component Profile
 
-Обов'язковий програмний контекст будь-якої редакції — **профіль освітнього
-компонента** (Educational Component Profile): структуроване представлення
-характеристик, що походять із нормативних, програмних, організаційних і
-локальних авторитетних джерел.
+The mandatory programme context of every edition is the **Educational Component
+Profile**: a structured representation of the characteristics derived from
+normative, programme-level, organisational, and local authoritative sources.
 
-Профіль **семестрово чутливий**: якщо форма контролю, розподіл балів, види занять
-або навантаження відрізняються між семестрами, вони фіксуються окремо для кожного.
+The profile is **semester-sensitive**: where the form of assessment, the
+distribution of points, the class types, or the workload differ between
+semesters, they are recorded separately for each semester.
 
-Профіль **не є новим нормативним документом** і не замінює освітню програму,
-навчальний план, робочу програму чи силабус. Він не мусить дублюватися в кожній
-специфікації повним текстом — допускаються стабільні посилання, — але на момент
-виконання всі релевантні характеристики мають бути однозначно визначені.
-**Невідомі або суперечливі характеристики AI не заповнює припущеннями.**
+The profile **is not a new normative document** and does not replace the
+educational programme, the curriculum, the course work programme, or the
+syllabus. It need not be reproduced in full in every specification — stable
+references are permitted — but all relevant characteristics must be
+unambiguously defined at the time of execution. **The AI does not fill in
+unknown or contradictory characteristics with assumptions.**
 
-## Модель skills
+## Skills Model
 
-| Рівень | Призначення |
+| Level | Purpose |
 |---|---|
-| **Core Skills** | інфраструктурний рівень: робота зі специфікаціями та контекстом — аналіз, перевірка узгодженості, трасування, аналіз впливу змін, формування прикладних skills. Не містять предметного змісту |
-| **Методичні** | «як викладати, організовувати навчання та оцінювати» |
-| **Предметні** | «чого навчати»: об'єкти вивчення, теоретичний зміст, методи, інструменти, типові помилки, ознаки правильності |
-| **Прикладні комбіновані** | поєднують методичну й предметну складові для конкретної операції — наприклад, перевірка практичної роботи |
+| **Core skills** | the infrastructure level: working with specifications and context — analysis, consistency checking, traceability, change-impact analysis, and the creation of applied skills. They contain no subject-matter content |
+| **Methodological** | "how to teach, organise learning, and assess" |
+| **Subject-matter** | "what to teach": objects of study, theoretical content, methods, tools, typical errors, indicators of correctness |
+| **Applied (combined)** | combine the methodological and subject-matter components for a specific operation — for example, the review of a practical assignment |
 
-### Життєвий цикл редакції
+### Edition Lifecycle
 
 ```
 principles → specify → clarify → checklist → plan → tasks → analyze → develop → complete
 ```
 
-Назви skills описують роботу викладача, а не процес розробки ПЗ. Відповідність
-командам Spec Kit:
+The skill names describe the work of the educator rather than the software
+development process. Their correspondence to Spec Kit commands is as follows:
 
-| Skill Edu.Spec | Команда Spec Kit | Що робить |
+| Edu.Spec skill | Spec Kit command | Function |
 |---|---|---|
-| `principles` | `constitution` | сталі принципи компонента в `constitution.md`; не заміняє силабус |
-| `specify` | `specify` | специфікація редакції у `specs/NNN-<назва>/specification.md` |
-| `clarify` | `clarify` | уточнення специфікації запитаннями до викладача |
-| `checklist` | `checklist` | перевірка якості вимог у `checklists/requirements.md` |
-| `plan` | `plan` | як буде виконано редакцію: артефакти, системи запису, точки рішення викладача |
-| `tasks` | `tasks` | задачі в порядку залежностей |
-| `analyze` | `analyze` | узгодженість специфікації, плану й задач, зокрема результатів, активностей і оцінювання |
-| `develop` | `implement` | розроблення артефактів через спеціалізації |
-| `complete` | `converge` | звірка створеного зі специфікацією та дозапис незакритих задач |
+| `principles` | `constitution` | the stable principles of the component in `constitution.md`; does not replace the syllabus |
+| `specify` | `specify` | the edition specification in `specs/NNN-<name>/specification.md` |
+| `clarify` | `clarify` | refinement of the specification through questions to the educator |
+| `checklist` | `checklist` | quality review of the requirements in `checklists/requirements.md` |
+| `plan` | `plan` | how the edition will be carried out: artifacts, systems of record, educator decision points |
+| `tasks` | `tasks` | tasks ordered by their dependencies |
+| `analyze` | `analyze` | consistency of the specification, plan, and tasks, including the alignment of outcomes, activities, and assessment |
+| `develop` | `implement` | development of artifacts through specialisations |
+| `complete` | `converge` | reconciliation of the produced work against the specification and appending of outstanding tasks |
 
-`implement` перейменовано на `develop` свідомо: у нормативній мові
-«реалізація освітнього компонента» означає його викладання, а ці skills
-виконують **розроблення** артефактів. Команду Spec Kit `taskstoissues` не
-перенесено: `tasks.md` лишається єдиним обліком задач редакції.
+`implement` was deliberately renamed `develop`: in normative usage, the
+"implementation of an educational component" denotes its delivery (teaching),
+whereas these skills perform the **development** of artifacts. The Spec Kit
+command `taskstoissues` has not been carried over: `tasks.md` remains the sole
+record of the tasks of an edition.
 
-### Розроблення: оркестратор і шість спеціалізацій
+### Development: An Orchestrator and Six Specialisations
 
-`/edu-spec:develop` — **оркестратор**: визначає тип артефакту для кожної задачі
-`tasks.md` і передає виконання відповідній спеціалізації. Якщо задача поєднує
-кілька типів артефактів або не має однозначного виконавця, це **дефект
-декомпозиції** — `tasks.md` уточнюється до виконання.
+`/edu-spec:develop` is an **orchestrator**: it determines the artifact type for
+each task in `tasks.md` and delegates its execution to the appropriate
+specialisation. If a task combines several artifact types or lacks an
+unambiguous executor, this constitutes a **decomposition defect**, and
+`tasks.md` must be refined before execution.
 
-| Спеціалізація | Клас артефакту | Ключова відмінність вимог |
+| Specialisation | Artifact class | Key distinction in requirements |
 |---|---|---|
-| `develop-course-document` | нормативний документ компонента | пріоритет авторитетних джерел, встановлена закладом структура, межі затвердження, розрізнення ПРН і ДРН |
-| `develop-lecture` | лекція | зв'язний наратив, відповідність тривалості, нотатки доповідача, прив'язка тверджень і візуалів до джерел |
-| `develop-guided-activity` | кероване заняття | спільний каркас із обов'язковим режимом: practical, seminar, laboratory |
-| `develop-assignment` | навчальне завдання | повні learner-facing інструкції, deliverables, доброчесність; для варіантів — розв'язуваність і зіставність |
-| `develop-assessment` | засіб оцінювання | blueprint, валідність, справедливість, покриття ДРН із трасуванням до ПРН, розділення інструментів і ключів |
-| `develop-study-aid` | навчальний ресурс | точність, навігація, доступність, трасування до джерел, ліцензування й атрибуція |
+| `develop-course-document` | normative document of the component | precedence of authoritative sources, institutionally prescribed structure, approval boundaries, distinction between PLOs and DLOs |
+| `develop-lecture` | lecture | coherent narrative, fit to the allotted duration, speaker notes, anchoring of claims and visuals to sources |
+| `develop-guided-activity` | guided class session | a shared framework with a mandatory mode: practical, seminar, or laboratory |
+| `develop-assignment` | learning assignment | complete learner-facing instructions, deliverables, integrity; for variant-based assignments, solvability and comparability |
+| `develop-assessment` | assessment instrument | blueprint, validity, fairness, DLO coverage traced to PLOs, separation of instruments from answer keys |
+| `develop-study-aid` | learning resource | accuracy, navigability, accessibility, traceability to sources, licensing and attribution |
 
-Нова спеціалізація створюється **лише** тоді, коли з'являється клас артефакту з
-істотно іншими критеріями готовності, які не виражаються режимом або контекстом
-наявної. Спеціалізація не прив'язана до файлового формату: DOCX, Google Slides,
-Markdown чи ресурс LMS визначають спосіб зберігання, а не педагогічні критерії.
+A new specialisation is created **only** when a class of artifacts emerges whose
+readiness criteria differ substantially and cannot be expressed through the mode
+or context of an existing specialisation. A specialisation is not bound to a
+file format: DOCX, Google Slides, Markdown, or an LMS resource determines the
+storage method, not the pedagogical criteria.
 
-> **Поточна повнота.** Плагін містить усі шість спеціалізацій, але
-> `develop-course-document` і `develop-guided-activity` поки містять
-> інституційно прив'язаний зміст (форма силабусу й рубрикація методичних
-> вказівок ЧДБК). За [межею застосовності](#межа-застосовності) такий зміст
-> належить до плагіна курсу; їх узагальнення — окрема робота.
+> **Current completeness.** The plugin contains all six specialisations;
+> however, `develop-course-document` and `develop-guided-activity` still
+> contain institution-specific content (the syllabus template and the section
+> structure of the methodological guidelines of ЧДБК, Cherkasy State Business
+> College). According to the [scope of applicability](#scope-of-applicability),
+> such content belongs in the course plugin; generalising these specialisations
+> is a separate undertaking.
 
-## Види контексту
+## Types of Context
 
-Контекст — це **роль джерела в конкретній операції**, а не клас сутностей. Один
-документ буває виходом одного skill і вхідним контекстом іншого.
+Context is **the role of a source in a particular operation**, not a class of
+entities. The same document may be the output of one skill and the input context
+of another.
 
-| Вид | Приклади |
+| Type | Examples |
 |---|---|
-| Нормативно-правовий | закони, стандарти освіти, професійні стандарти, локальні положення, вимоги доброчесності |
-| Програмний | освітня програма, компетентності, ПРН, навчальний план, матриці відповідності |
-| Контекст компонента | робоча програма, силабус, ДРН, система та критерії оцінювання |
-| Навчально-методичний | конспекти, презентації, методичні рекомендації, завдання, матеріали контролю |
-| Предметний | наукові й професійні джерела, стандарти галузі, технології, інструменти |
-| Операційний | вид заняття, поточна тема, робота здобувача, попередній зворотний зв'язок, доступне середовище |
-| Технічний | версії skills, специфікації, конфігурація AI tooling, відомості про походження |
+| Normative and legal | laws, educational standards, professional standards, local regulations, academic integrity requirements |
+| Programme | the educational programme, competences, PLOs, the curriculum, alignment matrices |
+| Component | the course work programme, the syllabus, DLOs, the assessment system and criteria |
+| Teaching and methodological | lecture notes, presentations, methodological guidelines, assignments, assessment materials |
+| Subject-matter | scholarly and professional sources, industry standards, technologies, tools |
+| Operational | the class type, the current topic, the learner's work, prior feedback, the available environment |
+| Technical | skill versions, specifications, AI tooling configuration, provenance information |
 
-## Плагіни
+## Plugins
 
-| Плагін | Зміст | Докладно |
+| Plugin | Contents | Details |
 |---|---|---|
-| `edu-spec` | 15 skill-ів життєвого циклу освітнього компонента | [README плагіна](plugins/edu-spec/README.md) |
+| `edu-spec` | 15 skills covering the lifecycle of an educational component | [Plugin README](plugins/edu-spec/README.md) |
 
 ```bash
 claude plugin marketplace add git@github.com:dmytro-ndp/edu-spec.git
 claude plugin install edu-spec@dmytro-ndp
 ```
 
-Плагін самодостатній: шаблони й скрипти вбудовані, CLI `specify` не потрібен.
-Контракт із репозиторієм курсу — у [README плагіна](plugins/edu-spec/README.md).
+The plugin is self-contained: templates and scripts are bundled, and the
+`specify` CLI is not required. The contract with the course repository is
+described in the [plugin README](plugins/edu-spec/README.md).
 
-## Принципи, які визначають поведінку skills
+## Principles Governing Skill Behaviour
 
-- **Нормативна першість.** Специфікації не створюють самостійних нормативних
-  вимог і не є щаблем нормативної ієрархії — це керована проєкція рішень.
-- **Академічна свобода.** Авторське методичне бачення фіксується явно; висновки,
-  виведені з попередніх матеріалів, є **пропозиціями**, що потребують підтвердження.
-- **Інтеграція, а не заміщення.** AI не заміщає викладача в рішеннях про зміст,
-  методи й оцінку.
-- **Пропорційний людський нагляд.** Звіт skill не є затвердженням.
-- **Узгодженість** результатів, викладання й оцінювання — наскрізна перевірка.
-- **Доброчесність і прозорість AI.** Артефакт із титульним аркушем несе внизу
-  першої сторінки: «Підготовлено за допомогою {AI}; зміст перевірено й
-  відредаговано автором». Назва визначається з **фактичного** виконання поточної
-  редакції — її не вигадують і не успадковують із попередньої версії.
-- **Простежуваність змін.** Значуща зміна йде flow-forward — новою редакцією, а не
-  переписуванням історичного наміру завершеної.
-- **Дані здобувачів — runtime context.** Роботи, персональні дані, облікові дані й
-  оцінки не потрапляють до репозиторію чи пакета плагіна.
+- **Normative primacy.** Specifications neither create independent normative
+  requirements nor form a tier of the normative hierarchy; they are a managed
+  projection of decisions.
+- **Academic freedom.** The author's methodological vision is recorded
+  explicitly; conclusions inferred from earlier materials are **proposals** that
+  require confirmation.
+- **Integration rather than substitution.** The AI does not replace the educator
+  in decisions concerning content, methods, and assessment.
+- **Proportionate human oversight.** A skill's report does not constitute
+  approval.
+- **Alignment** of outcomes, teaching, and assessment is a cross-cutting check.
+- **Integrity and AI transparency.** An artifact with a title page carries, at
+  the bottom of its first page, the statement "Підготовлено за допомогою {AI};
+  зміст перевірено й відредаговано автором" ("Prepared with the assistance of
+  {AI}; the content has been reviewed and edited by the author"). The name is
+  determined from the **actual** execution of the current edition; it is
+  neither invented nor inherited from a previous version.
+- **Change traceability.** A substantial change proceeds flow-forward, as a new
+  edition, rather than by rewriting the historical intent of a completed one.
+- **Learner data is runtime context.** Learners' submissions, personal data,
+  credentials, and grades are never committed to the repository or included in
+  the plugin package.
 
-## Межа застосовності
+## Scope of Applicability
 
-Плагін узагальнений і не містить реквізитів закладу освіти. Усе інституційно
-прив'язане — форма силабусу, рубрикація методичних вказівок, критерії оцінювання
-конкретного коледжу, інструменти перевірки студентських робіт з конкретної
-дисципліни — належить до плагіна відповідного курсу.
+The plugin is generalised and contains no details specific to any educational
+institution. Everything that is institution-specific — the syllabus template,
+the section structure of methodological guidelines, a particular college's
+assessment criteria, and tools for reviewing student work in a particular
+course — belongs in the plugin of the corresponding course.
 
-Рекомендована топологія: **одна дисципліна — один репозиторій — один
-repo-scoped marketplace**, зі спільним ядром в окремому репозиторії. Цей
-репозиторій і є таким ядром.
+The recommended topology is **one course — one repository — one repo-scoped
+marketplace**, with a shared core in a separate repository. The present
+repository is that core.
 
-## Походження
+## Provenance
 
-Раніше ці skills жили в репозиторії курсу «Бази даних» під іменем `edu-speckit-*`
-і залежали від CLI `specify`. Обидві залежності знято: простір імен —
-`edu-spec:*`, шаблони й скрипти вбудовані в плагін.
+These skills previously resided in the repository of the "Databases" course
+under the name `edu-speckit-*` and depended on the `specify` CLI. Both
+dependencies have since been removed: the namespace is now `edu-spec:*`, and the
+templates and scripts are bundled with the plugin.
 
-Згодом skills отримали освітні назви (див. [життєвий цикл
-редакції](#життєвий-цикл-редакції)), а файл специфікації — повну назву
-`specification.md`. Редакції, створені раніше зі `spec.md`, працюють без
-міграції: плагін розпізнає старий файл.
+The skills were subsequently given education-oriented names (see [Edition
+Lifecycle](#edition-lifecycle)), and the specification file received the full
+name `specification.md`. Editions created earlier with `spec.md` continue to
+work without migration, as the plugin recognises the legacy file.
