@@ -1,128 +1,130 @@
-# Специфікація редакції освітнього компонента: [НАЗВА РЕДАКЦІЇ]
+# Module Edition Specification: [EDITION NAME]
 
-> Специфікація ведеться українською мовою. Англійська застосовується лише для точних предметних термінів, офіційних назв, стандартів, команд, форматів, ID, URL, шляхів і машинозчитуваних ключів.
+> The specification is written in academic English. German is used only for the verbatim titles and quotations of German legal and institutional instruments (e.g. *Modulhandbuch*, *Prüfungsordnung*), official names, and machine-readable keys.
 
-**Редакція**: `[###-назва-редакції]`
-**Створено**: [ДАТА]
-**Статус**: Чернетка
-**Вхідний опис**: "$ARGUMENTS"
-**Операція життєвого циклу**: [розроблення / реалізація / моніторинг / перегляд / оновлення]
-**Освітній компонент**: [назва, код, освітня програма]
-**Авторитетні джерела**: [силабус/робоча програма, ОП/ОПП, навчальний план, матриці, інституційні та нормативні джерела]
-**Результати й системи обліку**: [документ/матеріал/skill/інтеграція → авторитетна система]
+**Edition**: `[###-edition-name]`
+**Created**: [DATE]
+**Status**: Draft
+**Input description**: "$ARGUMENTS"
+**Lifecycle operation**: [development / delivery / monitoring / review / update]
+**Module**: [title, module number, degree programme and degree, Fachbereich]
+**Authoritative sources**: [module description in the module handbook, SPO and ABPO (versions and effective dates), study plan, semester announcements, Hochschule Fulda guidelines]
+**Outputs and systems of record**: [document/material/skill/integration → authoritative system]
 
-> Одна редакція може охоплювати одну або кілька освітніх потреб. Освітня потреба не є задачею або результатом навчання. Редакція не замінює силабус і не специфікує освітній компонент у цілому.
+> One edition may cover one or more educational needs. An educational need is neither a task nor a learning outcome. An edition does not replace the module description and does not specify the module as a whole.
 
-## Освітні потреби *(обов’язково)*
+## Educational Needs *(mandatory)*
 
 <!--
-  Освітня потреба (Educational Need) коротко фіксує:
-  1) кому — здобувачу освіти, викладачу або іншому учаснику освітнього процесу;
-  2) що потрібно — бажаний результат або можливість;
-  3) навіщо — освітню, методичну або організаційну цінність.
+  An Educational Need briefly states:
+  1) for whom — a learner, an educator or another participant in the educational process;
+  2) what is needed — the desired result or capability;
+  3) why — the educational, methodological or organisational value.
 
-  Використовуйте EN1, EN2, ... . Розташовуйте потреби за пріоритетом. Кожна потреба
-  повинна мати незалежний спосіб перевірки. Освітня потреба є джерелом вимог
-  до реалізації, але не підміняє їх і не містить критеріїв CC безпосередньо.
+  Use EN1, EN2, ... . Order the needs by priority. Every need must have an
+  independent means of verification. An educational need is a source of
+  implementation requirements but does not replace them and does not contain CC
+  criteria directly.
 -->
 
-### Освітня потреба EN1 — [коротка назва] (Пріоритет: P1)
+### Educational Need EN1 — [short title] (Priority: P1)
 
-**Учасник**: [здобувач освіти / викладач / інша уповноважена роль]
+**Participant**: [learner / educator / other authorised role]
 
-**Потреба**: [який результат або можливість потрібні]
+**Need**: [which result or capability is needed]
 
-**Цінність**: [освітня, методична або організаційна цінність]
+**Value**: [educational, methodological or organisational value]
 
-**Чому такий пріоритет**: [обґрунтування]
+**Why this priority**: [justification]
 
-**Незалежна перевірка**: [як перевірити задоволення EN1 окремо]
+**Independent verification**: [how to verify that EN1 is satisfied on its own]
 
-**Перевірні приклади потреби**:
+**Verifiable examples of the need**:
 
-1. **За умови** [початковий стан], **коли** [дія або перевірка], **тоді** [очікуваний результат].
-2. **За умови** [початковий стан], **коли** [дія або перевірка], **тоді** [очікуваний результат].
-
----
-
-### Освітня потреба EN2 — [коротка назва] (Пріоритет: P2)
-
-**Учасник**: [учасник освітнього процесу]
-
-**Потреба**: [бажаний результат або можливість]
-
-**Цінність**: [освітня, методична або організаційна цінність]
-
-**Чому такий пріоритет**: [обґрунтування]
-
-**Незалежна перевірка**: [спосіб перевірки]
-
-**Перевірні приклади потреби**:
-
-1. **За умови** [початковий стан], **коли** [дія або перевірка], **тоді** [очікуваний результат].
+1. **Given** [initial state], **when** [action or check], **then** [expected result].
+2. **Given** [initial state], **when** [action or check], **then** [expected result].
 
 ---
 
-[Додайте інші освітні потреби EN3, EN4, ... за необхідності]
+### Educational Need EN2 — [short title] (Priority: P2)
 
-## Вимоги *(обов’язково)*
+**Participant**: [participant in the educational process]
 
-### Контекст і простежуваність *(обов’язково)*
+**Need**: [desired result or capability]
 
-- **Обов’язковий контекст**: [джерела, без яких робота не може завершитися]
-- **Додатковий контекст**: [джерела, що покращують результат]
-- **Відсутній або суперечливий контекст**: [прогалина, власник, спосіб вирішення/ескалації]
-- **Ланцюг простежуваності**: [освітня потреба EN → вимога IR → особливий випадок → критерій відповідності CC → план → задача → доказ]
-- **Зачеплені артефакти**: [ID, розташування, залежності й система обліку]
+**Value**: [educational, methodological or organisational value]
 
-### Вимоги до реалізації
+**Why this priority**: [justification]
 
-- **IR-001**: Редакція MUST [конкретний перевірний результат].
-- **IR-002**: Артефакт MUST [конкретна властивість або узгодження].
-- **IR-003**: Уповноважена роль MUST [рішення або перевірка].
+**Independent verification**: [means of verification]
 
-### Особливі випадки
+**Verifiable examples of the need**:
 
-- [Конфлікт авторитетних джерел або межа повноважень]
-- [Недоступність середовища чи артефакта]
-- [Виняток, неоднозначність або недостатність доказів]
+1. **Given** [initial state], **when** [action or check], **then** [expected result].
 
-### Критерії відповідності вимогам
+---
 
-> Критерії `CC-###` визначають, чи відповідає результат редакції освітнім потребам і вимогам `IR-###`. Вони не є критеріями оцінювання навчальних досягнень здобувача.
+[Add further educational needs EN3, EN4, ... as necessary]
 
-- **CC-001** `[EN1, IR-001]`: [перевірна умова відповідності результату редакції].
-- **CC-002** `[EN2, IR-002]`: [перевірна умова відповідності артефакта].
+## Requirements *(mandatory)*
 
-### Педагогічні вимоги, ШІ та врядування
+### Context and traceability *(mandatory)*
 
-- **Узгодження навчання**: [результати навчання та узгодження викладання, навчання й оцінювання]
-- **Авторське методичне бачення**: [принципи та зарезервовані рішення викладача]
-- **Академічна доброчесність і використання ШІ**: [дозволене, заборонене, декларування]
-- **Глибина інтеграції ШІ**: [мінімальна / допоміжна / контекстно-адаптивна / формалізована-глибока та обґрунтування]
-- **Людський нагляд**: [режим, відповідальна роль, точка рішення, перевизначення, ескалація]
-- **Врядування даними**: [мінімізація, доступ, зберігання, заборонені копії]
-- **Походження**: [джерела, версії, конфігурація, результат і рішення перевірки]
+- **Required context**: [sources without which the work cannot be completed]
+- **Optional context**: [sources that improve the result]
+- **Missing or contradictory context**: [gap, owner, means of resolution/escalation]
+- **Traceability chain**: [educational need EN → requirement IR → special case → conformance criterion CC → plan → task → evidence]
+- **Affected artifacts**: [ID, location, dependencies and system of record]
 
-### Ключові сутності *(якщо застосовно)*
+### Implementation Requirements
 
-- **[Сутність]**: [значення, основні атрибути та зв’язки без деталей реалізації]
+- **IR-001**: The edition MUST [specific verifiable result].
+- **IR-002**: The artifact MUST [specific property or alignment].
+- **IR-003**: The authorised role MUST [decision or check].
 
-## Критерії успіху *(обов’язково)*
+### Special Cases
 
-### Вимірювані результати
+- [Conflict between authoritative sources or a boundary of authority]
+- [Unavailability of an environment or artifact]
+- [Exception, ambiguity or insufficient evidence]
 
-- **SC-001**: [частка освітніх потреб із повними критеріями й простежуваністю]
-- **SC-002**: [частка результатів навчання, пов’язаних з активністю, оцінюванням і доказом]
-- **SC-003**: [комплектність і узгодженість зачеплених артефактів]
-- **SC-004**: [результат людської та зовнішньої перевірки]
+### Conformance Criteria
 
-## Припущення
+> The `CC-###` criteria determine whether the result of the edition satisfies the educational needs and the `IR-###` requirements. They are not criteria for assessing learners' achievement.
 
-- [Обґрунтоване припущення, яке не створює нормативної вимоги]
-- [Залежність від джерела, середовища або рішення]
+- **CC-001** `[EN1, IR-001]`: [verifiable condition for the conformance of the edition's result].
+- **CC-002** `[EN2, IR-002]`: [verifiable condition for the conformance of an artifact].
 
-## Поза межами та зарезервовані рішення
+### Pedagogical, AI and governance requirements
 
-- [Що редакція не змінює]
-- [Рішення викладача або іншої уповноваженої ролі]
+- **Learning alignment**: [PLO → MLO → DLO and the alignment of teaching, learning and assessment]
+- **Assessment frame**: [examination (*Prüfungsleistung*), coursework (*Studienleistung*), examination prerequisites, grading scale and conversion as fixed by the ABPO, SPO and module description]
+- **Authorial methodological vision**: [principles and decisions reserved for the educator]
+- **Academic integrity and AI use**: [permitted, prohibited, declaration (*Eigenständigkeitserklärung*)]
+- **Depth of AI integration**: [minimal / assistive / context-adaptive / formalised-deep, with justification]
+- **Human oversight**: [mode, responsible role, decision point, override, escalation]
+- **Data governance**: [minimisation under the GDPR, access, retention, prohibited copies]
+- **Provenance**: [sources, versions, configuration, result and review decision]
+
+### Key Entities *(if applicable)*
+
+- **[Entity]**: [meaning, main attributes and relationships, without implementation detail]
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: [share of educational needs with complete criteria and traceability]
+- **SC-002**: [share of learning outcomes linked to an activity, assessment and evidence]
+- **SC-003**: [completeness and consistency of the affected artifacts]
+- **SC-004**: [result of the human and external review]
+
+## Assumptions
+
+- [A justified assumption that creates no normative requirement]
+- [Dependency on a source, environment or decision]
+
+## Out of Scope and Reserved Decisions
+
+- [What the edition does not change]
+- [Decisions of the educator, examiner or another authorised role]

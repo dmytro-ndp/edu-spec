@@ -1,9 +1,9 @@
 ---
 name: "develop-assessment"
-description: "Створювати або оновлювати засоби оцінювання, рубрики, тести, контрольні роботи та ключі з узгодженням результатів, справедливістю, валідністю, доброчесністю й контрольованим розкриттям."
+description: "Create or update assessment instruments, rubrics, tests, written examinations and answer keys — and tools for reviewing submitted work — with outcome alignment, fairness, validity, integrity, controlled disclosure and grading on the German scale of the applicable examination regulations."
 ---
 
-# Розроблення засобу оцінювання
+# Developing an Assessment Instrument
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md), the
 project constitution, applicable IDs in `specification.md`, and the single
@@ -11,304 +11,340 @@ project constitution, applicable IDs in `specification.md`, and the single
 not ordinary practice. Do not invent grading rules or treat inherited material
 as authorization.
 
-Name the outcome level for every assessed item. **ПРН** are the programme's
-verbatim outcomes; **ДРН** are the constitution's and specification's
-decomposition and must each trace to at least one ПРН. Coverage claims MUST be
-expressed at ПРН level: demonstrating that items cover ДРН proves nothing about
-programme coverage unless the mapping is shown.
+Name the outcome level for every assessed item. **MLO** are the module
+description's verbatim outcomes (supporting the programme's **PLO**); **DLO** are
+the constitution's and specification's decomposition and must each trace to at
+least one MLO. Coverage claims MUST be expressed at MLO level: demonstrating that
+items cover DLOs proves nothing about module coverage unless the mapping is shown.
 
-Read authorized outcomes, form, weighting, thresholds, attempts and
-accommodations. Create a blueprint mapping each item to outcomes, cognitive
-level, evidence, criteria, score and expected effort. Provide observable
-criteria and a rubric/key for reproducible judgment, acceptable alternatives
-and escalation of ambiguity. Check coverage, difficulty, time feasibility,
-consistency, bias, accessibility, integrity, AI policy and variant comparability.
+Read the authorized frame from the ABPO, the SPO, the module description and the
+examiner's semester announcement: assessment category (*Prüfungsleistung*,
+*Studienleistung*, *Prüfungsvorleistung*), examination form, duration or scope,
+weighting, the grading scale (German scale 1.0–5.0 with the steps permitted by
+the applicable ABPO; 4.0 is the lowest pass grade) and the announced conversion
+of points to grades, permitted aids, AI rules, retake regime and approved
+disadvantage compensation. Create a blueprint mapping each item to outcomes,
+cognitive level, evidence, criteria, score and expected effort. Provide
+observable criteria and a rubric/key for reproducible judgment, acceptable
+alternatives and escalation of ambiguity. Check coverage, difficulty, time
+feasibility, consistency, bias, accessibility, integrity, AI policy (taking
+account of the Hochschule Fulda guidance *Prüfen in Zeiten von generativer KI*
+on AI-resilient formats) and variant comparability.
 
 Separate learner instruments from restricted keys, solutions and moderation
-notes. Use synthetic or authorized data and respect privacy. Reason through or
-pilot each item as required and record defects, corrections and criterion-level
-evidence. Publication or an answer key alone never establishes validity or
-`ready for use`.
+notes. Use synthetic or authorized data and respect privacy (GDPR). Reason
+through or pilot each item as required and record defects, corrections and
+criterion-level evidence. Publication or an answer key alone never establishes
+validity or `ready for use`. Grades are awarded by the examiner; no instrument or
+tool awards them.
 
-## Артефакт містить лише те, що потрібно його адресатові
+## The artifact contains only what its audience needs
 
-Готовий артефакт — навчальний документ, а не звіт про його виготовлення. Не вноси
-до нього службових деталей процесу: тип артефакту й виконавця skill, стан чернетки,
-номер редакції, шляхи до файлів репозиторію, ідентифікатори вимог (`IR-…`, `CC-…`,
-`ДРН-…`), рядки походження на кшталт «за `drafts/…`», пояснення методичних рішень
-укладача, переліки прогалин, метатекст про те, як матеріал узгоджено з результатами
-навчання, і розділи «Стан доказу».
+A finished artifact is a teaching document, not a report on how it was made. Do
+not put process details into it: the artifact type and the executing skill, draft
+status, edition number, repository file paths, requirement identifiers (`IR-…`,
+`CC-…`, `DLO-…`), provenance lines such as "based on `drafts/…`", explanations of
+the author's methodological decisions, lists of gaps, meta-text on how the
+material was aligned with the learning outcomes, or "Evidence status" sections.
 
-Простежуваність, стан, прогалини й докази ведуться в `specification.md`, `checklists/`,
-`reviews/`, записах походження та `artifacts/registry.yaml` — не в матеріалі, який
-отримує здобувач освіти або викладач-користувач. Виняток — відомості, яких вимагає
-сама форма документа: бібліографічні посилання, рядок «Джерело:» під таблицею чи
-рисунком, вихідні дані видання, гриф і реквізити затвердження.
+Traceability, status, gaps and evidence are kept in `specification.md`,
+`checklists/`, `reviews/`, provenance records and `artifacts/registry.yaml` — not
+in the material that the learner or the educator-user receives. The exception is
+information required by the form of the document itself: bibliographic
+references, a "Source:" line under a table or figure, publication details, and
+the approval details of an official document.
 
-Перед здачею перечитай артефакт очима адресата: кожен абзац має відповідати на
-питання «що робити, як робити, за чим оцінять». Абзац, який пояснює, чому матеріал
-саме такий або як його створювали, вилучають.
+Before handing over, reread the artifact through the eyes of its audience: every
+paragraph must answer "what to do, how to do it, and against what it will be
+assessed". A paragraph that explains why the material is the way it is, or how it
+was produced, is removed.
 
-## Позначення про використання ШІ
+## AI-use statement
 
-Кожний навчальний артефакт, створений або суттєво змінений за допомогою ШІ, MUST містити
-**внизу титульної сторінки** (титульного слайда, першої сторінки документа) позначення:
+Every teaching artifact created or substantially changed with the help of AI MUST
+carry, **at the bottom of the title page** (the title slide or the first page of
+the document), the statement:
 
-> Підготовлено за допомогою {AI}; зміст перевірено й відредаговано автором.
+> Prepared with the assistance of {AI}; content reviewed and edited by the author.
 
-`{AI}` — назва саме того ШІ-асистента, який фактично виконував цей skill і генерував
-артефакт (наприклад: `Claude`, `GPT-5`, `Gemini`). Назву не вигадують і не успадковують
-з інших артефактів: якщо артефакт створювався кількома асистентами, перелічують тих,
-чий внесок є в поточній версії.
+`{AI}` is the name of the AI assistant that actually executed this skill and
+generated the artifact (for example: `Claude`, `GPT-5`, `Gemini`). The name is
+neither invented nor inherited from other artifacts: if several assistants worked
+on the artifact, list those whose contribution is present in the current version.
 
-Вимоги до оформлення:
+Formatting requirements:
 
-- розміщення — нижня частина титульної сторінки, окремим рядком;
-- кегль менший за основний текст, колір із достатнім контрастом до тла;
-- позначення не замінює авторства: автор артефакту залишається зазначеним окремо;
-- формулювання не пом'якшують і не розширюють — відповідальність за зміст несе автор,
-  який його перевірив і відредагував;
-- позначення оновлюють, якщо артефакт суттєво змінює інший асистент.
+- placement — the lower part of the title page, on a separate line;
+- a smaller type size than the body text, in a colour with sufficient contrast
+  to the background;
+- the statement does not replace authorship: the author of the artifact remains
+  named separately;
+- the wording is neither softened nor extended — responsibility for the content
+  lies with the author who reviewed and edited it;
+- the statement is updated if another assistant substantially changes the
+  artifact.
 
-Артефакт без цього позначення не вважається готовим до передавання чи публікації.
+An artifact without this statement is not considered ready for handover or
+publication.
 
-Позначення стверджує, що автор перевірив і відредагував зміст, тому воно набуває чинності лише після
-фактичної перевірки: доки рішення викладача щодо цього артефакту не зафіксовано в `reviews/`, артефакт
-лишається чернеткою і не отримує статусів `approved`, `published` чи `ready for use`, навіть якщо
-позначення вже розміщено.
+The statement asserts that the author reviewed and edited the content, so it takes
+effect only after actual review: until the educator's decision on the artifact is
+recorded in `reviews/`, the artifact remains a draft and does not receive the
+statuses `approved`, `published` or `ready for use`, even if the statement has
+already been placed.
 
-## Skills перевірки студентських робіт
+## Skills for reviewing student work
 
-Окремий клас результату цього skill — **інструмент перевірки поданих робіт**
-(`check-report-*`), яким викладач оцінює звіти. Це не освітній артефакт і не
-потребує власного `/edu-spec:develop-*` виконавця: правила рубрики, доказів
-і розкриття однакові, тому такі інструменти створюють і супроводжують за цим
-skill-ом.
+A separate class of output of this skill is a **tool for reviewing submitted
+work** (`check-report-*`) with which the educator assesses reports. It is not a
+teaching artifact and needs no `/edu-spec:develop-*` executor of its own: the
+rules on rubric, evidence and disclosure are the same, so such tools are created
+and maintained under this skill.
 
-### Місце збереження: запропонуй плагін маркетплейсу для Claude Code і Codex
+### Where to store it: propose a marketplace plugin for Claude Code and Codex
 
-Перш ніж записувати інструмент перевірки, **запропонуй викладачеві зберегти
-його як skill плагіна в приватному маркетплейсі репозиторію курсу, який
-працює і в Claude Code, і в Codex**. Тоді викладач викликає інструмент із
-будь-якої сесії обох інструментів, а не лише в цьому робочому каталозі.
+Before writing a review tool, **propose to the educator to store it as a skill of
+a plugin in a private marketplace in the course repository that works in both
+Claude Code and Codex**. The educator can then invoke the tool from any session of
+either tool, not only in this working directory.
 
-Спершу оглянь репозиторій курсу й запитай рішення разом зі станом, який
-знайшов (`AskUserQuestion` у Claude Code, звичайне питання в Codex):
+First inspect the course repository and ask for a decision together with the
+state you found (`AskUserQuestion` in Claude Code, an ordinary question in Codex):
 
-| Стан репозиторію | Що запропонувати |
+| State of the repository | What to propose |
 |---|---|
-| маркетплейсу немає | створити маркетплейс і плагін для Claude Code **і** Codex (рекомендовано); альтернативи — лише Claude Code або локальний `.claude/skills/` |
-| є маркетплейс лише Claude Code (`.claude-plugin/marketplace.json`) | додати skill до наявного плагіна й доповнити Codex-маніфести (рекомендовано) або лишити тільки Claude Code |
-| є обидва маркетплейси | додати skill до наявного плагіна — питати не треба, лише повідом |
+| no marketplace | create a marketplace and a plugin for Claude Code **and** Codex (recommended); alternatives — Claude Code only, or a local `.claude/skills/` |
+| a Claude Code marketplace only (`.claude-plugin/marketplace.json`) | add the skill to the existing plugin and add the Codex manifests (recommended), or keep Claude Code only |
+| both marketplaces exist | add the skill to the existing plugin — no need to ask, just inform |
 
-Якщо викладач уже вирішив формат у цій сесії або в пам'яті проєкту, не питай
-знову. Локальний `.claude/skills/` обирай лише на явне прохання: такий skill
-доступний тільки в цьому каталозі й тільки в Claude Code.
+If the educator has already decided the format in this session or in the project
+memory, do not ask again. Choose a local `.claude/skills/` only on explicit
+request: such a skill is available only in that directory and only in Claude Code.
 
-#### Розкладка плагіна (дотримуйся її дослівно)
+#### Plugin layout (follow it literally)
 
 ```
-.claude-plugin/marketplace.json            маркетплейс Claude Code
-.agents/plugins/marketplace.json           маркетплейс Codex з тим самим name
-plugins/README.md                          таблиця плагінів, підключення в обох інструментах
-plugins/<заклад>-<дисципліна>/             плагін, латиницею, малими, через дефіс
+.claude-plugin/marketplace.json            Claude Code marketplace
+.agents/plugins/marketplace.json           Codex marketplace with the same name
+plugins/README.md                          plugin table, installation in both tools
+plugins/<institution>-<module>/            the plugin, Latin letters, lower case, hyphenated
   .claude-plugin/plugin.json               name, displayName, version, description, author, keywords
   .codex-plugin/plugin.json                name, version, description, author, keywords, "skills": "./skills/", interface
-  README.md                                призначення, перелік skill-ів, межі застосування
-  references/reading-evidence.md           спільний довідник читання доказів (див. нижче)
-  scripts/                                 допоміжні скрипти skill-ів, за потреби
-  skills/check-report-<робота>/SKILL.md    по одному skill-у на роботу
+  README.md                                purpose, list of skills, scope of use
+  references/reading-evidence.md           shared guide to reading evidence (see below)
+  scripts/                                 helper scripts of the skills, if needed
+  skills/check-report-<work>/SKILL.md      one skill per piece of work
 ```
 
-Маніфести Codex:
+Codex manifests:
 
 ```json
 // .agents/plugins/marketplace.json
 {
-  "name": "<маркетплейс>",
-  "interface": { "displayName": "<Заклад>: <Дисципліна>" },
+  "name": "<marketplace>",
+  "interface": { "displayName": "<Institution>: <Module>" },
   "plugins": [
     {
-      "name": "<плагін>",
-      "source": { "source": "local", "path": "./plugins/<плагін>" },
+      "name": "<plugin>",
+      "source": { "source": "local", "path": "./plugins/<plugin>" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Education"
     }
   ]
 }
 
-// plugins/<плагін>/.codex-plugin/plugin.json — поля .claude-plugin/plugin.json, а також:
+// plugins/<plugin>/.codex-plugin/plugin.json — the fields of .claude-plugin/plugin.json, plus:
 "skills": "./skills/",
 "interface": {
-  "displayName": "<Заклад>: <Дисципліна>",
-  "shortDescription": "Перевірка звітів з практичних робіт",
-  "longDescription": "<що перевіряють skill-и плагіна>",
-  "developerName": "<автор>",
+  "displayName": "<Institution>: <Module>",
+  "shortDescription": "Review of exercise and laboratory reports",
+  "longDescription": "<what the plugin's skills review>",
+  "developerName": "<author>",
   "category": "Education"
 }
 ```
 
-Правила найменування:
+Naming rules:
 
-- Плагін лежить у репозиторії **того курсу**, роботи якого він перевіряє, а не в
-  репозиторії іншої дисципліни.
-- `name` маркетплейсу — `<організація>-<репозиторій>`
-  (`ndp-chdbc-java-programming`), однаковий в обох маркетплейсах і унікальний
-  серед маркетплейсів викладача: два маркетплейси з однаковим ім'ям Claude Code
-  не підключить одночасно. Якщо наявне ім'я вже зайняте іншим репозиторієм,
-  повідом про це викладача.
-- `name` плагіна — `<абревіатура закладу>-<дисципліна>` латиницею
-  (`chdbc-databases`); `displayName` — людською мовою («ЧДБК: Бази даних»).
-- `name` skill-а — `check-report-<ідентифікатор роботи>`, де ідентифікатор
-  повторює нумерацію силабуса: `practical-01` … `practical-04`,
-  `individual-assignment`, `module-test-01`.
-- Виклик у Claude Code — `/<плагін>:<skill>`, наприклад
-  `/chdbc-databases:check-report-practical-01`; у Codex — `$<skill>`. У README
-  плагіна команди пишуть саме так, з префіксом плагіна.
+- The plugin lives in the repository of **the course** whose work it reviews, not
+  in the repository of another module.
+- The marketplace `name` is `<organisation>-<repository>`
+  (`ndp-hs-fulda-databases`), identical in both marketplaces and unique among the
+  educator's marketplaces: Claude Code cannot add two marketplaces with the same
+  name at once. If the existing name is already taken by another repository,
+  inform the educator.
+- The plugin `name` is `<institution abbreviation>-<module>` in Latin letters
+  (`hs-fulda-databases`); the `displayName` is in plain language
+  ("Hochschule Fulda: Databases").
+- The skill `name` is `check-report-<work identifier>`, where the identifier
+  follows the numbering of the course syllabus: `exercise-01` … `exercise-04`,
+  `lab-01`, `project`, `portfolio`.
+- Invocation in Claude Code is `/<plugin>:<skill>`, for example
+  `/hs-fulda-databases:check-report-exercise-01`; in Codex, `$<skill>`. In the
+  plugin README the commands are written exactly like this, with the plugin
+  prefix.
 
-#### Формат `SKILL.md`
+#### `SKILL.md` format
 
-- Frontmatter без лапок; `description` називає роботу й дисципліну та
-  закінчується тригером «Використовуй, коли треба оцінити подану роботу за
-  рубрикою на N балів, скласти перелік зауважень і питання до захисту.»
-  Без лапок значення не може містити двокрапку з пробілом (`: `): YAML не
-  розбирає такий frontmatter, і skill завантажується без назви й опису.
-  Замість неї пишуть тире (` — `); перевіряють `claude plugin validate`.
-- Розділи в такому порядку: «Вхідні дані» → «Крок 1. Інвентаризація доказів —
-  до рубрики» → «Крок 2. Зміст важливіший за оформлення» → «Крок 3. Що доводить
-  кожен носій, а що ні» (таблиця «Носій — Доводить — Не доводить») → «Крок 4.
-  Рубрика — N балів» → «Крок 5. Формат висновку» (таблиця оцінювання, сильні
-  сторони, обов'язкове доопрацювання, перелік виправлень для підвищення оцінки,
-  питання до захисту, блок для викладача)
-  → «Що не знижує бал» → «Типові помилки перевірки (не роби так)» →
-  «Доброчесність і використання ШІ» → «Приватність».
-- Файли плагіна адресують так, щоб шлях працював в обох інструментах:
-  `${CLAUDE_PLUGIN_ROOT}/references/reading-evidence.md` (у Codex —
-  `../../references/reading-evidence.md` відносно теки цього skill-а). Codex
-  не розгортає `${CLAUDE_PLUGIN_ROOT}`, тому відносний варіант обов'язковий.
-  Не посилайся на шляхи репозиторію курсу поза плагіном.
+- Frontmatter without quotes; the `description` names the piece of work and the
+  module and ends with the trigger "Use when submitted work must be assessed
+  against the N-point rubric, with a list of issues, a list of fixes that would
+  raise the grade, and questions for the oral defence." Without quotes the value
+  cannot contain a colon followed by a space (`: `): YAML does not parse such
+  frontmatter, and the skill loads without a name and description. Use a dash
+  (` — `) instead; check with `claude plugin validate`.
+- Sections in this order: "Inputs" → "Step 1. Inventory of evidence — before the
+  rubric" → "Step 2. Content matters more than form" → "Step 3. What each carrier
+  proves and what it does not" (a table "Carrier — Proves — Does not prove") →
+  "Step 4. Rubric — N points" → "Step 5. Format of the review" (assessment table,
+  proposed grade, strengths, mandatory revisions, list of fixes that raise the
+  grade, questions for the defence, block for the educator) → "What does not
+  lower the score" → "Typical review errors (do not do this)" → "Integrity and AI
+  use" → "Privacy".
+- Plugin files are addressed so that the path works in both tools:
+  `${CLAUDE_PLUGIN_ROOT}/references/reading-evidence.md` (in Codex,
+  `../../references/reading-evidence.md` relative to the skill's folder). Codex
+  does not expand `${CLAUDE_PLUGIN_ROOT}`, so the relative variant is mandatory.
+  Do not refer to course-repository paths outside the plugin.
 
-#### Реєстрація й перевірка
+#### Registration and verification
 
-Створивши плагін, додай його до масиву `plugins` **обох** кореневих
-маркетплейсів і рядок до таблиці в `plugins/README.md` з командами
-підключення для обох інструментів:
+Having created the plugin, add it to the `plugins` array of **both** root
+marketplaces and a row to the table in `plugins/README.md` with the installation
+commands for both tools:
 
 ```
 claude plugin marketplace add <owner>/<repo>
-claude plugin install <плагін>@<маркетплейс>
+claude plugin install <plugin>@<marketplace>
 codex plugin marketplace add <owner>/<repo>
-codex plugin add <плагін>@<маркетплейс>
+codex plugin add <plugin>@<marketplace>
 ```
 
-Новий skill у наявному плагіні достатньо додати текою — перелічувати його в
-`plugin.json` не треба. Перевір: `claude plugin validate` для маркетплейсу й
-плагіна; `codex plugin marketplace add <локальний корінь>` і
-`codex plugin add <плагін>@<маркетплейс>`; у Codex-сесії skill видно.
-Якщо Codex-перевірку виконати не вдалося, скажи про це прямо.
+A new skill in an existing plugin only needs to be added as a folder — it does not
+have to be listed in `plugin.json`. Verify: `claude plugin validate` for the
+marketplace and the plugin; `codex plugin marketplace add <local root>` and
+`codex plugin add <plugin>@<marketplace>`; the skill is visible in a Codex
+session. If the Codex check could not be performed, say so plainly.
 
-### Обов'язковий контракт кожного інструмента перевірки
+### Mandatory contract of every review tool
 
-- **рубрика дослівно збігається** з критеріями оцінювання відповідного
-  документа (силабус, методичні вказівки): ті самі виміри, ті самі максимуми,
-  сума за критеріями дорівнює підсумковому балу;
-- **перевірка допоміжна**: остаточну оцінку виставляє викладач, і це сказано в
-  тексті інструмента;
-- **приватність**: подані роботи, персональні дані, облікові дані сервісів і
-  виставлені бали не потрапляють до репозиторію; інструмент не просить у
-  здобувача освіти паролів, ключів чи рядків підключення;
-- **доброчесність без вироку — в обидва боки**: ознаки запозичення,
-  невідповідності декларації ШІ чи розбіжності між звітом і поданими
-  матеріалами фіксуються як спостереження з посиланням на місце й
-  передаються викладачу. Спершу наводять факти: що знайдено, де і з чим
-  розходиться, а також факти, що можуть стосуватися пояснення (дати комітів,
-  версія коду, з якої знято лог). Після них допустимий окремий рядок
-  «Пропозиція висновку: …» одним зі стандартних формулювань — «виявлено
-  ознаки порушення», «ознак порушення не виявлено» або «потребує
-  уточнення», з обґрунтуванням через наведені
-  факти й зазначенням, що могло б її змінити. Пропозицію не вплітають в опис
-  фактів і не подають як встановлене («це не порушення», «порушення
-  встановлено», «не вирок»). Остаточне рішення ухвалює викладач; інструмент
-  формулює це правило в розділі «Доброчесність і використання ШІ» й додає
-  цю пастку до таблиці «Типові помилки перевірки»;
-- **однаковий формат висновку** для всіх робіт компонента: таблиця
-  «критерій — бал — доказ — що виправити», сильні сторони, обов'язкове
-  доопрацювання, перелік виправлень для підвищення оцінки, питання до захисту,
-  окремий блок для викладача;
-- **перелік виправлень для підвищення оцінки** — окремий блок висновку,
-  адресований здобувачеві освіти. Кожен пункт — одна конкретна дія з
-  посиланням на критерій рубрики: що саме зробити або додати, де (розділ,
-  файл, рисунок), за якою ознакою викладач побачить, що виправлено, і скільки
-  балів пункт може повернути (не більше за недобрані бали відповідного
-  критерію). Пункти впорядковують за потенційним приростом балів, від більшого
-  до меншого; виправлення, без яких роботу не зараховують, позначають
-  обов'язковими й ставлять першими. Сума потенційних балів не перевищує
-  різниці між максимумом і запропонованим балом, а в кінці блоку наводять
-  можливий бал після всіх виправлень. Сюди не вносять того, що за переліком
-  «що не знижує бал» не є дефектом, побажань без впливу на оцінку й
-  спостережень щодо доброчесності — ті лишаються в блоці для викладача. Якщо
-  робота має максимальний бал, блок містить рядок «Виправлень, що підвищують
-  оцінку, немає». Інструмент формулює, що перелік — пропозиція: остаточну
-  оцінку за доопрацьовану роботу виставляє викладач;
-- **перелік того, що не знижує бал**: погоджені адаптації формату й середовища,
-  інші назви й обсяги понад мінімум, обґрунтовані альтернативні рішення;
-- **вхідні дані називаються явно** (робота, номер варіанта, строк, погоджена
-  адаптація), а брак даних — це запит до викладача, а не здогад.
+- **the rubric matches verbatim** the assessment criteria of the corresponding
+  document (examination announcement, course syllabus, exercise sheet): the same
+  dimensions, the same maxima, and the sum of the criteria equals the total score;
+- **grading follows the German frame**: the tool reports points per criterion and
+  a total, and converts the total to a **proposed grade** on the scale of the
+  applicable ABPO only through the conversion table the examiner announced; if no
+  table has been supplied, the tool reports points only and says that the grade is
+  pending the examiner's conversion. A *Studienleistung* or *Prüfungsvorleistung*
+  is reported as "passed" / "not passed" against its announced criteria, never as
+  a grade;
+- **the review is advisory**: the final grade is awarded by the examiner (and,
+  where required, the second examiner), and the tool says so in its text;
+- **privacy**: submitted work, personal data, service credentials and awarded
+  grades do not enter the repository; the tool never asks the learner for
+  passwords, keys or connection strings;
+- **integrity without a verdict — in both directions**: signs of plagiarism, of a
+  mismatch with the AI declaration or the declaration of independent work, or of
+  discrepancies between the report and the submitted material are recorded as
+  observations with a reference to the place and passed on to the educator. First
+  the facts are stated: what was found, where, and what it contradicts, together
+  with facts that may bear on an explanation (commit dates, the version of the
+  code from which a log was taken). After them a separate line "Proposed
+  conclusion: …" is permitted, using one of the standard wordings — "indications
+  of misconduct found", "no indications of misconduct found" or "requires
+  clarification" — justified by the facts stated and naming what could change it.
+  The proposal is not woven into the description of the facts and is not
+  presented as established ("this is not misconduct", "misconduct established",
+  "not a verdict"). Under the ABPO the decision on deception (*Täuschung*) belongs
+  to the examiner and the examination board; the tool formulates this rule in its
+  section "Integrity and AI use" and adds this pitfall to the table "Typical review
+  errors";
+- **a uniform review format** for all work of the module: a table "criterion —
+  points — evidence — what to fix", the total and the proposed grade (or pass /
+  not passed), strengths, mandatory revisions, the list of fixes that raise the
+  grade, questions for the oral defence, a separate block for the educator;
+- **list of fixes that raise the grade** — a separate block of the review
+  addressed to the learner. Each item is one specific action with a reference to
+  a rubric criterion: what exactly to do or add, where (section, file, figure),
+  the sign by which the examiner will see it has been fixed, and how many points
+  the item can recover (no more than the points missed on the corresponding
+  criterion). Items are ordered by potential gain in points, from largest to
+  smallest; fixes without which the work does not pass are marked mandatory and
+  placed first. The sum of potential points does not exceed the difference
+  between the maximum and the proposed score, and the block ends with the score
+  achievable after all fixes and, where a conversion table has been announced, the
+  corresponding grade. Items that the list "what does not lower the score" does
+  not treat as defects, wishes with no effect on the grade, and integrity
+  observations are not included here — the latter stay in the block for the
+  educator. If the work has the maximum score, the block contains the line "There
+  are no fixes that would raise the grade". The tool states that the list is a
+  proposal: whether a revised submission is admitted, and the grade for it, are
+  decided by the examiner under the ABPO and the examination announcement;
+- **a list of what does not lower the score**: approved adaptations of format and
+  environment (including disadvantage compensation granted by the examination
+  board), different names and volumes above the minimum, justified alternative
+  solutions;
+- **inputs are named explicitly** (the piece of work, the variant number, the
+  deadline, an approved adaptation, the conversion table), and missing data are a
+  request to the educator, not a guess.
 
-Один інструмент — одна робота: змішування кількох робіт в одному наборі
-критеріїв ховає різні максимуми й виміри.
+One tool — one piece of work: mixing several pieces of work in one set of
+criteria hides different maxima and dimensions.
 
-### Контракт читання доказів (обов'язковий у кожному інструменті)
+### Contract for reading evidence (mandatory in every tool)
 
-Дві помилки псують оцінку сильніше за будь-яку ваду рубрики: **оголосити
-елемент відсутнім, не прочитавши вкладені зображення**, і **зняти бали за зміст
-через те, що зміст поданий не в тому форматі, який очікувала рубрика**. Кожен
-`check-report-*` MUST містити секції, що їх закривають.
+Two errors spoil a grade more than any flaw in a rubric: **declaring an element
+missing without having read the embedded images**, and **deducting points for
+content because the content is presented in a format other than the one the
+rubric expected**. Every `check-report-*` MUST contain sections that close them.
 
-**1. Інвентаризація доказів — перед рубрикою.** Витягти текст **і кожне**
-вкладене зображення (`word/media/` у `.docx`, рендер сторінок `.pdf`, локальні
-`![]()` у Markdown), **збільшити й за потреби розрізати** кожне зображення перед
-читанням, скласти перелік «носій → що на ньому фактично є». Правило, яке
-формулюють дослівно: *не пиши «немає X», доки не назвеш, де шукав — у якому
-розділі тексту **і** на яких рисунках*. Нерозбірливе зображення позначають як
-таке й не карають за зміст, який може бути на ньому.
+**1. Inventory of evidence — before the rubric.** Extract the text **and every**
+embedded image (`word/media/` in a `.docx`, rendered pages of a `.pdf`, local
+`![]()` in Markdown), **enlarge and, where needed, crop** each image before
+reading it, and compile a list "carrier → what it actually contains". The rule is
+stated verbatim: *do not write "X is missing" until you have named where you
+looked — in which section of the text **and** on which figures*. An illegible
+image is marked as such, and content that may be on it is not penalised.
 
-**2. Зміст важливіший за оформлення.** Елемент уважається наявним, якщо його
-зміст читається з **будь-якого** носія: абзацу, таблиці, діаграми, знімка
-екрана, лістингу коду, підпису до рисунка. Назви розділів у переліку
-обов'язкових елементів — підказка, де шукати, а не вимога до оформлення. Звідси:
-не знімати бали за змістовим критерієм через форму подання; не карати за той
-самий недолік у двох критеріях; не вимагати конкретного розділу чи порядку
-викладу; оформлення важить **лише** в критерії «Звіт і захист» і не більше за
-його максимум. За сумніву між «елемент відсутній» і «елемент подано незвично»
-обирають друге.
+**2. Content matters more than form.** An element counts as present if its content
+can be read from **any** carrier: a paragraph, table, diagram, screenshot, code
+listing or figure caption. Section names in the list of required elements are a
+hint on where to look, not a formatting requirement. Hence: do not deduct points
+on a content criterion because of the form of presentation; do not penalise the
+same shortcoming under two criteria; do not require a specific section or order
+of presentation; formatting counts **only** under the "Report and defence"
+criterion and never more than its maximum. When in doubt between "the element is
+missing" and "the element is presented unusually", choose the latter.
 
-**3. Що носій доводить, а що ні.** Для кожної роботи явно розмежувати, які
-критерії закриває характерний для неї доказ і які не закриває. Приклад для
-реляційного моделювання: схема БД доводить сутності, атрибути, типи, PK, FK,
-кардинальності й розклад M:N — і цього досить для критерію моделі, навіть без
-словника прозою; але вона **не** доводить функціональних і багатозначних
-залежностей, кроків нормалізації, названих аномалій і контрольних сценаріїв,
-бо є результатом, а не обґрунтуванням. Для робіт із СКБД: знімок консолі
-(`psql`, `mongosh`, Qdrant) доводить виконання, схему, обмеження, запит,
-результат і дослівний текст помилки не гірше за текстовий лістинг; вимога
-«наводьте текстом» стосується відтворюваності й важить лише в «Звіт і захист».
+**3. What a carrier proves and what it does not.** For each piece of work,
+explicitly separate which criteria the evidence typical of it closes and which it
+does not. Example for relational modelling: a database schema proves entities,
+attributes, types, PKs, FKs, cardinalities and the resolution of M:N — and that is
+enough for the model criterion, even without a dictionary in prose; but it does
+**not** prove functional and multivalued dependencies, normalisation steps, named
+anomalies or check scenarios, because it is a result, not a justification. For
+work with a DBMS: a console screenshot (`psql`, `mongosh`, Qdrant) proves
+execution, schema, constraints, query, result and the verbatim error text no worse
+than a text listing; the requirement "give it as text" concerns reproducibility
+and counts only under "Report and defence".
 
-**4. Таблиця «Типові помилки перевірки (не роби так)».** Перелічує щойно
-названі пастки поруч із правильною дією — щоб вони спрацьовували під час
-оцінювання, а не лише в настановах. Серед них обов'язково й пастка
-доброчесності: подавати власну кваліфікацію спостереження як встановлений факт
-або вплітати її в опис фактів замість окремо позначеної пропозиції висновку.
+**4. Table "Typical review errors (do not do this)".** Lists the pitfalls just
+named next to the correct action — so that they take effect during assessment,
+not only in the guidelines. Among them is always the integrity pitfall: presenting
+one's own qualification of an observation as an established fact, or weaving it
+into the description of the facts instead of a separately marked proposed
+conclusion. Another is always the grading pitfall: converting points to a grade
+with a table the examiner did not announce.
 
-**5. Спільний довідник.** Технічну процедуру (команди витягування вмісту,
-збільшення й нарізки зображень, обхід нелатинських імен файлів) виносять один
-раз у `plugins/<плагін>/references/reading-evidence.md`, а кожен skill
-посилається на неї в обох формах — `${CLAUDE_PLUGIN_ROOT}/references/…` і
-`../../references/…` (див. «Формат `SKILL.md`»). Дублювати команди в кожному
-`SKILL.md` не треба, але **політику** (пункти 1–2) формулюють у кожному, щоб
-вона діяла й без завантаження довідника.
+**5. Shared guide.** The technical procedure (commands for extracting content,
+enlarging and cropping images, handling non-Latin file names) is written once in
+`plugins/<plugin>/references/reading-evidence.md`, and every skill refers to it in
+both forms — `${CLAUDE_PLUGIN_ROOT}/references/…` and `../../references/…` (see
+"`SKILL.md` format"). The commands need not be duplicated in every `SKILL.md`, but
+the **policy** (points 1–2) is stated in each, so that it applies even without
+loading the guide.
 
-Ті самі п'ять пунктів застосовують до переліку «що не знижує бал»: подання
-доказів знімками, одна суміщена схема замість двох, сурогатні ключі замість
-природних, розбіжність реквізитів титульної сторінки з обліковими даними групи —
-не дефекти.
+The same five points apply to the list "what does not lower the score":
+presenting evidence as screenshots, one combined diagram instead of two,
+surrogate keys instead of natural ones, and a discrepancy between title-page
+details and enrolment data are not defects.

@@ -1,26 +1,26 @@
 ---
 name: "tasks"
-description: "Generate actionable, dependency-ordered tasks for an educational-component edition, organized by Educational Need and including context, artifact, alignment, review, provenance, and change-control work."
+description: "Generate actionable, dependency-ordered tasks for a module edition, organized by Educational Need and including context, artifact, alignment, review, provenance, and change-control work."
 ---
 
-## Educational Component Core Profile
+## Module Lifecycle Core Profile
 
-If the tasks concern an educational component, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md). Include executable tasks for required-context resolution, authoritative artifact updates, alignment checks, educator decision points, downstream synchronization, provenance/registry updates, and external-state verification. Never task an agent with committing credentials or learner submissions/grades to Git.
+If the tasks concern a module, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md). Include executable tasks for required-context resolution, authoritative artifact updates, alignment checks, educator decision points, downstream synchronization, provenance/registry updates, and external-state verification. Never task an agent with committing credentials or learner submissions/grades to Git.
 
 
-## Два рівні результатів навчання
+## Three levels of learning outcomes
 
-Розрізняй **програмні результати навчання (ПРН)**, визначені затвердженою ОПП та її матрицею відповідності, і **деталізовані результати навчання (ДРН)**, визначені конституцією та специфікацією редакції. ПРН нормативні: коди й формулювання відтворюються дослівно за рядком компонента в матриці ОП, не перенумеровуються й не переформульовуються. ДРН — авторська методична декомпозиція; кожен ДРН MUST трасуватися щонайменше до одного ПРН. У нормативних документах перелік результатів складається лише з ПРН; у навчальних і контрольних матеріалах ДРН допустимі за видимого зв'язку з ПРН.
+Distinguish **programme learning outcomes (PLO)** — the qualification objectives of the degree programme in the SPO, module handbook or accreditation documents — from **module learning outcomes (MLO)** in the module description of the module handbook, and both from **detailed learning outcomes (DLO)** defined by the constitution and the edition specification. PLOs and MLOs are normative: their codes and wording are reproduced verbatim from the source, never renumbered or rephrased (unnumbered MLOs are referred to as `MLO1`, `MLO2`, ... in their order of appearance). DLOs are the educator's methodological decomposition; every DLO MUST trace to at least one MLO, and the `MLO → PLO` mapping is taken from the programme where it exists. In normative documents the list of learning outcomes consists of MLOs only; in teaching and assessment materials DLOs are permitted provided their link to MLOs is visible.
 
-Задача, що згадує результати навчання, MUST називати рівень явно. Формулювання на кшталт «повні назви РН» без указання рівня MUST NOT використовуватися: воно приховує підміну ПРН деталізованими результатами.
+A task that mentions learning outcomes MUST name the level explicitly. Wording such as "full titles of the outcomes" without a level MUST NOT be used: it hides the substitution of normative outcomes by detailed ones.
 
-## Маршрутизація задач за типом артефакту
+## Routing tasks by artifact type
 
-Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Кожна задача створення, зміни або предметної перевірки освітнього артефакту MUST містити `Artifact type`, точний `Executor`, цільовий ID/шлях, ID застосовних `IR`/`CC`/CHK, очікувані адресні докази та роль рішення. Не копіюй текст критеріїв із `requirements.md`. Розділяй самостійно перевірні артефакти. Зовнішній запис і технічний readback не замінюють предметну готовність.
+Read the [routing of educational artifacts](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Every task that creates, changes or substantively checks an educational artifact MUST contain the `Artifact type`, the exact `Executor`, the target ID/path, the IDs of the applicable `IR`/`CC`/CHK, the expected specific evidence and the decision role. Do not copy the text of criteria from `requirements.md`. Separate independently verifiable artifacts. An external write and a technical readback do not replace substantive readiness.
 
-## Єдиний checklist редакції
+## A single edition checklist
 
-Для кожної редакції використовуй лише `checklists/requirements.md`. Не створюй паралельні `release-readiness.md`, domain-specific checklist-и або окремі gate-файли. Якщо такі файли успадковані, перенеси всі унікальні вимоги до `requirements.md`, семантично об’єднай перетини без втрати трасування й вилучи дублікати. Не вводь позначення gate A/B або інші назви додаткових рівнів перевірки: достатньо статусів пунктів `requirements.md`.
+For each edition use only `checklists/requirements.md`. Do not create parallel `release-readiness.md`, domain-specific checklists or separate gate files. If such files are inherited, move all unique requirements into `requirements.md`, merge overlaps semantically without losing traceability and remove duplicates. Do not introduce gate A/B labels or other names for additional verification levels: the status of the items of `requirements.md` is sufficient.
 
 ## User Input
 
@@ -81,11 +81,11 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Load plan.md and extract artifacts, systems of record, tools, and the `Artifact type → Executor` mapping
    - Load specification.md and extract Educational Needs (`EN1`, `EN2`, ...) with their priorities
    - Validate that each Educational Need states the participant, desired result/capability, and educational, methodological, or organizational value
-   - Extract Вимоги до реалізації (`IR-###`), Особливі випадки, and Критерії відповідності вимогам (`CC-###`)
+   - Extract Implementation Requirements (`IR-###`), Special Cases, and Conformance Criteria (`CC-###`)
    - If data-model.md exists: Extract entities and map them to Educational Needs
    - If contracts/ exists: Map interface contracts to Educational Needs
    - If research.md exists: Extract decisions for setup tasks
-   - Generate задачі organized by Educational Need, tracing applicable `IR-###` and `CC-###` identifiers (see Правила формування задач below)
+   - Generate tasks organized by Educational Need, tracing applicable `IR-###` and `CC-###` identifiers (see Task generation rules below)
    - Generate dependency graph showing Educational Need completion order
    - Create parallel execution examples per Educational Need
    - Validate task completeness (each Educational Need has all needed tasks and is independently verifiable)
@@ -98,7 +98,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Phase 3+: One phase per Educational Need (in priority order from specification.md)
    - Each phase includes: need, participant/value statement, independent verification criteria, verification work, and implementation tasks
    - Final Phase: Polish & cross-cutting concerns
-   - All задачі must follow the strict checklist format (see Правила формування задач below)
+   - All tasks must follow the strict checklist format (see Task generation rules below)
    - Clear file paths for each task
    - Dependencies section showing Educational Need completion order
    - Parallel execution examples per Educational Need
@@ -143,7 +143,7 @@ Check if `.specify/extensions.yml` exists in the project root.
 
 Output path to generated tasks.md and summary:
 - Total task count
-- Кількість задач per Educational Need
+- Number of tasks per Educational Need
 - Parallel opportunities identified
 - Independent verification criteria for each Educational Need
 - Suggested MVP scope (typically just Educational Need 1)
@@ -153,11 +153,11 @@ Context for task generation: $ARGUMENTS
 
 The tasks.md should be immediately executable - each task must be specific enough that an LLM can complete it without additional context.
 
-## Правила формування задач
+## Task generation rules
 
-**CRITICAL**: Задачі MUST be organized by Educational Need (`EN#`) to enable independent implementation and verification.
+**CRITICAL**: Tasks MUST be organized by Educational Need (`EN#`) to enable independent implementation and verification.
 
-**Задачі перевірки є обов’язковими, коли специфікація визначає докази відповідності вимогам.**
+**Verification tasks are mandatory when the specification defines conformance evidence.**
 
 ### Checklist Format (REQUIRED)
 
@@ -194,7 +194,7 @@ Every task MUST strictly follow this format:
 - ❌ WRONG: `- [ ] T001 [EN1] Create material` (missing file path)
 - ❌ WRONG: `- [ ] T013 [EN1] Draft lecture 2 in specs/001-edition/drafts/lecture-02.md` (artifact task without routing annotation)
 
-### Організація задач
+### Task organisation
 
 1. **From Educational Needs (specification.md)** - PRIMARY ORGANIZATION:
    - Each Educational Need (`EN#`, P1/P2/P3...) gets its own phase

@@ -1,26 +1,26 @@
 ---
 name: "specify"
-description: "Create or update a specification for an educational-component edition, organized around Educational Needs, with authoritative-source traceability, learning alignment, AI governance, and human-oversight requirements."
+description: "Create or update a specification for a module edition, organized around Educational Needs, with authoritative-source traceability, learning alignment, AI governance, and human-oversight requirements."
 ---
 
-## Educational Component Core Profile
+## Module Lifecycle Core Profile
 
-Read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md) before proceeding. Specify one edition—a named, coherent body of work to create, update, or modify the component or its artifacts—not the whole course. Organize value around **Освітні потреби (Educational Needs)** identified as `EN1`, `EN2`, ... . Each need must state whose need it is, the desired result or capability, and its educational, methodological, or organizational value. Educational needs source **Вимоги до реалізації**; the specification then records **Особливі випадки** and **Критерії відповідності вимогам**. An educational need is not a задача or learning outcome. Keep criteria of requirement conformance distinct from learner-assessment criteria. Use educational-component framing throughout.
+Read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md) before proceeding. Specify one edition—a named, coherent body of work to create, update, or modify the module or its artifacts—not the whole module. Organize value around **Educational Needs** identified as `EN1`, `EN2`, ... . Each need must state whose need it is, the desired result or capability, and its educational, methodological, or organizational value. Educational needs source **Implementation Requirements**; the specification then records **Special Cases** and **Conformance Criteria**. An educational need is not a task or a learning outcome. Keep criteria of requirement conformance distinct from learner-assessment criteria. Use module framing throughout.
 
 
-## Два рівні результатів навчання
+## Three levels of learning outcomes
 
-Розрізняй **програмні результати навчання (ПРН)**, визначені затвердженою ОПП та її матрицею відповідності, і **деталізовані результати навчання (ДРН)**, визначені конституцією та специфікацією редакції. ПРН нормативні: коди й формулювання відтворюються дослівно за рядком компонента в матриці ОП, не перенумеровуються й не переформульовуються. ДРН — авторська методична декомпозиція; кожен ДРН MUST трасуватися щонайменше до одного ПРН. У нормативних документах перелік результатів складається лише з ПРН; у навчальних і контрольних матеріалах ДРН допустимі за видимого зв'язку з ПРН.
+Distinguish **programme learning outcomes (PLO)** — the qualification objectives of the degree programme in the SPO, module handbook or accreditation documents — from **module learning outcomes (MLO)** in the module description of the module handbook, and both from **detailed learning outcomes (DLO)** defined by the constitution and the edition specification. PLOs and MLOs are normative: their codes and wording are reproduced verbatim from the source, never renumbered or rephrased (unnumbered MLOs are referred to as `MLO1`, `MLO2`, ... in their order of appearance). DLOs are the educator's methodological decomposition; every DLO MUST trace to at least one MLO, and the `MLO → PLO` mapping is taken from the programme where it exists. In normative documents the list of learning outcomes consists of MLOs only; in teaching and assessment materials DLOs are permitted provided their link to MLOs is visible.
 
-Специфікація MUST наводити перелік ПРН компонента з посиланням на матрицю ОП, окремо визначати ДРН редакції та містити відображення `ДРН → ПРН`. Якщо ОПП недоступна або має статус проєкту, познач це як прогалину; ДРН MUST NOT підмінювати відсутні ПРН.
+The specification MUST list the module's MLOs with a reference to the module handbook and the PLOs they support, define the edition's DLOs separately, and contain the `DLO → MLO` mapping. If the module handbook is unavailable or still in draft, mark this as a gap; DLOs MUST NOT stand in for missing MLOs.
 
-## Вимоги до типів освітніх артефактів
+## Requirements for educational artifact types
 
-Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Для кожного заторкнутого артефакту зафіксуй його педагогічний тип, аудиторію, сценарій використання, обсяг або тривалість, зв'язок із результатами навчання, джерела, доступність, уповноважену роль рішення та перевірні докази фактичної готовності. Формулюй вимоги до результату, а не процедуру спеціалізованого skill. Не змішуй якість формулювання вимоги з виконанням артефакту.
+Read the [routing of educational artifacts](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). For each affected artifact record its pedagogical type, audience, usage scenario, scope or duration, link to learning outcomes, sources, accessibility, the authorised decision role and verifiable evidence of actual readiness. Formulate requirements on the result, not the procedure of the specialised skill. Do not mix the quality of a requirement's wording with the execution of the artifact.
 
-## Єдиний checklist редакції
+## A single edition checklist
 
-Для кожної редакції використовуй лише `checklists/requirements.md`. Не створюй паралельні `release-readiness.md`, domain-specific checklist-и або окремі gate-файли. Якщо такі файли успадковані, перенеси всі унікальні вимоги до `requirements.md`, семантично об’єднай перетини без втрати трасування й вилучи дублікати. Не вводь позначення gate A/B або інші назви додаткових рівнів перевірки: достатньо статусів пунктів `requirements.md`.
+For each edition use only `checklists/requirements.md`. Do not create parallel `release-readiness.md`, domain-specific checklists or separate gate files. If such files are inherited, move all unique requirements into `requirements.md`, merge overlaps semantically without losing traceability and remove duplicates. Do not introduce gate A/B labels or other names for additional verification levels: the status of the items of `requirements.md` is sufficient.
 
 ## User Input
 
@@ -79,8 +79,8 @@ Given that edition description, do this:
    - Preserve technical terms and acronyms (OAuth2, API, JWT, etc.)
    - Keep it concise but descriptive enough to understand the edition at a glance
    - Examples:
-     - "Оновити систему оцінювання" → `update-assessment`
-     - "Створити методичні рекомендації" → `create-practical-guidance`
+     - "Update the grading scheme" → `update-assessment`
+     - "Create exercise guidance" → `create-practical-guidance`
 
 2. **Branch creation** (optional, via hook):
 
@@ -123,9 +123,9 @@ Given that edition description, do this:
 
 4. Load the resolved active `specification-template` file to understand required sections.
 
-5. Load `.specify/memory/constitution.md` for the component's governing principles. If it does not exist or is still an unfilled template, tell the educator once, recommend `/edu-spec:principles`, record the absence under «Відсутній або суперечливий контекст», and continue.
+5. Load `.specify/memory/constitution.md` for the module's governing principles. If it does not exist or is still an unfilled template, tell the educator once, recommend `/edu-spec:principles`, record the absence under "Missing or contradictory context", and continue.
 
-   For educational-component editions, also load `artifacts/registry.yaml` if present and resolve the authoritative syllabus/work programme and relevant programme/curriculum sources before inventing requirements.
+   For module editions, also load `artifacts/registry.yaml` if present and resolve the authoritative module description and the relevant programme sources (SPO, study plan, ABPO, semester announcements) before inventing requirements.
 
 6. Follow this execution flow:
     1. Parse user description from arguments
@@ -134,20 +134,20 @@ Given that edition description, do this:
        Identify: actors, actions, data, constraints; for educational editions also identify lifecycle operation, required/optional context, learning outcomes, affected artifacts and systems of record, reserved educator decisions, and downstream impact
     3. For unclear aspects:
        - Make informed guesses only for non-normative details that do not change the normative, programme, assessment, or organizational context of the edition
-       - NEVER guess a characteristic of the Educational Component Profile or another normative or programme value (credits, hours, semesters, forms of control, ПРН, point allocation): take it from an authoritative source, or record it under «Відсутній або суперечливий контекст» with an owner and leave it for `/edu-spec:clarify`
+       - NEVER guess a characteristic of the module profile or another normative or programme value (credits, hours, semesters, forms of control, MLOs, grading scheme): take it from an authoritative source, or record it under "Missing or contradictory context" with an owner and leave it for `/edu-spec:clarify`
        - Only mark with [NEEDS CLARIFICATION: specific question] if:
          - The choice significantly impacts feature scope or user experience
          - Multiple reasonable interpretations exist with different implications
          - No reasonable default exists
        - **LIMIT: Maximum 3 [NEEDS CLARIFICATION] markers total**; this limit applies to design choices only and never justifies guessing a normative value — record such gaps as missing context instead
        - Prioritize clarifications by impact: scope > security/privacy > user experience > technical details
-    4. Fill the **Освітні потреби** section
+    4. Fill the **Educational Needs** section
        If no educational need can be determined: ERROR "Cannot determine educational needs"
-    5. Generate **Вимоги до реалізації**, each traceable to one or more `EN#` needs
+    5. Generate **Implementation Requirements**, each traceable to one or more `EN#` needs
        Each requirement must be testable
        Use reasonable defaults for unspecified details (document assumptions in Assumptions section)
-    6. Identify **Особливі випадки** affecting needs or requirements
-    7. Define **Критерії відповідності вимогам** as separate `CC-###` conditions traceable to `EN#` and `IR-###`; do not use these as learner-assessment criteria
+    6. Identify **Special Cases** affecting needs or requirements
+    7. Define **Conformance Criteria** as separate `CC-###` conditions traceable to `EN#` and `IR-###`; do not use these as learner-assessment criteria
     8. Define Success Criteria
        Create measurable, technology-agnostic outcomes
        Include both quantitative metrics (time, performance, volume) and qualitative measures (user satisfaction, task completion)
@@ -162,9 +162,9 @@ Given that edition description, do this:
    a. **Create Spec Quality Checklist**: Generate a checklist file at `SPECIFY_FEATURE_DIRECTORY/checklists/requirements.md` using the checklist template structure with these validation items:
 
       ```markdown
-      # Checklist вимог редакції: [НАЗВА РЕДАКЦІЇ]
+      # Edition requirements checklist: [EDITION NAME]
 
-      ## Якість вимог
+      ## Requirement quality
       
       **Purpose**: Validate specification completeness and quality before proceeding to planning
       **Created**: [DATE]
@@ -186,14 +186,14 @@ Given that edition description, do this:
       - [ ] Authoritative sources and required/optional/missing context are explicit
       - [ ] Affected learning outcomes, artifacts, and downstream dependencies are traceable
       - [ ] AI depth, data boundaries, oversight, escalation, and provenance are specified where applicable
-      - [ ] Усі критерії відповідності вимогам визначені
-      - [ ] Особливі випадки визначені
+      - [ ] All conformance criteria are defined
+      - [ ] Special cases are identified
       - [ ] Scope is clearly bounded
       - [ ] Dependencies and assumptions identified
       
       ### Readiness for planning
       
-      - [ ] Усі вимоги до реалізації мають чіткі критерії відповідності вимогам
+      - [ ] All implementation requirements have clear conformance criteria
       - [ ] Educational Needs cover the edition's intended value
       - [ ] Edition meets measurable outcomes defined in Success Criteria
       - [ ] No implementation details leak into specification
@@ -201,9 +201,9 @@ Given that edition description, do this:
       ### Notes
       
       - Items marked incomplete require spec updates before `/edu-spec:clarify` or `/edu-spec:plan`
-      - All sections above belong to «Якість вимог»
+      - All sections above belong to "Requirement quality"
 
-      ## Відповідність результату
+      ## Result conformance
 
       <!-- Filled during development: one item per conformance criterion or readiness requirement of a delivered artifact; `[X]` only with addressed evidence. -->
       ```

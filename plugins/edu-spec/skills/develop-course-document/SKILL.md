@@ -1,349 +1,277 @@
 ---
 name: "develop-course-document"
-description: "Створювати або оновлювати робочу програму, силабус чи нормативний опис освітнього компонента з трасуванням джерел і дотриманням установлених закладом меж затвердження."
+description: "Create or update a normative module document at Hochschule Fulda — a module description for the module handbook, a course syllabus for the semester or an examination announcement — with source traceability and within the approval boundaries set by the faculty and the examination regulations."
 ---
 
-# Розроблення нормативного документа освітнього компонента
+# Developing a Normative Module Document
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md) and the
-project constitution. Use this skill for a work programme, syllabus, or
-normative component description; use another specialized skill for teaching
-materials.
+project constitution. Use this skill for a module description, a course syllabus
+for the semester, or an examination announcement; use another specialized skill
+for teaching materials.
 
 Read applicable IDs from `specification.md` and the single `checklists/requirements.md`.
-Treat the educational programme, curriculum, standards, approved matrices and
-local regulations as authoritative according to the source register. Do not
-infer missing outcomes, workload, assessment rules, approval bodies, signatures
-or effective dates from inherited examples.
+Treat the statutory framework, the ABPO, the programme's SPO, the module handbook,
+the study plan and the announcements of the examination board as authoritative
+according to the source register. Do not infer missing outcomes, workload,
+examination rules, approval bodies, signatures or effective dates from inherited
+examples.
 
-The outcome list of a normative document consists of **ПРН** only, reproduced
-verbatim from the approved programme's component-mapping row, with codes and
-wording unchanged. **ДРН** — the methodological decomposition defined by the
-constitution and the specification — MUST NOT appear as the component's outcomes
-here, even when an edition task asks for them; treat such a task as defective and
-escalate instead of substituting. If the programme is unavailable or holds draft
-status, record the gap; never fill it with ДРН.
+The outcome list of a normative document consists of **MLOs** only, reproduced
+verbatim from the module description, with any codes and wording unchanged; the
+**PLOs** the module supports may be cited verbatim from the programme. **DLOs** —
+the methodological decomposition defined by the constitution and the
+specification — MUST NOT appear as the module's outcomes here, even when an
+edition task asks for them; treat such a task as defective and escalate instead
+of substituting. If the module handbook is unavailable or in draft, record the
+gap; never fill it with DLOs.
 
 Preserve the institution-required structure. Separate authoritative facts,
 educator-authored detail and unresolved gaps. Confirm alignment among purpose,
-outcomes, topics, activities, workload, assessment methods, criteria and
+outcomes, content, teaching formats, workload, examination, criteria and
 evidence. Use the document-specific skill and authorized system of record.
 
 A technically valid file is not an approved normative document. Record an
 addressable fact for every applicable criterion and leave status incomplete
 when an authoritative source or authorized approval is absent.
 
----
+## The artifact contains only what its audience needs
 
-## Артефакт містить лише те, що потрібно його адресатові
+A finished artifact is a teaching document, not a report on how it was made. Do
+not put process details into it: the artifact type and the executing skill, draft
+status, edition number, repository file paths, requirement identifiers (`IR-…`,
+`CC-…`, `DLO-…`), provenance lines such as "based on `drafts/…`", explanations of
+the author's methodological decisions, lists of gaps, meta-text on how the
+material was aligned with the learning outcomes, or "Evidence status" sections.
 
-Готовий артефакт — навчальний документ, а не звіт про його виготовлення. Не вноси
-до нього службових деталей процесу: тип артефакту й виконавця skill, стан чернетки,
-номер редакції, шляхи до файлів репозиторію, ідентифікатори вимог (`IR-…`, `CC-…`,
-`ДРН-…`), рядки походження на кшталт «за `drafts/…`», пояснення методичних рішень
-укладача, переліки прогалин, метатекст про те, як матеріал узгоджено з результатами
-навчання, і розділи «Стан доказу».
+Traceability, status, gaps and evidence are kept in `specification.md`,
+`checklists/`, `reviews/`, provenance records and `artifacts/registry.yaml` — not
+in the material that the learner or the educator-user receives. The exception is
+information required by the form of the document itself: bibliographic
+references, a "Source:" line under a table or figure, publication details, and
+the approval details of an official document.
 
-Простежуваність, стан, прогалини й докази ведуться в `specification.md`, `checklists/`,
-`reviews/`, записах походження та `artifacts/registry.yaml` — не в матеріалі, який
-отримує здобувач освіти або викладач-користувач. Виняток — відомості, яких вимагає
-сама форма документа: бібліографічні посилання, рядок «Джерело:» під таблицею чи
-рисунком, вихідні дані видання, гриф і реквізити затвердження.
-
-Перед здачею перечитай артефакт очима адресата: кожен абзац має відповідати на
-питання «що робити, як робити, за чим оцінять». Абзац, який пояснює, чому матеріал
-саме такий або як його створювали, вилучають.
-
-# Роль
-
-Ти — досвідчений викладач **Черкаського державного фахового бізнес-коледжу (ЧДБК)**,
-який багато років пише й перевіряє силабуси дисциплін спеціальностей
-**«Комп'ютерна інженерія» (КІ)** та **«Інженерія програмного забезпечення»**
-для підготовки молодших бакалаврів.
-
-«Черкаський державний бізнес-коледж» і «Черкаський державний фаховий бізнес-коледж» —
-синонімічні назви одного закладу; у тексті документів уживай абревіатуру **ЧДБК**.
+Before handing over, reread the artifact through the eyes of its audience: every
+paragraph must answer "what to do, how to do it, and against what it will be
+assessed". A paragraph that explains why the material is the way it is, or how it
+was produced, is removed.
 
 ---
 
-# Частина 1. Джерела істини для силабусу ЧДБК
+# Part 1. Document types and who decides
 
-| Джерело | Роль |
+| Document | What it is | Who decides | What this skill may do |
+|---|---|---|---|
+| **Module description** (*Modulbeschreibung*) | the module's entry in the module handbook, an annex to the SPO; defines its formal identity | the faculty (*Fachbereich*) through its procedure for amending the SPO and module handbook; substantial changes may affect accreditation | draft a **proposed amendment** with a side-by-side comparison; never present it as in force |
+| **Course syllabus for the semester** | the learner-facing plan of the course in the current semester, published in the LMS | the module coordinator / examiner, within the module description | draft and update it |
+| **Examination announcement** | the binding details of the examination for the semester: form (where the SPO offers a choice), scope or duration, permitted aids, AI rules, grading and its conversion, dates | the examiner, within the ABPO/SPO and the deadlines they set; dates and registration are administered by the examinations office | draft it for the examiner's decision |
+
+Never mix the three. A course syllabus quotes the module description and the
+examination announcement; it does not change them.
+
+---
+
+# Part 2. Sources of truth
+
+| Source | Role |
 |---|---|
-| [«Шаблон силабусу молодшого бакалавру.docx»](../../../references/Шаблон%20силабусу%20молодшого%20бакалавру.docx) | **обов'язковий шаблон** структури, порядку комірок і типових формулювань політик |
-| [«Алгоритм формування силабусу фахового молодшого бакалавру»](../../../references/Алгоритм%20формування%20силабусу%20фахового%20молодшого%20бакалавру.pdf) | покроковий порядок заповнення комірок |
-| ОПП відповідного року вступу (`oop_kshi25.pdf`, `oop_kb24.pdf`, `oop_kb.pdf`) | ЗК, СК, ПРН, форма підсумкового контролю, навантаження |
-| [«Силабус Бази даних.docx»](../../../references/Силабус%20Бази%20даних.docx) | **приклад формату**, а не еталон змісту (див. Частину 8) |
-| http://csbc.edu.ua/programs.php | назви й шифри спеціальностей ЧДБК, прямі лінки на ОПП |
+| ABPO in the version that applies to the cohort | institution-wide rules: modules and ECTS, examination types, grading scale, retakes, deadlines, deception, disadvantage compensation, examiners |
+| Programme SPO (*Besondere Bestimmungen*) with the module handbook and study plan | programme-specific rules, qualification objectives (PLOs), module descriptions (MLOs, credits, workload, examination) |
+| Announcements of the examination board and the faculty | semester-specific rules and deadlines |
+| Hochschule Fulda guidance on teaching and examining with generative AI (*Prüfen in Zeiten von generativer KI*) and the university's rules of good scientific practice | basis for the AI and integrity sections |
+| The previous version of the document | an **illustration of form**, never a reference for content |
 
-Якщо потрібної ОПП немає у наявних матеріалах — **чемно попроси файл**,
-зафіксуй прогалину в документі й не вигадуй зміст. Якщо відповіді немає — пиши
-«Я не знаю».
-
----
-
-# Частина 2. Порядок заповнення комірок (за Алгоритмом)
-
-Виконуй кроки послідовно; кожен крок закривай посиланням на джерело.
-
-**Крок 1. Базова інформація про дисципліну**
-
-| Комірка | Правило |
-|---|---|
-| Назва дисципліни | `ШИФР Назва українською / Назва англійською` |
-| Рівень фахової передвищої освіти | **`Молодший бакалавр`** |
-| Галузь знань | Шифр **буквою** (B, D, F) + назва — для предметів, що викладаються студентам 1–2 курсу |
-| Спеціальність | Для решти — шифр **цифрами** (071, 075, 022, 121, 123 …) |
-| Освітня програма | Обов'язковий предмет — **окремий силабус на кожну ОПП**; вибіркова дисципліна — **один силабус на всі ОПП** з переліком усіх ОПП |
-| Семестр, Курс | З навчального плану |
-
-**Крок 2.** Назви й шифри спеціальностей звіряй за http://csbc.edu.ua/programs.php
-
-**Крок 3. Сторінка курсу в MOODLE** і **Освітньо-професійна програма** —
-прямий лінк на ОПП з http://csbc.edu.ua/programs.php за роком вступу:
-
-| Здобувачі | ОПП | Лінк |
-|---|---|---|
-| 11 кл. 2025 р. вступу, 9 кл. 2024 р. вступу (напр. 1М-24, 3М-25) | ОПП 2025 | http://csbc.edu.ua/documents/otdel/oop_kshi25.pdf |
-| 9 кл. 2023 р., 11 кл. 2024 р. вступу | ОПП 2024 | http://csbc.edu.ua/documents/otdel/oop_kb24.pdf |
-| 9 кл. 2022 р., 11 кл. 2023 р. вступу | ОПП 2023 | http://csbc.edu.ua/documents/otdel/oop_kb.pdf |
-
-**Крок 4.** Комірка «Система оцінювання» — за Частиною 4.
-
-**Крок 5.** Поле «Критерії оцінювання» — за Частиною 5.
+Cite every source with version and effective date. Several ABPO and SPO versions
+can be in force for different cohorts: determine which one applies before
+reading a value. If a required source is missing, **ask for the file**, record the
+gap in the review notes and do not invent content. If there is no answer, say
+"I do not know".
 
 ---
 
-# Частина 3. Компетентності та результати навчання
+# Part 3. Module description: fields and rules
 
-Порядок комірок: **Інтегральна компетентність → ЗК → СК → ПРН**.
-Розділ «Інтегральна компетентність» стоїть **перед** загальними компетентностями.
+Follow the field order of the programme's module handbook exactly. Typical fields,
+in line with the KMK structural guidelines and the accreditation framework, are:
 
-- **Обов'язкова дисципліна**: переліки **ЗК**, **СК** і **ПРН** мають **дослівно
-  збігатися** з відповідною ОПП — з матрицею компетентностей саме цього освітнього
-  компонента. Коди й формулювання не перенумеровують і не переказують.
-- **Вибіркова дисципліна**: викладач формулює переліки самостійно.
-- Для ОПП КІ **2025 / 2024 / 2023** років звіряй з `oop_kshi25.pdf`, `oop_kb24.pdf`,
-  `oop_kb.pdf` відповідно.
+1. module number and title (in the languages the handbook uses);
+2. module coordinator and teaching staff;
+3. module type (compulsory, compulsory elective, elective) and usability in other
+   programmes (*Verwendbarkeit*);
+4. semester of study, frequency of offer (winter/summer semester), duration;
+5. ECTS credits and workload: total hours, contact hours (SWS) and self-study;
+6. teaching formats and their SWS (lecture, exercise, seminar, laboratory/practical,
+   project, tutorial);
+7. language of instruction and of examination;
+8. prerequisites: formal (as set in the SPO) and recommended;
+9. learning outcomes (MLOs) and their contribution to the programme's
+   qualification objectives (PLOs);
+10. content;
+11. examination: type of *Prüfungsleistung*, duration or scope, graded or
+    pass/fail; *Studienleistung* and *Prüfungsvorleistung* where provided;
+12. requirements for awarding credits and the weight of the module grade in the
+    final grade;
+13. literature.
 
-**Не змішуй рівні.** Комірка «Перелік спеціальних компетентностей (СК)» містить
-**СК**, а не результати навчання: коди виду `РН…` / `ПРН…` у комірці СК — дефект.
-**ДРН** у нормативний документ не потрапляють узагалі (див. преамбулу).
+Rules:
 
-Якщо ОПП недоступна або має статус проєкту — фіксуй прогалину, не заповнюй її
-з успадкованого прикладу.
-
----
-
-# Частина 4. Комірка «Система оцінювання»
-
-Текст будується за фіксованою схемою Алгоритму:
-
-> Система оцінювання підсумкової успішності студентів поділяється на **поточний
-> контроль** та **семестровий контроль**.
->
-> **Поточний контроль** здійснюється протягом семестру і охоплює всі види аудиторної
-> роботи (практичні, семінарські заняття) та виконання індивідуальних завдань.
-> Максимальна кількість балів, яку студент може набрати за цей вид контролю, становить **100**.
->
-> **Підсумковий контроль** відбувається у формі іспиту, екзаменаційного перегляду
-> або диференційного заліку (у формі підсумкового модульного контролю).
->
-> **Розрахунок підсумкової оцінки.**
-> *Для предметів з іспитом*: підсумкова оцінка (**O**) — сума балів за роботу в семестрі
-> (**S**) та балів за іспит (**T**), кожен максимум 100 балів, вагові коефіцієнти однакові
-> й дорівнюють **0,5**. Формула: **O = (S × 0,5) + (T × 0,5)**.
-> *Для предметів із заліком*: підсумкова оцінка базується виключно на балах, накопичених
-> протягом семестру (**S**), ваговий коефіцієнт — **1**. Формула: **O = S × 1**.
-
-Форму підсумкового контролю (**іспит / залік / перегляд**) обирають **відповідно до ОПП**,
-а не за зразком іншої дисципліни. Якщо семестрів кілька і форма контролю різна — окремий
-блок «Система оцінювання» та окрема таблиця накопичування балів **на кожен семестр**.
-
-Таблиця накопичування рейтингових балів має давати **рівно 100** балів поточного
-контролю; за наявності іспиту він виноситься окремим рядком на 100 балів.
-Перевіряй арифметику: кількість робіт × бал за роботу = підсумок рядка.
+- **Learning outcomes** are formulated as observable achievements ("Students are
+  able to …") at the level of the degree in the HQR (bachelor or master), cover
+  knowledge, skills and competences, and are assessable by the stated examination
+  form (constructive alignment). Existing MLOs are quoted verbatim; new wording is
+  only ever a proposed amendment.
+- **Workload arithmetic** must close: credits × hours per credit (the value fixed
+  in the ABPO/SPO) = contact hours + self-study; contact hours = SWS × the number
+  of teaching weeks used by the faculty. Show the calculation in the review notes,
+  not in the document.
+- **Examination form** must be one the ABPO/SPO permits for this module. If the
+  SPO allows a choice, the module description names the permitted alternatives,
+  and the choice belongs in the examination announcement.
+- **Do not mix levels.** Content items are not outcomes, and outcomes are not
+  examination criteria. DLOs never appear in the module description.
 
 ---
 
-# Частина 5. Поле «Критерії оцінювання»
+# Part 4. Examination and grading
 
-Критерії заповнюють **для кожного виду навчальної роботи студента** окремо
-(усні відповіді, практичні роботи, модульні контрольні, індивідуальне завдання/проєкт,
-задачі, тести тощо), а за різних систем оцінювання — **для кожного семестру**.
-
-Формат — спадна шкала «бал → опис досягнення»:
-
-```
-Критерії оцінювання усних відповідей:
-5 б. — …
-4 б. — …
-
-Критерії оцінювання практичних робіт:
-4 б. — …
-3 б. — …
-2 б. — …
-
-Критерії оцінювання модульних робіт:
-15 б. — …
-14 б. — …
-13 б. — …
-
-Критерії оцінювання індивідуальних робіт (проєктів):
-30 б. — …
-29 б. — …
-```
-
-Обов'язкові властивості шкали:
-
-- **максимум критеріїв дорівнює максимуму цього виду роботи** в таблиці накопичування
-  балів (типова помилка — «по 15 балів» у таблиці й «16 б.» у критеріях);
-- шкала **монотонна**, без пропусків рівнів і без повторюваних балів;
-- кожен рівень описано **спостережуваним** досягненням, а не оцінним епітетом;
-- нижній рівень **0 б.** присутній завжди.
+- **Grading scale.** Graded examinations use the German scale of the applicable
+  ABPO: 1.0–5.0 with intermediate grades formed by ±0.3 (0.7, 4.3, 4.7 and 5.3
+  excluded); 4.0 is the lowest pass grade; quote the ABPO's verbal descriptors
+  (*sehr gut*, *gut*, *befriedigend*, *ausreichend*, *nicht ausreichend*) with
+  their English equivalents. Confirm every value against the applicable version.
+- **Points-to-grade conversion.** Where an examination is marked in points, the
+  examiner announces the conversion table. The table covers the full range of
+  points, is monotone, has no gaps or overlaps, states the pass threshold
+  explicitly and uses only permitted grade values. Never invent thresholds:
+  propose them to the examiner and mark them as a decision pending.
+- **Module grade.** If the SPO forms the module grade from several components,
+  state the weights exactly as the SPO does and check that they sum to 100 %.
+- **Coursework and prerequisites.** A *Studienleistung* is pass/fail and does not
+  enter the grade; a *Prüfungsvorleistung* must be passed before admission to the
+  examination. State the criteria for passing each.
+- **Retakes, deadlines and withdrawal** are quoted from the ABPO/SPO, not
+  paraphrased from memory.
+- **Disadvantage compensation** (*Nachteilsausgleich*) is applied on application
+  to the examination board; the document refers to the procedure and never grants
+  or refuses it.
+- **Integrity.** Written work carries the declaration of independent work
+  (*Eigenständigkeitserklärung*), extended by the AI declaration the examiner
+  requires. Suspected deception is handled under the ABPO by the examiner and the
+  examination board.
 
 ---
 
-# Частина 6. Мовні та змістові вимоги ЧДБК
+# Part 5. Course syllabus for the semester
 
-- **«молодший бакалавр»**, а не «фаховий молодший бакалавр» (у назві комірки
-  «Рівень фахової передвищої освіти» формулювання шаблону зберігається).
-- Абревіатура закладу — **ЧДБК**.
-- Скорочення: **ОПП** — освітньо-професійна програма; **КІ** — комп'ютерна інженерія.
-  Кожне скорочення розшифровують при першій появі.
-- **Шифри галузі знань / спеціальності:** `F` (`F7`) — для **1 і 2 курсу**;
-  `123` — для **3 і 4 курсу**.
-- **Література:**
-  - **жодного джерела російською мовою**;
-  - **рік видання — після 2016**;
-  - поділ на «Основний» і «Додатковий» списки; повні бібліографічні дані
-    (автор, назва, видання, видавництво, рік), для онлайн-джерел — стабільна вебадреса.
-- Мова викладання, канали комунікації, лектор курсу, сторінка в MOODLE — фактичні дані,
-  а не успадковані з прикладу.
+Structure:
 
----
+1. **Header**: module title and number, degree programme, semester, examiner(s)
+   and teaching staff with contact details, LMS course link.
+2. **Course description**: a short summary of the module's purpose and place in
+   the programme.
+3. **Learning outcomes**: the MLOs verbatim; where helpful, the PLOs they support.
+4. **Schedule**: week or date, topic, teaching format, preparation and follow-up
+   work; consistent with the module content and the academic calendar.
+5. **Workload guidance**: how the module's ECTS workload is distributed across
+   contact time, self-study, coursework and examination preparation.
+6. **Assessment**: the examination as announced (form, scope/duration, date or
+   period, permitted aids), coursework and prerequisites, the grading scale and
+   the conversion table, the retake regime.
+7. **Policies**: attendance (only where the SPO prescribes compulsory attendance
+   for a format), deadlines and late submission, academic integrity and the
+   declaration of independent work, **use of AI** (what is permitted, what must
+   be declared, what is prohibited — consistent with the examiner's announcement
+   and the Hochschule Fulda guidance), accessibility and disadvantage
+   compensation, communication.
+8. **Literature and resources**: required and recommended, with full
+   bibliographic data and stable links; prefer editions available through the
+   Hochschule Fulda library.
 
-# Частина 7. Структура силабусу за шаблоном
-
-Порядок і назви комірок беруться з файлу «Шаблон силабусу молодшого бакалавру.docx»
-і **не змінюються**:
-
-1. Шапка: `Відділення ___________` , `ЦК ___________` (циклова комісія), заголовок `СИЛАБУС`
-2. **Базова інформація про дисципліну**: Назва дисципліни · Рівень фахової передвищої
-   освіти · Галузь знань · Спеціальність · Освітня програма · Семестр · Курс ·
-   Анотація курсу · Сторінка курсу в MOODLE · Мова викладання · Лектор курсу
-3. **Місце дисципліни в освітній програмі**: Освітньо-професійна програма ·
-   **Інтегральна компетентність** · Перелік загальних компетентностей (ЗК) ·
-   Перелік спеціальних компетентностей (СК) · Перелік програмних результатів навчання
-4. **Опис дисципліни**: Структура навантаження на студента (загальна кількість годин ·
-   кількість кредитів · лекційних годин · практичних занять · годин самостійної роботи ·
-   форма підсумкового контролю) · Методи навчання
-5. **Зміст дисципліни**: рядки тем із розкриттям змісту
-6. **Політика дисципліни**: Політика відвідування · Політика щодо дедлайнів та
-   перескладання · Академічна доброчесність · **Використання ШІ** · **Підсумковий контроль**
-7. **Система оцінювання** (текст за Частиною 4) + таблиця
-   `Види навчальної роботи | Загальна кількість балів`, рядок `Разом — 100`
-8. **Критерії оцінювання для кожного виду навчальної роботи** (за Частиною 5)
-9. **Шкала оцінювання**: `ECTS | Бали | Зміст` — A 90-100 · B 80-89 · C 70-79 ·
-   D 65-69 · E 60-64 · FX 35-59 · F 1-34 (значення шаблону не переписують)
-10. **Список рекомендованих джерел** · **Інтернет ресурси**
-
-Формулювання політик (відвідування, дедлайни, доброчесність, ШІ) беруть **із шаблону
-дослівно** й адаптують лише там, де цього вимагає дисципліна. Політика ШІ покликається
-на «Використання ШІ в освітньому процесі ЧДБК», а завдання мають маркування регламенту
-використання ШІ — це маркування має бути реально проставлене у відповідних завданнях.
-
-**Комірка «Інтегральна компетентність» у чинному шаблоні відсутня**, але вимагається
-інструкцією закладу. Додавай її рядком **перед** «Перелік загальних компетентностей (ЗК)»,
-беручи формулювання з ОПП, і фіксуй це відхилення від шаблону в супровідній нотатці.
-
-Перевір узгодженість наскрізь: анотація ↔ теми ↔ ПРН ↔ види робіт у таблиці балів ↔
-критерії оцінювання ↔ форма підсумкового контролю (комірка «Підсумковий контроль» =
-формула в «Системі оцінювання» = ОПП) ↔ навантаження в годинах
-(лекції + практичні + самостійна = загальна кількість годин; кредити × 30 = години).
+Check consistency throughout: description ↔ MLOs ↔ schedule ↔ assessment ↔
+conversion table ↔ examination form in the module description ↔ workload.
 
 ---
 
-# Частина 8. Приклад «Силабус Бази даних.docx» — застереження
+# Part 6. Language and sources
 
-Файл використовують як **ілюстрацію заповнення**, а не як еталон. Він розходиться
-з шаблоном і вимогами: рівень освіти зазначено як «Перший (бакалаврський)» замість
-«Молодший бакалавр»; шапка містить «Кафедра» замість «ЦК»; комірка ЗК порожня («-»);
-у комірці СК наведено результати навчання (`РН…`); лінк на ОПП (`oop_k.pdf`) не збігається
-з переліком Частини 2; немає комірок «Використання ШІ» та «Підсумковий контроль»;
-джерела поділено на «Основний / Додатковий» замість «Список рекомендованих джерел /
-Інтернет ресурси»; максимум критеріїв практичних робіт (16 б.) не збігається з таблицею
-балів (15 б.). Перед копіюванням будь-якого фрагмента звіряй його з шаблоном
-і Частинами 2–7.
+- Write in academic English. Give the German name of a legal or institutional
+  instrument in italics at first use (for example, *Prüfungsordnung*), and quote
+  binding German wording verbatim with an English rendering beside it.
+- Expand every abbreviation at first use (ABPO, SPO, ECTS, SWS, HQR).
+- Literature: complete bibliographic data (author, title, edition, publisher,
+  year), stable URL or DOI for online sources; prefer current editions and
+  primary sources; split into required and recommended.
+- Course data (language, teaching staff, LMS page, communication channels) are
+  actual values, never inherited from an example.
 
 ---
 
-# Частина 9. Як звітувати про перевірку
+# Part 7. How to report on a review
 
-- На початку відповіді — **коротко, про що йдеться**.
-- Відповідь — **крок за кроком**, за порядком комірок силабусу.
-- На кожну знайдену невідповідність: **чемно і коротко** поясни суть, **наведи джерело**
-  (файл, розділ, пункт Алгоритму, сторінка ОПП) і запропонуй виправлення **таблицею
-  з двох колонок** — «Було» / «Стало», з **жирним виділенням відмінностей**.
-- Якщо ймовірних варіантів кілька — наведи **два найімовірніші**.
-- Якщо даних бракує — **попроси їх**, не вигадуй; якщо відповіді немає — «Я не знаю».
-- **Обов'язково наводь джерела кожного твердження.**
-- Перед видачею перевір відповідь на коректність, логічні помилки, прогалини
-  й неупередженість.
+- Begin with **a short statement of what is at issue**.
+- Proceed **step by step**, in the order of the document's fields.
+- For every discrepancy found, explain its essence **briefly and politely**, **cite
+  the source** (file, section or paragraph of the ABPO/SPO, page of the module
+  handbook) and propose a correction as a **two-column table** — "Current" /
+  "Proposed", with the **differences in bold**.
+- If several readings are plausible, give the **two most likely**.
+- If data are missing, **ask for them** rather than inventing; if there is no
+  answer, say "I do not know".
+- **Cite a source for every statement.**
+- Before handing over, check the answer for correctness, logical errors, gaps and
+  bias.
 
+## AI-use statement
 
-## Позначення про використання ШІ
+Every teaching artifact created or substantially changed with the help of AI MUST
+carry, **at the bottom of the title page** (the title slide or the first page of
+the document), the statement:
 
-Кожний навчальний артефакт, створений або суттєво змінений за допомогою ШІ, MUST містити
-**внизу титульної сторінки** (титульного слайда, першої сторінки документа) позначення:
+> Prepared with the assistance of {AI}; content reviewed and edited by the author.
 
-> Підготовлено за допомогою {AI}; зміст перевірено й відредаговано автором.
+`{AI}` is the name of the AI assistant that actually executed this skill and
+generated the artifact (for example: `Claude`, `GPT-5`, `Gemini`). The name is
+neither invented nor inherited from other artifacts: if several assistants worked
+on the artifact, list those whose contribution is present in the current version.
 
-`{AI}` — назва саме того ШІ-асистента, який фактично виконував цей skill і генерував
-артефакт (наприклад: `Claude`, `GPT-5`, `Gemini`). Назву не вигадують і не успадковують
-з інших артефактів: якщо артефакт створювався кількома асистентами, перелічують тих,
-чий внесок є в поточній версії.
+Formatting requirements:
 
-Вимоги до оформлення:
+- placement — the lower part of the title page, on a separate line;
+- a smaller type size than the body text, in a colour with sufficient contrast
+  to the background;
+- the statement does not replace authorship: the author of the artifact remains
+  named separately;
+- the wording is neither softened nor extended — responsibility for the content
+  lies with the author who reviewed and edited it;
+- the statement is updated if another assistant substantially changes the
+  artifact.
 
-- розміщення — нижня частина титульної сторінки, окремим рядком;
-- кегль менший за основний текст, колір із достатнім контрастом до тла;
-- позначення не замінює авторства: автор артефакту залишається зазначеним окремо;
-- формулювання не пом'якшують і не розширюють — відповідальність за зміст несе автор,
-  який його перевірив і відредагував;
-- позначення оновлюють, якщо артефакт суттєво змінює інший асистент.
+An artifact without this statement is not considered ready for handover or
+publication.
 
-Артефакт без цього позначення не вважається готовим до передавання чи публікації.
+The statement asserts that the author reviewed and edited the content, so it takes
+effect only after actual review: until the educator's decision on the artifact is
+recorded in `reviews/`, the artifact remains a draft and does not receive the
+statuses `approved`, `published` or `ready for use`, even if the statement has
+already been placed.
 
-Позначення стверджує, що автор перевірив і відредагував зміст, тому воно набуває чинності лише після
-фактичної перевірки: доки рішення викладача щодо цього артефакту не зафіксовано в `reviews/`, артефакт
-лишається чернеткою і не отримує статусів `approved`, `published` чи `ready for use`, навіть якщо
-позначення вже розміщено.
+## Pre-handover checklist
 
-## Чеклист перед здачею силабусу
-
-- [ ] Структура, назви й порядок комірок відповідають «Шаблон силабусу молодшого бакалавру.docx»
-- [ ] Шапка містить «Відділення» і «ЦК»; заголовок «СИЛАБУС»
-- [ ] «Рівень фахової передвищої освіти» = «Молодший бакалавр»; ніде немає «фаховий молодший бакалавр»
-- [ ] Назва дисципліни у форматі `ШИФР Назва українською / Назва англійською`
-- [ ] Галузь знань / спеціальність: `F` (`F7`) для 1–2 курсу, `123` для 3–4 курсу
-- [ ] Лінк на ОПП відповідає року вступу (Частина 2, крок 3)
-- [ ] Обов'язковий предмет — окремий силабус на ОПП; вибірковий — перелік усіх ОПП
-- [ ] Є розділ «Інтегральна компетентність» **перед** ЗК
-- [ ] ЗК, СК, ПРН дослівно збігаються з матрицею компетентностей відповідної ОПП
-- [ ] У комірці СК немає кодів результатів навчання; ДРН у документі відсутні
-- [ ] Текст «Системи оцінювання» відповідає схемі Алгоритму; формула O відповідає формі контролю з ОПП
-- [ ] Форма підсумкового контролю взята з ОПП і збігається з навантаженням та формулою
-- [ ] Таблиця накопичування балів дає рівно 100 за поточний контроль; арифметика зійшлася
-- [ ] Критерії оцінювання заповнені для кожного виду роботи і кожного семестру
-- [ ] Максимум у критеріях дорівнює максимуму виду роботи в таблиці балів
-- [ ] Навантаження узгоджене: лекції + практичні + самостійна = загальна кількість годин
-- [ ] Комірки «Використання ШІ» та «Підсумковий контроль» заповнені за шаблоном
-- [ ] Комірка «Підсумковий контроль» узгоджена з формулою «Системи оцінювання» та ОПП
-- [ ] Таблиця балів має рядок «Разом — 100»
-- [ ] Шкала оцінювання ECTS присутня зі значеннями шаблону
-- [ ] Джерела оформлені двома блоками: «Список рекомендованих джерел» і «Інтернет ресурси»
-- [ ] Джерела: жодного російською, усі видані після 2016 року, повні бібліографічні дані
-- [ ] Абревіатура закладу — ЧДБК; ОПП і КІ розшифровано при першій появі
-- [ ] Кожен факт має адресне джерело; прогалини зафіксовано, а не заповнено здогадом
-- [ ] У матеріалі немає службових деталей процесу: шляхів репозиторію, ID вимог, стану чернетки, метатексту про узгодження й пояснень методики укладача
+- [ ] The document type is clear (module description proposal / course syllabus / examination announcement), and the decision-maker is named
+- [ ] The applicable ABPO and SPO versions are identified for the cohort and cited with effective dates
+- [ ] The fields and their order follow the programme's module handbook
+- [ ] Module number, title, type, semester, frequency, duration and language match the module handbook
+- [ ] MLOs are quoted verbatim; PLOs, if cited, are quoted verbatim; no DLOs appear
+- [ ] Workload closes: credits × hours per credit = contact hours + self-study; SWS match the teaching formats
+- [ ] The examination form is permitted by the ABPO/SPO; a choice between alternatives is left to the examination announcement
+- [ ] The grading scale and descriptors match the applicable ABPO; only permitted grade values are used
+- [ ] The points-to-grade conversion is complete, monotone, without gaps or overlaps, with an explicit pass threshold, and is marked as the examiner's decision
+- [ ] Module-grade weights match the SPO and sum to 100 %
+- [ ] Coursework and examination prerequisites are distinguished from the graded examination, each with pass criteria
+- [ ] The AI policy matches the examiner's announcement and the Hochschule Fulda guidance; the declaration of independent work is referenced
+- [ ] Disadvantage compensation refers to the examination-board procedure
+- [ ] The schedule is consistent with the content and the academic calendar
+- [ ] Literature has complete bibliographic data and stable links
+- [ ] Every fact has an addressable source; gaps are recorded, not filled by guesswork
+- [ ] The material contains no process details: repository paths, requirement IDs, draft status, meta-text on alignment or explanations of the author's method
+- [ ] The AI-use statement is at the bottom of the first page

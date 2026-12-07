@@ -1,337 +1,340 @@
 ---
 name: "develop-guided-activity"
-description: "Створювати або оновлювати матеріали практичного, семінарського чи лабораторного заняття: рубрикація методичних вказівок ЧДБК, операційний хід виконання, відпрацьований приклад, результати, ресурси, безпека, оцінювання, доступність, вимоги до навчально-методичного видання та докази перевірки."
+description: "Create or update materials for an exercise, seminar or laboratory session: the structure of the exercise sheet, an operational procedure, a worked example, deliverables, resources, safety, assessment, accessibility, requirements for a published collection, and review evidence."
 ---
 
-# Розроблення керованого навчального заняття
+# Developing a Guided Session
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md) and the
-project constitution. Select the explicit mode: practical, seminar or
-laboratory; do not treat them as interchangeable. Read applicable IDs from
-`specification.md` and the single `checklists/requirements.md`.
+project constitution. Select the explicit mode: exercise (*Übung*), seminar or
+laboratory (*Praktikum / Labor*); do not treat them as interchangeable. Read
+applicable IDs from `specification.md` and the single `checklists/requirements.md`.
 
 Establish audience, duration, outcomes, prerequisites, organization,
 environment, inputs, expected outputs, assessment relationship, accessibility
 and authorized alternatives. Do not invent missing normative facts: an unstated
-deadline, weight, Moodle address or approval route is a gap to record, not a
-value to guess.
+deadline, weight, assessment category, LMS address or approval route is a gap to
+record, not a value to guess.
 
-**Перед роботою звір заняття з відповідною темою силабуса й з місцем роботи в
-наскрізній траєкторії курсу**, а не лише з формою сусідніх занять. Тема силабуса
-задає обов'язковий предметний зміст; попередня робота задає вхідний артефакт.
+**Before starting, check the session against the corresponding content item of
+the module description and the semester schedule, and against its place in the
+course's continuous trajectory**, not merely against the form of neighbouring
+sessions. The module description sets the mandatory subject content; the
+previous exercise sets the input artifact.
 
-**Дотримуйся межі освітнього компонента.** Прочитай вимоги, що визначають, який
-зміст передано іншій дисципліні, і не залишай його в матеріалі. Межа проходить
-не по темі, а по ролі. Перевіряй повнотекстовим пошуком по заборонених термінах,
-а не переглядом навмання.
+**Respect the boundary of the module.** Read the requirements that state which
+content belongs to another module of the programme, and do not leave it in the
+material. The boundary runs not along the topic but along the role. Check with a
+full-text search for the excluded terms, not by random inspection.
 
-## Артефакт містить лише те, що потрібно його адресатові
+## The artifact contains only what its audience needs
 
-Готовий артефакт — навчальний документ, а не звіт про його виготовлення. Не вноси
-до нього службових деталей процесу: тип артефакту й виконавця skill, стан чернетки,
-номер редакції, шляхи до файлів репозиторію, ідентифікатори вимог (`IR-…`, `CC-…`,
-`ДРН-…`), рядки походження на кшталт «за `drafts/…`», пояснення методичних рішень
-укладача, переліки прогалин, метатекст про те, як матеріал узгоджено з результатами
-навчання, і розділи «Стан доказу».
+A finished artifact is a teaching document, not a report on how it was made. Do
+not put process details into it: the artifact type and the executing skill, draft
+status, edition number, repository file paths, requirement identifiers (`IR-…`,
+`CC-…`, `DLO-…`), provenance lines such as "based on `drafts/…`", explanations of
+the author's methodological decisions, lists of gaps, meta-text on how the
+material was aligned with the learning outcomes, or "Evidence status" sections.
 
-Простежуваність, стан, прогалини й докази ведуться в `specification.md`, `checklists/`,
-`reviews/`, записах походження та `artifacts/registry.yaml` — не в матеріалі, який
-отримує здобувач освіти або викладач-користувач. Виняток — відомості, яких вимагає
-сама форма документа: бібліографічні посилання, рядок «Джерело:» під таблицею чи
-рисунком, вихідні дані видання, гриф і реквізити затвердження.
+Traceability, status, gaps and evidence are kept in `specification.md`,
+`checklists/`, `reviews/`, provenance records and `artifacts/registry.yaml` — not
+in the material that the learner or the educator-user receives. The exception is
+information required by the form of the document itself: bibliographic
+references, a "Source:" line under a table or figure, publication details, and
+the approval details of an official document.
 
-Перед здачею перечитай артефакт очима адресата: кожен абзац має відповідати на
-питання «що робити, як робити, за чим оцінять». Абзац, який пояснює, чому матеріал
-саме такий або як його створювали, вилучають.
+Before handing over, reread the artifact through the eyes of its audience: every
+paragraph must answer "what to do, how to do it, and against what it will be
+assessed". A paragraph that explains why the material is the way it is, or how it
+was produced, is removed.
 
-## Два рівні результатів навчання
+## Three levels of learning outcomes
 
-State the outcome level explicitly. **ПРН** are the programme's verbatim
-outcomes and are never renumbered or rephrased; **ДРН** are the constitution's
-and specification's decomposition and must each trace to at least one ПРН.
-A session may be driven by ДРН, but its declared alignment must reach ПРН.
-Для заняття це означає: мета роботи формулюється як здобута практична
-спроможність («отримати практичні навички …»), а не як перелік тем, і кожен
-пункт «Результати виконання завдання» має бути спостережним доказом заявленого
-ДРН.
+State the outcome level explicitly. **MLO** are the module description's verbatim
+outcomes (supporting the programme's **PLO**) and are never renumbered or
+rephrased; **DLO** are the constitution's and specification's decomposition and
+must each trace to at least one MLO. A session may be driven by DLOs, but its
+declared alignment must reach MLOs. For a session this means: the learning
+objective is stated as an acquired practical capability ("to be able to …"), not
+as a list of topics, and every item of "Deliverables" must be observable evidence
+of the declared DLO.
 
 ---
 
-# Частина 1. Два режими артефакту
+# Part 1. Two modes of the artifact
 
-Розрізняй їх від початку — вони мають різні обов'язкові частини й різну
-процедуру допуску.
+Distinguish them from the start — they have different mandatory parts and
+different release procedures.
 
-| Режим | Що це | Що обов'язково |
+| Mode | What it is | What is mandatory |
 |---|---|---|
-| **Методичні вказівки до заняття** | робочий матеріал для одного заняття, публікується здобувачам освіти (Moodle, папка Drive) | рубрикація з Частини 2 |
-| **Навчально-методичне видання** | практикум, збірник інструкцій до практичних і лабораторних робіт, методичні рекомендації як видання коледжу | додатково структура й процедура з Частини 6 |
+| **Exercise sheet / session guide** | working material for one session, published to learners in the LMS (e.g. Moodle) | the structure in Part 2 |
+| **Published collection** | a laboratory manual, exercise book or course script issued as a coherent publication of the module | additionally the structure and release procedure in Part 6 |
 
-За ДСТУ 3017-2015 **практикум** — навчальний посібник із сукупністю практичних
-завдань і вправ; до практикумів належать і **інструкції до лабораторних та
-практичних робіт**. Тому комплект вказівок до практичних робіт може стати
-виданням, але лише після повної процедури допуску. Локальна чернетка або файл у
-Drive, який цієї процедури не пройшов, MUST NOT подаватися як затверджене
-навчально-методичне видання.
+A set of exercise sheets may become a published collection, but only after the
+full release procedure. A local draft or a file in shared storage that has not
+gone through that procedure MUST NOT be presented as a released publication.
 
 ---
 
-# Частина 2. Рубрикація методичних вказівок
+# Part 2. Structure of the exercise sheet
 
-Це стала форма ЧДБК, задана базовими зразками практичних робіт №1–4. Порядок
-розділів зберігається; розділ не можна мовчки пропустити.
+Keep the order of the sections; a section may not be silently omitted. The
+course plugin may fix a module-specific form; this is the default.
 
-| Розділ | Зміст | Ознака дефекту |
+| Section | Content | Defect indicator |
 |---|---|---|
-| Заголовок | `Практична робота №N: «Тема» з дисципліни «Назва дисципліни»` | номер без теми; стара назва дисципліни |
-| Максимальна кількість балів | число, узгоджене з таблицею накопичення силабуса | вага, відсутня в силабусі |
-| Кінцевий термін виконання | конкретна дата | «протягом семестру» |
-| Сторінка в Moodle | стабільна адреса завдання | посилання на курс замість завдання |
-| Автор | ПІБ, посада, кафедра, повна назва закладу | лише прізвище |
-| Теоретичні відомості | адресні посилання на конкретні лекційні матеріали | «див. лекції» |
-| Мета роботи | одне речення про здобуту практичну спроможність | перелік тем |
-| Хід виконання завдання | нумерована послідовність дій до рівня інструмента | перелік тем або команд |
-| Результати виконання завдання | перелік артефактів, які здає здобувач освіти | «оформити звіт» |
-| Приклад виконання завдання | повний відпрацьований артефакт | опис наміру |
-| Рекомендовані джерела | документація, посібники, друковані джерела | порожньо або успадковано механічно |
+| Title | `Exercise N: "Topic" — Module title (module number)` | a number without a topic; an outdated module title |
+| Assessment category and weight | whether the work is ungraded coursework (*Studienleistung*), an examination prerequisite (*Prüfungsvorleistung*) or part of a graded examination (e.g. a portfolio), and its points, consistent with the examination announcement | a weight or category absent from the announcement |
+| Submission deadline | a concrete date and time | "during the semester" |
+| LMS page | the stable address of the assignment | a link to the course instead of the assignment |
+| Author | name, academic title and role, faculty, Hochschule Fulda | surname only |
+| Background | specific references to the relevant lecture materials | "see the lectures" |
+| Learning objective | one sentence on the practical capability acquired | a list of topics |
+| Procedure | a numbered sequence of actions down to tool level | a list of topics or commands |
+| Deliverables | the list of artifacts the learner submits | "write a report" |
+| Worked example | a complete worked artifact | a description of intent |
+| References | documentation, textbooks, printed sources | empty or mechanically inherited |
 
-Для семінару розділи зберігають ті самі ролі: «хід виконання» стає регламентом
-обговорення, «результати» — переліком індивідуально оцінюваних внесків.
-
----
-
-# Частина 3. Глибина ходу виконання
-
-**Перелік тем або команд — це не хід виконання.** Зразок задає рівень: кожен
-крок називає інструмент, конкретну дію в ньому й спостережний результат.
-
-- **Вхідна умова названа явно.** Якщо робота спирається на результат попередньої,
-  перший крок називає її номер, тему й артефакт, який береться за основу.
-- **Крок = дія в інструменті.** «Створити ER-діаграму» замало; «за допомогою ERD
-  Tool у pgAdmin створити ER-діаграму, тип даних `character varying`, 100
-  символів» — достатньо. Пункти меню, назви кнопок, гарячі клавіші, назви
-  властивостей і файлів наводяться точно.
-- **Точки рішення розгорнуто.** Там, де здобувач освіти обирає між варіантами,
-  назви критерій вибору, а не лише варіанти.
-- **Типові помилки й відновлення — усередині ходу, а не в кінці.** Наводь
-  дослівний текст помилки й дію, що її знімає. Зразок робить це саме так: помилка
-  `Unknown lifecycle phase` → альтернативна форма команди; знаки `?` замість
-  української — `chcp 65001`. Додай скидання до відомого стану, якщо крок
-  руйнівний.
-- **Дозволені альтернативи.** Якщо середовище недоступне (інша ОС, немає прав
-  адміністратора, немає обладнання), назви санкціоновану заміну.
-- **Наскрізність.** Кожна робота дає артефакт, який стає входом наступної.
-  Перевір ланцюг в обидва боки: чи вистачає виходу цієї роботи для наступної.
-
-## Заборонений шаблон
-
-Облікові дані MUST NOT вбудовуватися в команди, URL або приклади, які отримує
-здобувач освіти. Успадкований зразок вбудовує GitHub fine-grained personal
-access token просто в URL віддаленого репозиторію — цей прийом не переноситься
-до жодного матеріалу редакції. Використовуй credential helper, SSH-ключ або
-інтерактивну автентифікацію та поясни здобувачам освіти, чому саме.
+For a seminar the sections keep the same roles: "procedure" becomes the
+discussion protocol, and "deliverables" the list of individually assessed
+contributions.
 
 ---
 
-# Частина 4. Результати й приклад виконання
+# Part 3. Depth of the procedure
 
-**Результати виконання завдання** — це перелік того, що здається, у формі, яку
-можна перевірити без домовленостей: не «звіт», а «звіт із зображенням
-ER-діаграми концептуальної моделі, створеної в pgAdmin»; не «програма», а
-«адреса репозиторію з окремим Entity-класом на кожну таблицю, виправленим DTO,
-класом `MainApp` і логами виконання». Кожна позиція має відповідати рядку
-критеріїв оцінювання; позиція без критерію або критерій без позиції — дефект.
+**A list of topics or commands is not a procedure.** The benchmark: every step
+names the tool, the specific action in it and an observable result.
 
-**Приклад виконання завдання** містить **повний відпрацьований артефакт**, а не
-опис наміру: цілісний SQL-дамп схеми з даними й контрольним запитом, справжній
-скріншот інструмента, робоче посилання на репозиторій-зразок, реальний фрагмент
-логів. Приклад будується на власній предметній області («розклад занять у
-коледжі»), відмінній від варіантів здобувачів освіти, щоб його не можна було
-здати як власну роботу.
-
-Якщо частина прикладу — зовнішнє посилання, вкажи стабільну адресу й перевір її
-фактично, а не за пам'яттю.
-
----
-
-# Частина 5. Особливості режимів
-
-**Practical.** Продукт і спосіб його перевірки однозначні. Варіантність
-завдання, якщо вона є, посилається на джерело варіантів і на правило зіставності;
-розподіл варіантів між здобувачами освіти залишається операційним контекстом і
-не копіюється до репозиторію.
-
-**Laboratory.** Додатково: передумови щодо обладнання, програмного забезпечення й
-даних із версіями; застосовні заходи безпеки; порядок скидання й відновлення
-робочого місця; санкціоновані альтернативи за недоступності обладнання. Наведи
-допустимі межі експерименту й дії у разі відхилення.
-
-**Seminar.** Додатково: обов'язкова підготовка з адресними джерелами; структура
-обговорення з таймінгом і ролями; докази, прив'язані до результатів навчання, для
-кожного учасника, а не для групи загалом; правила модерації й підстава оцінки за
-усний внесок.
-
-**Розділяй матеріали для викладача й для здобувача освіти**, коли розкриття
-руйнує валідність: ключі, критерії з ваговими коефіцієнтами всередині завдання,
-очікувані типові помилки, орієнтовний час на етап.
+- **The input condition is named explicitly.** If the exercise builds on the
+  result of a previous one, the first step names its number, topic and the
+  artifact taken as the basis.
+- **A step = an action in a tool.** "Create an ER diagram" is not enough; "using
+  the ERD Tool in pgAdmin, create an ER diagram with data type
+  `character varying`, length 100" is. Menu items, button names, keyboard
+  shortcuts, property names and file names are given exactly.
+- **Decision points are spelled out.** Where the learner chooses between options,
+  name the selection criterion, not only the options.
+- **Typical errors and recovery belong inside the procedure, not at the end.**
+  Give the verbatim error text and the action that clears it — for example, the
+  error `Unknown lifecycle phase` → the alternative form of the command; garbled
+  characters in a Windows console → `chcp 65001`. Add a reset to a known state if
+  a step is destructive.
+- **Permitted alternatives.** If the environment is unavailable (another OS, no
+  administrator rights, no hardware), name the sanctioned substitute.
+- **Continuity.** Every exercise yields an artifact that becomes the input of the
+  next. Check the chain in both directions: whether the output of this exercise
+  suffices for the next.
 
 ---
 
-# Частина 6. Вимоги до навчально-методичного видання
+# Part 4. Deliverables and worked example
 
-Застосовується, коли артефакт готується як видання коледжу (Частина 1).
-Джерело: Боровик Т. М., Бурмістров С. В., Дернова І. А. «Навчально-методична
-розробка: загальні вимоги до змісту та оформлення», Черкаси, 2024.
+**Deliverables** are the list of what is submitted, in a form that can be checked
+without side agreements: not "a report" but "a report with an image of the ER
+diagram of the conceptual model created in pgAdmin"; not "a program" but "the
+repository address with a separate entity class per table, the corrected DTO, the
+`MainApp` class and execution logs". Every item must correspond to a line of the
+assessment criteria; an item without a criterion, or a criterion without an item,
+is a defect.
 
-## Обов'язкові структурні частини
+The **worked example** contains a **complete worked artifact**, not a description
+of intent: a whole SQL dump of the schema with data and a check query, a genuine
+screenshot of the tool, a working link to a sample repository, a real fragment of
+logs. The example is built on its own subject domain (for example, "timetable of a
+university of applied sciences"), different from the learners' variants, so that
+it cannot be submitted as one's own work.
 
-1. **Анотація** — 500–600 знаків із пробілами, друга сторінка, **без заголовка**.
-2. **Перелік скорочень, позначень і спеціальних термінів** — за потреби, окремим
-   аркушем **перед змістом**, у стовпчик за абеткою; скорочення напівжирним,
-   пояснення звичайним. Стандартні й загальноприйняті скорочення не вносяться.
-   Оформлення за ДСТУ 3582:2013.
-3. **Зміст** — заголовки без скорочень, дослівно як у тексті, з прописної літери,
-   без крапки, з номерами сторінок.
-4. **Вступ** — 1–2 сторінки: проблема та її зв'язок із практичними завданнями;
-   роль дисципліни в підготовці фахівця; мета й завдання розробки; перелік
-   структурних частин із характеристикою основної; коло осіб, для кого призначено.
-5. **Основна частина** — відповідає цільовому призначенню видання. Теми
-   нумеруються, назва теми — великими літерами напівжирним; підзаголовки в межах
-   теми — напівжирним. Для практикуму типові підзаголовки: план викладу,
-   категорійно-понятійний апарат, питання для повторення та обговорення, тестові
-   завдання, приклади задач із методикою розв'язання, практичні завдання.
-6. **Бібліографія** — двома окремими списками: **список використаних джерел**
-   (на кожну позицію MUST бути посилання в тексті) і **список рекомендованих
-   джерел**. Опис за ДСТУ 8302:2015.
-
-## Процедура допуску
-
-Написання → перевірка на унікальність і оригінальність → внутрішнє рецензування
-кафедрою або цикловою комісією → зовнішнє рецензування → методична рада → Вчена
-рада → впровадження в освітній процес. Методична рада розглядає напрацювання
-двічі на рік — у грудні та червні; до розгляду подають розробку в електронному
-вигляді, звіт про плагіат і зовнішню рецензію.
-
-Не вигадуй номерів і дат протоколів. Якщо рішення ще немає, залиш
-поля-заповнювачі й познач стан як «не затверджено».
-
-## Оформлення
-
-- Формат **А4** за обсягу понад 4 ум. друк. арк. або понад 100 сторінок, інакше **А5**.
-- А4: Times New Roman, кегль 14; відступ першого рядка 1,25 см; інтервал 1; поля
-  2/2/2/3 см (зверху/знизу/ззовні/всередині); колонтитул кегль 12.
-- А5: Times New Roman, кегль 12; відступ 1 см; інтервал 1; поля 1,5/1/1,2/2 см;
-  колонтитул кегль 10, курсив.
-- Нумерація сторінок унизу, ззовні.
-- Обсяг в авторських аркушах: 40 000 знаків = 1 ум. друк. арк.; орієнтовно
-  24 сторінки. Рахуй за фактичною кількістю знаків із пробілами.
-- Титульна сторінка, зворот титулу з індексом УДК і остання сторінка з вихідними
-  відомостями оформлюються за зразками додатків Б–Г джерела.
-
-## Ілюстрації, таблиці, посилання
-
-- Таблиці нумерують послідовно; підпис `Таблиця 1. – Назва таблиці`, **без символу
-  «№» і без крапки в кінці**. Одиниці вимірювання обов'язкові; числа посередині
-  графи. Умовні позначення: `x` — клітинка не заповнюється, `…` — немає
-  відомостей, `-` — явища немає, `(0,0)` — дуже мале значення.
-- Під таблицею чи рисунком — рядок походження: `Джерело: [1].`,
-  `Джерело: [1, с. 55].`, `Джерело сформовано за даними: [1; 3].`,
-  `Джерело: власна розробка автора`.
-- Ілюстрація, що займає понад 75 % сторінки, виноситься в додатки.
-- **Скановані таблиці, рисунки й формули не допускаються.** Скріншот інструмента
-  — це не скан і допускається як рисунок із підписом і джерелом.
+If part of the example is an external link, give a stable address and check it in
+fact, not from memory.
 
 ---
 
-# Частина 7. Оцінювання, доброчесність і ШІ
+# Part 5. Characteristics of the modes
 
-- Критерії оцінювання наводяться побально й у сумі дають оголошену максимальну
-  кількість балів; шкала критеріїв MUST збігатися з максимумом у таблиці
-  накопичення силабуса.
-- Політики відвідування, дедлайнів і перескладання не переписуються заново —
-  на них посилаються як на розділ силабуса.
-- Правила академічної доброчесності формулюються для конкретного продукту цієї
-  роботи: що є самостійним виконанням, що є дозволеним повторним використанням
-  зразка, що є запозиченням.
-- Дозволене використання ШІ здобувачами освіти формулюється так само конкретно:
-  де дозволено, у якій формі декларується, що не приймається як результат.
-- Доступність: текстова альтернатива до кожного змістового зображення, читабельні
-  фрагменти коду, санкціоновані альтернативи для недоступного середовища.
+**Exercise.** The product and the way it is checked are unambiguous. Variants of
+the task, if any, refer to the source of variants and to the comparability rule;
+the allocation of variants to learners remains operational context and is not
+copied into the repository.
+
+**Laboratory.** In addition: prerequisites for hardware, software and data with
+versions; applicable safety measures and the laboratory rules of the faculty; the
+procedure for resetting and restoring the workstation; sanctioned alternatives
+when equipment is unavailable. State the permitted limits of the experiment and
+what to do in case of deviation.
+
+**Seminar.** In addition: mandatory preparation with specific sources; the
+structure of the discussion with timing and roles; evidence linked to learning
+outcomes for each participant, not for the group as a whole; moderation rules and
+the basis for assessing oral contributions.
+
+**Separate material for the educator from material for the learner** when
+disclosure would destroy validity: keys, weighted criteria inside the task,
+expected typical errors, indicative time per stage.
 
 ---
 
-# Частина 8. Перевірка
+# Part 6. Requirements for a published collection
+
+Applies when the artifact is prepared as a published collection (Part 1).
+
+## Mandatory structural parts
+
+1. **Title page** with author(s), module, degree programme, faculty, Hochschule
+   Fulda, edition and year, and the AI-use statement at the bottom.
+2. **Abstract** — 500–600 characters including spaces, describing purpose,
+   content and audience.
+3. **List of abbreviations, symbols and special terms** — where needed, before the
+   table of contents, alphabetical; standard and generally known abbreviations are
+   not included.
+4. **Table of contents** — headings verbatim as in the text, with page numbers.
+5. **Introduction** — 1–2 pages: the problem and its link to the practical tasks;
+   the role of the module in the programme; the aim of the collection; an overview
+   of its parts; the intended readers.
+6. **Main part** — corresponding to the purpose of the publication; numbered
+   chapters, each with a consistent internal structure (for a laboratory manual:
+   objectives, background, procedure, deliverables, review questions, worked
+   example).
+7. **References** — in two separate lists: **works cited** (every entry MUST be
+   cited in the text) and **further reading**, in the citation style required by
+   the faculty or the module (for example, APA 7th edition or IEEE), applied
+   consistently.
+
+## Release procedure
+
+Writing → check for originality and correct attribution → review by a colleague
+named by the module coordinator → decision of the module coordinator → where the
+collection is issued through a publisher or the university's publication
+service, that service's procedure (ISBN, imprint, licence) → introduction into
+teaching. If the faculty has its own procedure, it takes precedence.
+
+Do not invent decisions, dates or ISBNs. If a decision has not yet been taken,
+leave placeholder fields and mark the state as "not released".
+
+## Layout
+
+- A4, a legible sans-serif or serif typeface at 11–12 pt, line spacing 1.15–1.5,
+  margins of at least 2.5 cm, page numbers in the footer — unless the faculty's
+  corporate design prescribes otherwise; follow the Hochschule Fulda corporate
+  design where it applies.
+- Headings use a consistent numbering scheme (1, 1.1, 1.1.1).
+- Accessible document structure: real headings, alternative texts for figures,
+  tagged PDF on export.
+
+## Figures, tables, references
+
+- Tables and figures are numbered consecutively, with captions `Table 1. Title`
+  and `Figure 1. Title`. Units of measurement are mandatory.
+- Under a table or figure, a provenance line: `Source: [1].`, `Source: [1, p. 55].`,
+  `Source: compiled from [1; 3].`, `Source: the author's own work.`
+- An illustration occupying more than 75 % of a page goes into an appendix.
+- **Scanned tables, figures and formulas are not permitted.** A screenshot of a
+  tool is not a scan and is permitted as a figure with a caption and a source.
+
+---
+
+# Part 7. Assessment, integrity and AI
+
+- Assessment criteria are given point by point and add up to the announced
+  maximum; the scale MUST match the weight in the examination announcement, and
+  any conversion to the German grade scale is the one the examiner announced.
+- State the assessment category (*Studienleistung*, *Prüfungsvorleistung* or part
+  of a *Prüfungsleistung*) exactly as announced; never change it in the sheet.
+- Policies on deadlines, late submission and retakes are not rewritten — they are
+  referenced as sections of the course syllabus and the ABPO/SPO.
+- Academic-integrity rules are formulated for the specific product of this
+  exercise: what counts as independent work, what is permitted reuse of the
+  worked example, what is plagiarism; written submissions carry the declaration of
+  independent work (*Eigenständigkeitserklärung*) where the examiner requires it.
+- Permitted use of AI by learners is formulated just as specifically, consistent
+  with the examiner's AI rules: where it is permitted, how it is declared, what is
+  not accepted as a result.
+- Accessibility: a text alternative for every content image, legible code
+  fragments, sanctioned alternatives for an unavailable environment; approved
+  disadvantage compensation is applied as granted by the examination board.
+
+---
+
+# Part 8. Verification
 
 Verify the procedure from the stated starting conditions, not from your own
-familiarity with the tools: пройди хід виконання з чистого стану, зафіксуй
-фактичний результат кожного кроку й версії інструментів, на яких перевірку
-зроблено. A topic or command list is incomplete.
+familiarity with the tools: run the procedure from a clean state, record the
+actual result of each step and the tool versions on which the check was made. A
+topic or command list is incomplete.
 
-Record criterion-level evidence with addresses — розділ, крок, пункт результатів,
-варіант або запис системи. Технічне створення, публікація, readback або
-відсутність візуальних дефектів не доводять педагогічної готовності.
+Record criterion-level evidence with addresses — section, step, deliverables
+item, variant or system record. Technical creation, publication, readback or the
+absence of visual defects do not prove pedagogical readiness.
 
-`ready for use` дозволено лише коли всі застосовні критерії мають доказ,
-уповноважене рішення викладача отримано, а зовнішній стан і реєстр синхронізовані.
+`ready for use` is permitted only when every applicable criterion has evidence,
+the educator's authorised decision has been obtained, and the external state and
+the registry are synchronised.
 
+## AI-use statement
 
-## Позначення про використання ШІ
+Every teaching artifact created or substantially changed with the help of AI MUST
+carry, **at the bottom of the title page** (the title slide or the first page of
+the document), the statement:
 
-Кожний навчальний артефакт, створений або суттєво змінений за допомогою ШІ, MUST містити
-**внизу титульної сторінки** (титульного слайда, першої сторінки документа) позначення:
+> Prepared with the assistance of {AI}; content reviewed and edited by the author.
 
-> Підготовлено за допомогою {AI}; зміст перевірено й відредаговано автором.
+`{AI}` is the name of the AI assistant that actually executed this skill and
+generated the artifact (for example: `Claude`, `GPT-5`, `Gemini`). The name is
+neither invented nor inherited from other artifacts: if several assistants worked
+on the artifact, list those whose contribution is present in the current version.
 
-`{AI}` — назва саме того ШІ-асистента, який фактично виконував цей skill і генерував
-артефакт (наприклад: `Claude`, `GPT-5`, `Gemini`). Назву не вигадують і не успадковують
-з інших артефактів: якщо артефакт створювався кількома асистентами, перелічують тих,
-чий внесок є в поточній версії.
+Formatting requirements:
 
-Вимоги до оформлення:
+- placement — the lower part of the title page, on a separate line;
+- a smaller type size than the body text, in a colour with sufficient contrast
+  to the background;
+- the statement does not replace authorship: the author of the artifact remains
+  named separately;
+- the wording is neither softened nor extended — responsibility for the content
+  lies with the author who reviewed and edited it;
+- the statement is updated if another assistant substantially changes the
+  artifact.
 
-- розміщення — нижня частина титульної сторінки, окремим рядком;
-- кегль менший за основний текст, колір із достатнім контрастом до тла;
-- позначення не замінює авторства: автор артефакту залишається зазначеним окремо;
-- формулювання не пом'якшують і не розширюють — відповідальність за зміст несе автор,
-  який його перевірив і відредагував;
-- позначення оновлюють, якщо артефакт суттєво змінює інший асистент.
+An artifact without this statement is not considered ready for handover or
+publication.
 
-Артефакт без цього позначення не вважається готовим до передавання чи публікації.
+The statement asserts that the author reviewed and edited the content, so it takes
+effect only after actual review: until the educator's decision on the artifact is
+recorded in `reviews/`, the artifact remains a draft and does not receive the
+statuses `approved`, `published` or `ready for use`, even if the statement has
+already been placed.
 
-Позначення стверджує, що автор перевірив і відредагував зміст, тому воно набуває чинності лише після
-фактичної перевірки: доки рішення викладача щодо цього артефакту не зафіксовано в `reviews/`, артефакт
-лишається чернеткою і не отримує статусів `approved`, `published` чи `ready for use`, навіть якщо
-позначення вже розміщено.
+## Pre-handover checklist
 
-## Чеклист перед здачею
-
-- [ ] Режим (practical / seminar / laboratory) обрано явно й витриманий
-- [ ] У матеріалі немає службових деталей процесу: шляхів репозиторію, ID вимог, стану чернетки, метатексту про узгодження й пояснень методики укладача
-- [ ] Зміст покриває відповідну тему силабуса; звірку зафіксовано
-- [ ] Матеріал за межею компонента вилучено; перевірено повнотекстовим пошуком
-- [ ] Кожен ДРН заняття названо разом із ПРН, якому він служить
-- [ ] Присутні всі розділи рубрикації з Частини 2, у заданому порядку
-- [ ] Назва дисципліни, вага, дедлайн і адреса в Moodle актуальні й узгоджені з силабусом
-- [ ] Автор указаний із посадою, кафедрою й повною назвою закладу
-- [ ] Теоретичні відомості посилаються на конкретні лекційні матеріали
-- [ ] Мета сформульована як практична спроможність, а не як перелік тем
-- [ ] Вхідний артефакт із попередньої роботи названо явно
-- [ ] Кожен крок називає інструмент, дію в ньому й спостережний результат
-- [ ] Типові помилки наведено дослівно разом із дією відновлення
-- [ ] Названо санкціоновані альтернативи для недоступного середовища
-- [ ] Облікових даних немає в командах, URL і прикладах
-- [ ] Кожна позиція «Результати» перевірна й має відповідний критерій оцінювання
-- [ ] «Приклад виконання» містить повний артефакт, а не опис наміру
-- [ ] Приклад побудовано на предметній області, відмінній від варіантів здобувачів
-- [ ] Для лабораторної: обладнання, версії, безпека, скидання й відновлення
-- [ ] Для семінару: підготовка, регламент, індивідуальні докази, модерація
-- [ ] Матеріали викладача відокремлено там, де розкриття руйнує валідність
-- [ ] Сума балів за критеріями дорівнює оголошеному максимуму
-- [ ] Правила доброчесності та використання ШІ сформульовано для цього продукту
-- [ ] Кожне джерело має стабільну адресу; адреси перевірено фактично
-- [ ] Для видання: анотація, скорочення, зміст, вступ, основна частина, два списки джерел
-- [ ] Для видання: на кожне джерело зі списку використаних є посилання в тексті
-- [ ] Для видання: формат, гарнітура, поля, нумерація, УДК, вихідні відомості
-- [ ] Для видання: підписи таблиць і рисунків із рядком «Джерело:»; сканованих об'єктів немає
-- [ ] Для видання: стан процедури допуску зафіксовано без вигаданих протоколів
-- [ ] Хід виконання пройдено з чистого стану; докази записано покроково
+- [ ] The mode (exercise / seminar / laboratory) is chosen explicitly and maintained
+- [ ] The material contains no process details: repository paths, requirement IDs, draft status, meta-text on alignment or explanations of the author's method
+- [ ] The content covers the corresponding content item of the module description; the check is recorded
+- [ ] Material outside the module boundary has been removed; checked by full-text search
+- [ ] Every DLO of the session is named together with the MLO it serves
+- [ ] All sections of the structure in Part 2 are present, in the given order
+- [ ] Module title, assessment category, weight, deadline and LMS address are current and consistent with the examination announcement and the course syllabus
+- [ ] The author is named with academic title, role, faculty and Hochschule Fulda
+- [ ] The background refers to specific lecture materials
+- [ ] The objective is stated as a practical capability, not as a list of topics
+- [ ] The input artifact from the previous exercise is named explicitly
+- [ ] Every step names the tool, the action in it and an observable result
+- [ ] Typical errors are given verbatim together with the recovery action
+- [ ] Sanctioned alternatives for an unavailable environment are named
+- [ ] There are no credentials in commands, URLs or examples
+- [ ] Every deliverables item is verifiable and has a corresponding assessment criterion
+- [ ] The worked example contains a complete artifact, not a description of intent
+- [ ] The example is built on a subject domain different from the learners' variants
+- [ ] For a laboratory: hardware, versions, safety, reset and recovery
+- [ ] For a seminar: preparation, protocol, individual evidence, moderation
+- [ ] Educator material is separated where disclosure destroys validity
+- [ ] The criteria points add up to the announced maximum
+- [ ] Integrity and AI-use rules are formulated for this product and match the examiner's rules
+- [ ] Every source has a stable address; addresses have been checked in fact
+- [ ] For a collection: title page, abstract, abbreviations, contents, introduction, main part, two reference lists
+- [ ] For a collection: every entry in the works-cited list is cited in the text, in one consistent citation style
+- [ ] For a collection: layout, accessibility, numbering, publication details
+- [ ] For a collection: table and figure captions with a "Source:" line; no scanned objects
+- [ ] For a collection: the state of the release procedure is recorded without invented decisions
+- [ ] The procedure has been run from a clean state; evidence is recorded step by step
+- [ ] The AI-use statement is at the bottom of the title page

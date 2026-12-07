@@ -1,7 +1,7 @@
 {
   "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "dmytro-ndp",
-  "description": "Маркетплейс Claude Code з інструментами специфікаційно-керованого життєвого циклу освітнього компонента.",
+  "description": "Claude Code marketplace with tools for the specification-driven lifecycle of a module at Hochschule Fulda – University of Applied Sciences.",
   "version": "1.0.0",
   "owner": {
     "name": "Dmytro Nochevnov"
@@ -12,14 +12,22 @@
   "plugins": [
     {
       "name": "edu-spec",
-      "displayName": "Edu.Spec: життєвий цикл освітнього компонента",
+      "displayName": "Edu.Spec: module lifecycle (Hochschule Fulda)",
       "source": "./plugins/edu-spec",
-      "description": "15 skill-ів життєвого циклу освітнього компонента — від принципів і специфікації до розроблення лекцій, завдань, засобів оцінювання й навчальних ресурсів, з перевіркою узгодженості та трасуванням джерел.",
+      "description": "15 skills for the lifecycle of a module — from principles and specification to the development of lectures, assignments, assessment instruments and learning resources — with consistency checking and source traceability, bound to the German higher-education frame of Hochschule Fulda (ABPO, SPO, module handbook, German grade scale).",
       "author": {
         "name": "Dmytro Nochevnov"
       },
       "category": "education",
-      "tags": ["education", "spec-driven", "lifecycle", "curriculum", "ukrainian"]
+      "tags": [
+        "education",
+        "spec-driven",
+        "lifecycle",
+        "curriculum",
+        "english",
+        "germany",
+        "hochschule-fulda"
+      ]
     }
   ]
 }

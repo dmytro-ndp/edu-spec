@@ -3,24 +3,24 @@ name: "analyze"
 description: "Perform non-destructive consistency and quality analysis across specification.md, plan.md, and tasks.md, including educational authority, outcome/activity/assessment alignment, oversight, provenance, and lifecycle impact."
 ---
 
-## Educational Component Core Profile
+## Module Lifecycle Core Profile
 
-If the artifacts concern an educational component, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md). Add analysis passes for authoritative-source conflicts, missing required context, syllabus/constitution role confusion, outcome-activity-assessment misalignment, pedagogical drift, inadequate assessment evidence, disproportionate or missing human oversight, learner-data exposure, stale registry/provenance, and unhandled downstream artifacts.
+If the artifacts concern a module, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md). Add analysis passes for authoritative-source conflicts, missing required context, module-description/constitution role confusion, outcome-activity-assessment misalignment, pedagogical drift, inadequate assessment evidence, disproportionate or missing human oversight, learner-data exposure, stale registry/provenance, and unhandled downstream artifacts.
 
 
-## Два рівні результатів навчання
+## Three levels of learning outcomes
 
-Розрізняй **програмні результати навчання (ПРН)**, визначені затвердженою ОПП та її матрицею відповідності, і **деталізовані результати навчання (ДРН)**, визначені конституцією та специфікацією редакції. ПРН нормативні: коди й формулювання відтворюються дослівно за рядком компонента в матриці ОП, не перенумеровуються й не переформульовуються. ДРН — авторська методична декомпозиція; кожен ДРН MUST трасуватися щонайменше до одного ПРН. У нормативних документах перелік результатів складається лише з ПРН; у навчальних і контрольних матеріалах ДРН допустимі за видимого зв'язку з ПРН.
+Distinguish **programme learning outcomes (PLO)** — the qualification objectives of the degree programme in the SPO, module handbook or accreditation documents — from **module learning outcomes (MLO)** in the module description of the module handbook, and both from **detailed learning outcomes (DLO)** defined by the constitution and the edition specification. PLOs and MLOs are normative: their codes and wording are reproduced verbatim from the source, never renumbered or rephrased (unnumbered MLOs are referred to as `MLO1`, `MLO2`, ... in their order of appearance). DLOs are the educator's methodological decomposition; every DLO MUST trace to at least one MLO, and the `MLO → PLO` mapping is taken from the programme where it exists. In normative documents the list of learning outcomes consists of MLOs only; in teaching and assessment materials DLOs are permitted provided their link to MLOs is visible.
 
-Додай окремий прохід аналізу на змішування рівнів: ДРН у переліку результатів нормативного документа, ДРН без трасування до ПРН, розбіжність між ПРН у документі та рядком компонента в матриці ОП, а також посилання матеріалів на ДРН, яких немає в специфікації.
+Add a separate analysis pass for mixed levels: DLOs in the outcome list of a normative document, DLOs without a trace to an MLO, a discrepancy between the MLOs in a document and the module description in the module handbook, and materials referring to DLOs that are absent from the specification.
 
-## Аналіз маршрутизації артефактів
+## Analysis of artifact routing
 
-Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Перевір, що кожен запланований освітній артефакт має педагогічний тип, спеціалізований `Executor`, атомарну задачу, застосовні ID вимог і заплановані докази. Цей skill аналізує `specification.md`, `plan.md` і `tasks.md`; він не має права робити висновок про фактичну готовність артефакту.
+Read the [routing of educational artifacts](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Check that every planned educational artifact has a pedagogical type, a specialised `Executor`, an atomic task, the applicable requirement IDs and planned evidence. This skill analyses `specification.md`, `plan.md` and `tasks.md`; it has no authority to conclude that an artifact is actually ready.
 
-## Єдиний checklist редакції
+## A single edition checklist
 
-Для кожної редакції використовуй лише `checklists/requirements.md`. Не створюй паралельні `release-readiness.md`, domain-specific checklist-и або окремі gate-файли. Якщо такі файли успадковані, перенеси всі унікальні вимоги до `requirements.md`, семантично об’єднай перетини без втрати трасування й вилучи дублікати. Не вводь позначення gate A/B або інші назви додаткових рівнів перевірки: достатньо статусів пунктів `requirements.md`.
+For each edition use only `checklists/requirements.md`. Do not create parallel `release-readiness.md`, domain-specific checklists or separate gate files. If such files are inherited, move all unique requirements into `requirements.md`, merge overlaps semantically without losing traceability and remove duplicates. Do not introduce gate A/B labels or other names for additional verification levels: the status of the items of `requirements.md` is sufficient.
 
 ## User Input
 
@@ -74,7 +74,7 @@ Identify inconsistencies, duplications, ambiguities, and underspecified items ac
 
 **STRICTLY READ-ONLY**: Do **not** modify any files. Output a structured analysis report. Offer an optional remediation plan (user must explicitly approve before any follow-up editing commands would be invoked manually).
 
-**Constitution Authority**: The project constitution (`.specify/memory/constitution.md`) is **non-negotiable** among engineering artifacts within this analysis scope; it remains subordinate to authoritative sources and the approved syllabus. Constitution conflicts are automatically CRITICAL and require adjustment of the spec, plan, or tasks—not dilution, reinterpretation, or silent ignoring of the principle. If a principle itself needs to change, that must occur in a separate, explicit constitution update outside `/edu-spec:analyze`.
+**Constitution Authority**: The project constitution (`.specify/memory/constitution.md`) is **non-negotiable** among engineering artifacts within this analysis scope; it remains subordinate to authoritative sources and the module description. Constitution conflicts are automatically CRITICAL and require adjustment of the spec, plan, or tasks—not dilution, reinterpretation, or silent ignoring of the principle. If a principle itself needs to change, that must occur in a separate, explicit constitution update outside `/edu-spec:analyze`.
 
 ## Execution Steps
 
@@ -96,11 +96,11 @@ Load only the minimal necessary context from each artifact:
 **From specification.md:**
 
 - Overview/Context
-- Вимоги до реалізації (Implementation Requirements, IR-###)
+- Implementation Requirements (IR-###)
 - Success Criteria (measurable educational, methodological, organizational, quality, security, or availability outcomes)
 - Educational Needs (`EN#`)
-- Особливі випадки (якщо наявні)
-- Критерії відповідності вимогам (Conformance Criteria, CC-###), відмежовані від критеріїв оцінювання здобувачів
+- Special Cases (if any)
+- Conformance Criteria (CC-###), kept distinct from learner-assessment criteria
 
 **From plan.md:**
 
@@ -125,7 +125,7 @@ Load only the minimal necessary context from each artifact:
 
 Create internal representations (do not include raw artifacts in output):
 
-- **Requirements inventory**: For each Вимога до реалізації (IR-###) and Success Criterion (SC-###), record a stable key. Use the explicit IR-/SC- identifier as the primary key and optionally derive an imperative-phrase slug for readability. Include criteria that require actionable lifecycle work and keep longer-term educational outcomes distinct from implementation checks.
+- **Requirements inventory**: For each Implementation Requirement (IR-###) and Success Criterion (SC-###), record a stable key. Use the explicit IR-/SC- identifier as the primary key and optionally derive an imperative-phrase slug for readability. Include criteria that require actionable lifecycle work and keep longer-term educational outcomes distinct from implementation checks.
 - **Educational-need inventory**: Discrete `EN#` needs with participant, desired result/capability, and value
 - **Conformance-criteria inventory**: Discrete `CC-###` conditions mapped to `EN#` and `IR-###`; flag any criterion that is actually a learner-assessment criterion
 - **Task coverage mapping**: Map each task to one or more requirements or stories (inference by keyword / explicit reference patterns like IDs or key phrases)
@@ -149,8 +149,8 @@ Focus on high-signal findings. Limit to 50 findings total; aggregate remainder i
 #### C. Underspecification
 
 - Requirements with verbs but missing object or measurable outcome
-- Освітні потреби без узгоджених критеріїв відповідності вимогам
-- Задачі, що посилаються на файли або компоненти, не визначені у spec/plan
+- Educational needs without aligned conformance criteria
+- Tasks referring to files or components not defined in the spec/plan
 
 #### D. Constitution Alignment
 
@@ -160,7 +160,7 @@ Focus on high-signal findings. Limit to 50 findings total; aggregate remainder i
 #### E. Coverage Gaps
 
 - Requirements with zero associated tasks
-- Задачі без зіставленої вимоги до реалізації або освітньої потреби
+- Tasks without a mapped implementation requirement or educational need
 - Success Criteria requiring buildable work (performance, security, availability) not reflected in tasks
 
 #### F. Inconsistency
@@ -172,9 +172,9 @@ Focus on high-signal findings. Limit to 50 findings total; aggregate remainder i
 
 #### G. Educational Lifecycle Integrity (when applicable)
 
-- Engineering artifacts presented as replacements for the syllabus or other authoritative sources
+- Engineering artifacts presented as replacements for the module description or other authoritative sources
 - Missing or contradictory source/version/effective-date references
-- Gaps in programme outcome -> component outcome -> activity/material -> assessment traceability
+- Gaps in PLO -> MLO -> DLO -> activity/material -> assessment traceability
 - Assessment requirements without approved criteria, evidence separation, ambiguity handling, or a reserved educator decision
 - Unapproved drift from authorial pedagogical vision
 - AI depth, oversight, transparency, data governance, or escalation inconsistent with impact on learners
@@ -208,12 +208,12 @@ Output a Markdown report (no file writes) with the following structure:
 
 **Constitution Alignment Issues:** (if any)
 
-**Незіставлені задачі:** (якщо наявні)
+**Unmapped tasks:** (if any)
 
 **Metrics:**
 
 - Total Requirements
-- Загальна кількість задач
+- Total number of tasks
 - Coverage % (requirements with >=1 task)
 - Ambiguity Count
 - Duplication Count

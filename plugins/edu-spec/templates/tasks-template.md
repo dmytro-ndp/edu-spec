@@ -1,86 +1,86 @@
 ---
-description: "Шаблон задач редакції освітнього компонента"
+description: "Task template for a module edition"
 ---
 
-# Задачі редакції освітнього компонента: [НАЗВА РЕДАКЦІЇ]
+# Module Edition Tasks: [EDITION NAME]
 
-> Документ ведеться українською мовою. Англійська застосовується лише для точних предметних термінів і технічних позначень.
+> The document is written in academic English. German is used only for the verbatim titles and quotations of German legal and institutional instruments.
 
-**Вхід**: документи з `/specs/[###-назва-редакції]/`
-**Передумови**: `plan.md`, `specification.md`, за наявності `research.md`, `quickstart.md` та інші проєктні матеріали
-**Організація**: задачі групуються за освітніми потребами `EN#`, щоб кожну потребу можна було реалізувати й перевірити незалежно.
+**Input**: documents from `/specs/[###-edition-name]/`
+**Prerequisites**: `plan.md`, `specification.md`, and where present `research.md`, `quickstart.md` and other design material
+**Organisation**: tasks are grouped by educational need `EN#`, so that each need can be implemented and verified independently.
 
-## Обов’язкове покриття життєвого циклу
+## Mandatory lifecycle coverage
 
-Створіть конкретні задачі для: перевірки обов’язкового контексту; простежуваності джерел, освітніх потреб і результатів навчання; авторингу або оновлення артефакта в його системі обліку; перевірки узгодження та якості; рішень викладача; синхронізації залежностей; походження й `artifacts/registry.yaml`; перевірки зовнішнього стану. Для зовнішніх систем (офісний пакет, LMS) задачі MUST визначати маршрут доступу, встановлений конституцією компонента (наприклад, CLI офісного пакета або MCP-сервіс), або фіксувати дозволений виняток і його обґрунтування. Кожна перевірка MUST бути явно зазначена в задачі або вимагатися активним skill; додаткову перевірку можна виконувати лише після окремої явної згоди користувача. Не зберігайте в Git облікові дані, студентські подання чи оцінки.
+Create specific tasks for: checking the required context; traceability of sources, educational needs and learning outcomes; authoring or updating the artifact in its system of record; checking alignment and quality; educator decisions; synchronising dependencies; provenance and `artifacts/registry.yaml`; verifying the external state. For external systems (office suite, LMS) tasks MUST name the access route set by the module constitution (for example, an office-suite CLI or an MCP service) or record a permitted exception and its justification. Every check MUST be named explicitly in a task or required by an active skill; an additional check may be performed only after the user's separate explicit consent. Never store credentials, student submissions or grades in Git.
 
-## Формат: `[ID] [P?] [EN#?] [Маршрутизація?] Опис із точним шляхом`
+## Format: `[ID] [P?] [EN#?] [Routing?] Description with exact path`
 
-- `[P]` — задача може виконуватися паралельно в іншому файлі без залежності від незавершеної роботи.
-- `[EN1]`, `[EN2]`, ... — освітня потреба зі `specification.md`; мітка обов’язкова лише у фазах потреб.
-- Маршрутизація — `Artifact type: <тип>; Executor: /edu-spec:develop-<спеціалізація>` — обов’язкова для кожної задачі, що створює, змінює або предметно перевіряє освітній артефакт; тип і виконавець беруться з профілю маршрутизації. Задачі без артефакта (реєстрація контексту, рішення викладача, реєстр, походження) її не мають.
-- Кожна задача починається з `- [ ]`, має послідовний `T###` і точний шлях до файла або стабільний ID зовнішнього артефакта.
+- `[P]` — the task can run in parallel in another file without depending on unfinished work.
+- `[EN1]`, `[EN2]`, ... — the educational need from `specification.md`; the label is mandatory only in the need phases.
+- Routing — `Artifact type: <type>; Executor: /edu-spec:develop-<specialisation>` — is mandatory for every task that creates, changes or substantively checks an educational artifact; the type and executor come from the routing profile. Tasks without an artifact (context registration, educator decision, registry, provenance) do not carry it.
+- Every task starts with `- [ ]`, has a sequential `T###` and an exact file path or the stable ID of an external artifact.
 
-Приклади:
+Examples:
 
-- [ ] T001 Зареєструвати обов’язкові джерела в `specs/001-edition/context/source-inventory.md`
-- [ ] T002 [P] [EN1] `Artifact type: guided-activity; Executor: /edu-spec:develop-guided-activity` — підготувати проєкт методичних рекомендацій у `specs/001-edition/drafts/guidance.md`
-- [ ] T003 [EN1] Зафіксувати рішення викладача в `specs/001-edition/reviews/guidance-approval.md`
+- [ ] T001 Register the required sources in `specs/001-edition/context/source-inventory.md`
+- [ ] T002 [P] [EN1] `Artifact type: guided-activity; Executor: /edu-spec:develop-guided-activity` — prepare draft exercise guidance in `specs/001-edition/drafts/guidance.md`
+- [ ] T003 [EN1] Record the educator's decision in `specs/001-edition/reviews/guidance-approval.md`
 
-## Фаза 1. Підготовка
+## Phase 1. Setup
 
-**Мета**: створити структуру редакції та зареєструвати контекст.
+**Goal**: create the edition structure and register the context.
 
-- [ ] TXXX Створити робочу структуру в `specs/[###-назва-редакції]/`
-- [ ] TXXX [P] Зареєструвати джерела, версії, прогалини й власників у `specs/[###-назва-редакції]/context/source-inventory.md`
-- [ ] TXXX [P] Зареєструвати зачеплені артефакти й залежності в `artifacts/registry.yaml`
+- [ ] TXXX Create the working structure in `specs/[###-edition-name]/`
+- [ ] TXXX [P] Register sources, versions, gaps and owners in `specs/[###-edition-name]/context/source-inventory.md`
+- [ ] TXXX [P] Register the affected artifacts and dependencies in `artifacts/registry.yaml`
 
-## Фаза 2. Базові передумови
+## Phase 2. Foundational prerequisites
 
-**Мета**: завершити спільні блокувальні рішення перед реалізацією освітніх потреб.
+**Goal**: settle shared blocking decisions before the educational needs are implemented.
 
-- [ ] TXXX Перевірити програмний і компонентний контекст у `specs/[###-назва-редакції]/context/authority-review.md`
-- [ ] TXXX [P] Створити матрицю простежуваності в `specs/[###-назва-редакції]/matrices/alignment.md`
-- [ ] TXXX Зафіксувати базове рішення викладача в `specs/[###-назва-редакції]/reviews/foundation-decision.md`
+- [ ] TXXX Check the programme and module context (SPO, ABPO, module handbook, semester announcements) in `specs/[###-edition-name]/context/authority-review.md`
+- [ ] TXXX [P] Create the traceability matrix in `specs/[###-edition-name]/matrices/alignment.md`
+- [ ] TXXX Record the educator's foundational decision in `specs/[###-edition-name]/reviews/foundation-decision.md`
 
-## Фаза 3. Освітня потреба EN1 — [НАЗВА] (Пріоритет: P1) 🎯 MVP
+## Phase 3. Educational Need EN1 — [TITLE] (Priority: P1) 🎯 MVP
 
-**Учасник і цінність**: [кому, що потрібно і навіщо]
-**Незалежна перевірка**: [як довести задоволення EN1]
+**Participant and value**: [for whom, what is needed and why]
+**Independent verification**: [how to show that EN1 is satisfied]
 
-- [ ] TXXX [P] [EN1] `Artifact type: [тип]; Executor: /edu-spec:develop-[спеціалізація]` — підготувати проєкт артефакта в `specs/[###-назва-редакції]/drafts/[artifact].md`
-- [ ] TXXX [EN1] Перевірити критерії відповідності вимогам у `specs/[###-назва-редакції]/reviews/[artifact]-review.md`
-- [ ] TXXX [EN1] Зафіксувати рішення викладача в `specs/[###-назва-редакції]/reviews/[artifact]-approval.md`
-- [ ] TXXX [EN1] Після явної згоди оновити зовнішній артефакт `[СТАБІЛЬНИЙ-ID]` і журнал `specs/[###-назва-редакції]/provenance/external-writes.md`
-- [ ] TXXX [EN1] Перевірити зовнішній стан і оновити `artifacts/registry.yaml`
+- [ ] TXXX [P] [EN1] `Artifact type: [type]; Executor: /edu-spec:develop-[specialisation]` — prepare the draft artifact in `specs/[###-edition-name]/drafts/[artifact].md`
+- [ ] TXXX [EN1] Check the conformance criteria in `specs/[###-edition-name]/reviews/[artifact]-review.md`
+- [ ] TXXX [EN1] Record the educator's decision in `specs/[###-edition-name]/reviews/[artifact]-approval.md`
+- [ ] TXXX [EN1] After explicit consent, update the external artifact `[STABLE-ID]` and the log `specs/[###-edition-name]/provenance/external-writes.md`
+- [ ] TXXX [EN1] Verify the external state and update `artifacts/registry.yaml`
 
-## Фаза 4. Освітня потреба EN2 — [НАЗВА] (Пріоритет: P2)
+## Phase 4. Educational Need EN2 — [TITLE] (Priority: P2)
 
-**Учасник і цінність**: [кому, що потрібно і навіщо]
-**Незалежна перевірка**: [як довести задоволення EN2]
+**Participant and value**: [for whom, what is needed and why]
+**Independent verification**: [how to show that EN2 is satisfied]
 
-- [ ] TXXX [P] [EN2] `Artifact type: [тип]; Executor: /edu-spec:develop-[спеціалізація]` — підготувати проєкт у `specs/[###-назва-редакції]/drafts/[artifact].md`
-- [ ] TXXX [EN2] Провести перевірку й записати результат у `specs/[###-назва-редакції]/reviews/[artifact]-review.md`
-- [ ] TXXX [EN2] Зафіксувати людське рішення й зовнішній стан у `specs/[###-назва-редакції]/reviews/[artifact]-approval.md` та `artifacts/registry.yaml`
+- [ ] TXXX [P] [EN2] `Artifact type: [type]; Executor: /edu-spec:develop-[specialisation]` — prepare the draft in `specs/[###-edition-name]/drafts/[artifact].md`
+- [ ] TXXX [EN2] Carry out the review and record the result in `specs/[###-edition-name]/reviews/[artifact]-review.md`
+- [ ] TXXX [EN2] Record the human decision and the external state in `specs/[###-edition-name]/reviews/[artifact]-approval.md` and `artifacts/registry.yaml`
 
-[Додайте окрему фазу для кожної наступної освітньої потреби EN3, EN4, ...]
+[Add a separate phase for each further educational need EN3, EN4, ...]
 
-## Завершальна фаза. Наскрізна якість і врядування
+## Final phase. Cross-cutting quality and governance
 
-- [ ] TXXX [P] Виконати перевірку за `specs/[###-назва-редакції]/quickstart.md`, якщо план його передбачає
-- [ ] TXXX Перевірити узгодження потреб, результатів, активностей, оцінювання й доказів у `specs/[###-назва-редакції]/matrices/alignment.md`
-- [ ] TXXX Зафіксувати остаточне рішення викладача в `specs/[###-назва-редакції]/reviews/final-approval.md`
-- [ ] TXXX Оновити походження, версії, статуси й залежності в `artifacts/registry.yaml`
-- [ ] TXXX Перевірити зовнішній стан і відсутність секретів/персональних даних у `specs/[###-назва-редакції]/reviews/final-verification.md`
+- [ ] TXXX [P] Run the verification in `specs/[###-edition-name]/quickstart.md` if the plan provides one
+- [ ] TXXX Check the alignment of needs, outcomes, activities, assessment and evidence in `specs/[###-edition-name]/matrices/alignment.md`
+- [ ] TXXX Record the educator's final decision in `specs/[###-edition-name]/reviews/final-approval.md`
+- [ ] TXXX Update provenance, versions, statuses and dependencies in `artifacts/registry.yaml`
+- [ ] TXXX Verify the external state and the absence of secrets and personal data in `specs/[###-edition-name]/reviews/final-verification.md`
 
-## Залежності й порядок
+## Dependencies and order
 
-- Підготовка → базові передумови → фази `EN#` → завершальна фаза.
-- Після базових передумов незалежні освітні потреби можуть реалізовуватися паралельно.
-- Зовнішній запис завжди залежить від відповідного людського рішення та явної згоди.
+- Setup → foundational prerequisites → `EN#` phases → final phase.
+- After the foundational prerequisites, independent educational needs may be implemented in parallel.
+- An external write always depends on the corresponding human decision and explicit consent.
 
-## Стратегія реалізації
+## Implementation strategy
 
-**MVP**: підготовка, базові передумови й `EN1`, після чого — незалежна перевірка та зупинка перед неавторизованими зовнішніми записами.
+**MVP**: setup, foundational prerequisites and `EN1`, followed by independent verification and a stop before any unauthorised external write.
 
-**Інкременти**: додавати `EN2`, `EN3`, ... за пріоритетом; кожний інкремент має зберігати узгодження вже реалізованих потреб.
+**Increments**: add `EN2`, `EN3`, ... by priority; each increment must preserve the alignment of the needs already implemented.
