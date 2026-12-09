@@ -1,26 +1,26 @@
 ---
 name: "principles"
-description: "Create or update project governance or an educational component's durable engineering-methodological constitution, keeping templates and dependent artifacts consistent without replacing the syllabus."
+description: "Create or update project governance or a module's durable engineering-methodological constitution, keeping templates and dependent artifacts consistent without replacing the module description."
 ---
 
-## Educational Component Core Profile
+## Module Lifecycle Core Profile
 
-If the constitution governs an educational component, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md). Capture durable authorial pedagogical vision, student-centred teaching/learning/assessment principles, academic-integrity and AI-use boundaries, permitted variability, traceability, artifact governance, and proportional oversight. Reference rather than duplicate the approved syllabus. Treat inferred principles from prior materials as proposals requiring educator confirmation.
+If the constitution governs a module, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md). Capture durable authorial pedagogical vision, student-centred teaching/learning/assessment principles, academic-integrity and AI-use boundaries, permitted variability, traceability, artifact governance, and proportional oversight. Reference rather than duplicate the module description. Treat inferred principles from prior materials as proposals requiring educator confirmation.
 
 
-## Два рівні результатів навчання
+## Three levels of learning outcomes
 
-Розрізняй **програмні результати навчання (ПРН)**, визначені затвердженою ОПП та її матрицею відповідності, і **деталізовані результати навчання (ДРН)**, визначені конституцією та специфікацією редакції. ПРН нормативні: коди й формулювання відтворюються дослівно за рядком компонента в матриці ОП, не перенумеровуються й не переформульовуються. ДРН — авторська методична декомпозиція; кожен ДРН MUST трасуватися щонайменше до одного ПРН. У нормативних документах перелік результатів складається лише з ПРН; у навчальних і контрольних матеріалах ДРН допустимі за видимого зв'язку з ПРН.
+Distinguish **programme learning outcomes (PLO)** — the qualification objectives of the degree programme in the SPO, module handbook or accreditation documents — from **module learning outcomes (MLO)** in the module description of the module handbook, and both from **detailed learning outcomes (DLO)** defined by the constitution and the edition specification. PLOs and MLOs are normative: their codes and wording are reproduced verbatim from the source, never renumbered or rephrased (unnumbered MLOs are referred to as `MLO1`, `MLO2`, ... in their order of appearance). DLOs are the educator's methodological decomposition; every DLO MUST trace to at least one MLO, and the `MLO → PLO` mapping is taken from the programme where it exists. In normative documents the list of learning outcomes consists of MLOs only; in teaching and assessment materials DLOs are permitted provided their link to MLOs is visible.
 
-ДРН визначаються у специфікації редакції; конституція задає правила їх формулювання й трасування та може вести сталий перелік ДРН компонента, на який посилаються редакції, але MUST NOT встановлювати, змінювати чи дублювати ПРН: вони належать ОПП і лише цитуються.
+DLOs are defined in the edition specification; the constitution sets the rules for formulating and tracing them and may keep a stable module-wide list of DLOs to which editions refer, but MUST NOT set, change or duplicate PLOs or MLOs: they belong to the programme regulations and the module handbook and are only quoted.
 
-## Управління спеціалізованою реалізацією
+## Governing specialised development
 
-Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Для управління артефактами закріпи маршрутизацію за педагогічною функцією, єдине джерело вимог, заборону ототожнювати технічний стан із готовністю та необхідність адресних доказів. Не дублюй редакційні критерії окремої дисципліни.
+Read the [routing of educational artifacts](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). For artifact governance, fix routing by pedagogical function, a single source of requirements, the prohibition on equating technical state with readiness, and the need for specific evidence. Do not duplicate the edition criteria of an individual module.
 
-## Єдиний checklist редакції
+## A single edition checklist
 
-Для кожної редакції використовуй лише `checklists/requirements.md`. Не створюй паралельні `release-readiness.md`, domain-specific checklist-и або окремі gate-файли. Якщо такі файли успадковані, перенеси всі унікальні вимоги до `requirements.md`, семантично об’єднай перетини без втрати трасування й вилучи дублікати. Не вводь позначення gate A/B або інші назви додаткових рівнів перевірки: достатньо статусів пунктів `requirements.md`.
+For each edition use only `checklists/requirements.md`. Do not create parallel `release-readiness.md`, domain-specific checklists or separate gate files. If such files are inherited, move all unique requirements into `requirements.md`, merge overlaps semantically without losing traceability and remove duplicates. Do not introduce gate A/B labels or other names for additional verification levels: the status of the items of `requirements.md` is sufficient.
 
 ## User Input
 
@@ -77,7 +77,7 @@ Follow this execution flow:
 1. Load the existing constitution at `.specify/memory/constitution.md`.
    - Identify every placeholder token of the form `[ALL_CAPS_IDENTIFIER]`.
    **IMPORTANT**: The user might require less or more principles than the ones used in the template. If a number is specified, respect that - follow the general template. You will update the doc accordingly.
-   - For an educational component, locate the approved syllabus/work programme and relevant programme/curriculum sources. If unavailable, keep source placeholders explicit and do not manufacture their content.
+   - For a module, locate the module description in the module handbook and the relevant programme sources (SPO, study plan, ABPO). If unavailable, keep source placeholders explicit and do not manufacture their content.
 
 2. Collect/derive values for placeholders:
    - If user input (conversation) supplies a value, use it.
@@ -94,7 +94,7 @@ Follow this execution flow:
    - Preserve heading hierarchy and comments can be removed once replaced unless they still add clarifying guidance.
    - Ensure each Principle section: succinct name line, paragraph (or bullet list) capturing non‑negotiable rules, explicit rationale if not obvious.
    - Ensure Governance section lists amendment procedure, versioning policy, and compliance review expectations.
-   - For an educational component, reference rather than duplicate the syllabus; distinguish durable pedagogical principles from edition-specific requirements; require educator confirmation for principles inferred from prior materials.
+   - For a module, reference rather than duplicate the module description; distinguish durable pedagogical principles from edition-specific requirements; require educator confirmation for principles inferred from prior materials.
 
 4. Consistency propagation checklist (convert prior checklist into active validations). The bundled templates under `${CLAUDE_PLUGIN_ROOT}/templates/` are shared by every course and are READ-ONLY here: never edit them for one component.
    - Read the active plan, specification, and tasks templates: the course override in `.specify/templates/<name>-template.md` when it exists, otherwise the bundled copy. Check that the "Constitution Check" and any principle-driven rules still agree with the updated principles.

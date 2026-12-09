@@ -1,101 +1,110 @@
-# Edu.Spec — життєвий цикл освітнього компонента
+# Edu.Spec — Module Lifecycle at Hochschule Fulda
 
-Плагін Claude Code, що адаптує [GitHub Spec Kit](https://github.com/github/spec-kit)
-до специфікаційно-керованого створення й супроводу освітнього компонента:
-принципи, специфікація, план, задачі, розроблення артефактів, перевірка
-узгодженості й завершення редакції.
+A Claude Code plugin that adapts [GitHub Spec Kit](https://github.com/github/spec-kit)
+to the specification-driven development and maintenance of a module (*Modul*) of
+a degree programme at Hochschule Fulda – University of Applied Sciences:
+principles, specification, plan, tasks, development of artifacts, consistency
+checking and completion of an edition.
 
-Простір імен `edu-spec:*` відокремлює освітній життєвий цикл від
-програмно-орієнтованих команд upstream.
+The `edu-spec:*` namespace separates the educational lifecycle from the
+software-oriented commands of upstream Spec Kit.
 
-## Не залежить від CLI `specify`
+## No dependency on the `specify` CLI
 
-Плагін самодостатній. Шаблони й скрипти вбудовані, розв'язання шаблонів
-виконує сам плагін, зовнішній процес не запускається. Встановлювати
-`specify-cli` не потрібно.
+The plugin is self-contained. Templates and scripts are bundled, template
+resolution is performed by the plugin itself, and no external process is
+started. Installing `specify-cli` is not required.
 
-## Встановлення
+## Installation
 
 ```bash
 claude plugin marketplace add git@github.com:dmytro-ndp/edu-spec.git
 claude plugin install edu-spec@dmytro-ndp
 ```
 
-З локальної копії (зміни підхоплюються без пушу):
+From a local copy (changes are picked up without pushing):
 
 ```bash
 claude plugin marketplace add ~/projects/edu-spec
 claude plugin install edu-spec@dmytro-ndp
 ```
 
-## Skill-и
+## Skills
 
-### Ядро життєвого циклу
+### Lifecycle core
 
-| Виклик | Роль |
+| Invocation | Role |
 |---|---|
-| `/edu-spec:principles` | сталі інженерно-методичні принципи компонента; доповнює, але не заміняє силабус |
-| `/edu-spec:specify` | специфікація однієї значущої зміни (редакції), організована навколо Educational Needs |
-| `/edu-spec:clarify` | розв'язання суттєвої невизначеності специфікації перед плануванням |
-| `/edu-spec:checklist` | чеклист якості вимог під конкретну редакцію |
-| `/edu-spec:plan` | план редакції: артефакти, системи запису, трасування, точки рішення викладача |
-| `/edu-spec:tasks` | задачі в порядку залежностей |
-| `/edu-spec:analyze` | недеструктивний аналіз узгодженості `specification.md` / `plan.md` / `tasks.md` |
-| `/edu-spec:develop` | оркестратор розроблення: передає задачі спеціалізаціям, зупиняється на рішеннях людини |
-| `/edu-spec:complete` | звірка створеного зі специфікацією та дозапис незакритих задач; саму роботу виконує `develop` |
+| `/edu-spec:principles` | durable engineering-methodological principles of the module; complements but does not replace the module description |
+| `/edu-spec:specify` | specification of one substantial change (an edition), organised around Educational Needs |
+| `/edu-spec:clarify` | resolution of material ambiguity in the specification before planning |
+| `/edu-spec:checklist` | requirement-quality checklist for a specific edition |
+| `/edu-spec:plan` | edition plan: artifacts, systems of record, traceability, educator decision points |
+| `/edu-spec:tasks` | tasks in dependency order |
+| `/edu-spec:analyze` | non-destructive consistency analysis of `specification.md` / `plan.md` / `tasks.md` |
+| `/edu-spec:develop` | development orchestrator: delegates tasks to specialisations and stops at human decisions |
+| `/edu-spec:complete` | reconciliation of the produced work against the specification and appending of open tasks; the work itself is done by `develop` |
 
-Порядок у таблиці — порядок життєвого циклу редакції.
+The order of the table is the order of the edition lifecycle.
 
-### Розроблення артефактів
+### Artifact development
 
-| Виклик | Роль |
+| Invocation | Role |
 |---|---|
-| `/edu-spec:develop-course-document` | робоча програма, силабус, нормативний опис освітнього компонента |
-| `/edu-spec:develop-guided-activity` | практичне, семінарське або лабораторне заняття: хід, приклад, результати, оцінювання |
-| `/edu-spec:develop-lecture` | лекційний комплект: наратив, слайди, нотатки, таймінг, доступність |
-| `/edu-spec:develop-assignment` | індивідуальні, групові, кейсові й варіантні завдання |
-| `/edu-spec:develop-assessment` | засоби оцінювання, рубрики, ключі, а також інструменти перевірки поданих робіт |
-| `/edu-spec:develop-study-aid` | посібники, роздаткові матеріали, розв'язані приклади, каталоги ресурсів |
+| `/edu-spec:develop-course-document` | module description, course syllabus for the semester, examination announcement |
+| `/edu-spec:develop-guided-activity` | exercise, seminar or laboratory session: procedure, worked example, outputs, assessment |
+| `/edu-spec:develop-lecture` | lecture package: narrative, slides, notes, timing, accessibility |
+| `/edu-spec:develop-assignment` | individual, group, case-based and variant-based assignments |
+| `/edu-spec:develop-assessment` | assessment instruments, rubrics, answer keys, and tools for reviewing submitted work |
+| `/edu-spec:develop-study-aid` | study guides, handouts, worked examples, resource catalogues |
 
-## Контракт із репозиторієм курсу
+## Institutional frame
 
-Плагін розрахований на роботу без інституційних даних: їх надає репозиторій, у якому
-його викликають. Виняток поточної версії — `develop-course-document` і
-`develop-guided-activity`, які ще містять форму силабусу й рубрикацію методичних
-вказівок ЧДБК; їх узагальнення заплановане окремо. Репозиторій курсу надає:
+The plugin is bound to the German higher-education system as practised at
+Hochschule Fulda: the module handbook defines the formal identity of the module,
+the ABPO and the programme's SPO govern examinations and grading (German scale
+1.0–5.0), and every artifact is written in academic English. The canonical
+mapping of German instruments to the terms used in the skills is kept in
+[`references/educational-component-lifecycle.md`](references/educational-component-lifecycle.md).
+The plugin cites these instruments but does not copy their values: the applicable
+versions are supplied by the course repository and read at run time.
 
-| Шлях | Призначення | Обов'язковість |
+## Contract with the course repository
+
+The plugin holds no data about a particular module: the repository in which it is
+invoked supplies it. The course repository provides:
+
+| Path | Purpose | Required |
 |---|---|---|
-| `.specify/memory/constitution.md` | принципи компонента | створюється `/edu-spec:principles`; потрібна до `/edu-spec:plan` |
-| `.specify/feature.json` | покажчик на активну редакцію (`feature_directory`) | так |
-| `specs/<редакція>/` | `specification.md`, `plan.md`, `tasks.md`, `checklists/`, `reviews/`, `provenance/`; у редакціях, створених раніше, замість `specification.md` може бути `spec.md` | так |
-| `artifacts/registry.yaml` | реєстр артефактів зі стабільними ідентифікаторами | за конвенцією курсу |
-| `.specify/templates/<назва>-template.md` | локальне перевизначення шаблону, наприклад `plan-template.md` | ні |
-| `.specify/extensions.yml` | гуки `before_*` / `after_*` | ні |
+| `.specify/memory/constitution.md` | principles of the module | created by `/edu-spec:principles`; needed before `/edu-spec:plan` |
+| `.specify/feature.json` | pointer to the active edition (`feature_directory`) | yes |
+| `specs/<edition>/` | `specification.md`, `plan.md`, `tasks.md`, `checklists/`, `reviews/`, `provenance/`; editions created earlier may hold `spec.md` instead of `specification.md` | yes |
+| `artifacts/registry.yaml` | artifact registry with stable identifiers | by course convention |
+| `.specify/templates/<name>-template.md` | local override of a template, e.g. `plan-template.md` | no |
+| `.specify/extensions.yml` | `before_*` / `after_*` hooks | no |
 
-Змінна оточення `SPECIFY_FEATURE_DIRECTORY` перекриває `.specify/feature.json`.
+The environment variable `SPECIFY_FEATURE_DIRECTORY` overrides `.specify/feature.json`.
 
-## Розв'язання шаблонів
+## Template resolution
 
-Двоступеневе, без зовнішніх процесів:
+Two-stage, without external processes:
 
-1. `<репозиторій>/.specify/templates/<назва>-template.md` — перевизначення курсу;
-2. `${CLAUDE_PLUGIN_ROOT}/templates/<назва>-template.md` — вбудована копія.
+1. `<repository>/.specify/templates/<name>-template.md` — the course override;
+2. `${CLAUDE_PLUGIN_ROOT}/templates/<name>-template.md` — the bundled copy.
 
-Якщо жодного немає — помилка з обома перевіреними шляхами. Вбудовано п'ять
-шаблонів: `specification`, `plan`, `tasks`, `checklist`, `constitution`.
-Для специфікації також враховується старе перевизначення
-`.specify/templates/spec-template.md`, якщо нового немає.
+If neither exists, an error names both paths checked. Five templates are bundled:
+`specification`, `plan`, `tasks`, `checklist`, `constitution`. For the
+specification, the legacy override `.specify/templates/spec-template.md` is also
+honoured when no new one exists.
 
-Окремо лежить `templates/artifact-registry-template.yaml` — заготовка
-`artifacts/registry.yaml` для нового репозиторію курсу. Її копіюють вручну під
-час початкового налаштування; `resolve_template()` її не шукає.
+Separately, `templates/artifact-registry-template.yaml` is a starter for
+`artifacts/registry.yaml` in a new course repository. It is copied by hand during
+initial setup; `resolve_template()` does not look it up.
 
-## Межа застосовності
+## Scope of applicability
 
-Плагін узагальнений; за винятком двох названих вище спеціалізацій він не містить
-реквізитів закладу освіти. Інституційно
-прив'язані матеріали — форма силабусу, рубрикація методичних вказівок,
-критерії оцінювання конкретного коледжу, інструменти перевірки студентських
-робіт з конкретної дисципліни — належать до плагіна відповідного курсу, а не
-сюди.
+The plugin carries the institution-wide frame of Hochschule Fulda and nothing
+specific to a single module. Material tied to a particular module — its module
+description, the examiner's grading scheme, rubrics, and tools for reviewing
+student work in that module — belongs in the plugin of the corresponding course,
+not here.

@@ -1,9 +1,9 @@
 ---
 name: "develop-lecture"
-description: "Створювати або оновлювати придатний для викладача лекційний комплект: наратив, візуальні форми слайдів, сценарій, нотатки доповідача, прив’язані джерела, таймінг, доступність і візуальну перевірку."
+description: "Create or update a lecture package fit for the educator: narrative, visual slide forms, script, speaker notes, claim-level sources, timing, accessibility and visual inspection."
 ---
 
-# Розроблення лекції
+# Developing a Lecture
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md) and the
 project constitution. Use the appropriate presentation/document skill; preserve
@@ -12,265 +12,296 @@ the required native format and authorized external-write path.
 Read applicable IDs from `specification.md` and the single `checklists/requirements.md`.
 Resolve audience, scheduled time, outcomes, topic sequence, prerequisites,
 follow-on activity/assessment, language, accessibility and source policy. Do not
-invent missing normative facts.
+invent missing normative facts. The lecture is written in academic English.
 
-**Перед роботою звір лекцію з відповідною темою силабуса**, а не лише з формою інших
-лекцій. Тема силабуса задає обов'язковий зміст; якщо тема вимагає «причини виникнення»,
-«порівняння» чи «критерії вибору», а на слайдах цього немає — лекція неповна, хоч би як
-добре були оформлені нотатки. Зафіксуй звірку «тема → слайди».
+**Before starting, check the lecture against the corresponding content item of the
+module description** (and the semester course plan, where one is published), not
+merely against the form of other lectures. The module description sets the
+mandatory content; if the topic calls for "origins", "comparison" or "selection
+criteria" and the slides lack them, the lecture is incomplete, however well the
+notes are written. Record the check "topic → slides".
 
-**Дотримуйся межі освітнього компонента.** Прочитай вимоги, що визначають, який зміст
-передано іншій дисципліні, і не залишай його в матеріалі. Межа зазвичай проходить не по
-темі, а по ролі: мова роботи з даними, консолі та графічні інтерфейси СКБД залишаються;
-розробка програмних клієнтів — ні. Перевіряй повнотекстовим пошуком по заборонених
-термінах, а не переглядом навмання.
+**Respect the boundary of the module.** Read the requirements that state which
+content belongs to another module of the programme, and do not leave it in the
+material. The boundary usually runs not along the topic but along the role: for
+example, a data language, the consoles and the graphical interfaces of a DBMS stay;
+the development of application clients does not. Check with a full-text search for
+the excluded terms, not by random inspection.
 
-## Артефакт містить лише те, що потрібно його адресатові
+## The artifact contains only what its audience needs
 
-Готовий артефакт — навчальний документ, а не звіт про його виготовлення. Не вноси
-до нього службових деталей процесу: тип артефакту й виконавця skill, стан чернетки,
-номер редакції, шляхи до файлів репозиторію, ідентифікатори вимог (`IR-…`, `CC-…`,
-`ДРН-…`), рядки походження на кшталт «за `drafts/…`», пояснення методичних рішень
-укладача, переліки прогалин, метатекст про те, як матеріал узгоджено з результатами
-навчання, і розділи «Стан доказу».
+A finished artifact is a teaching document, not a report on how it was made. Do
+not put process details into it: the artifact type and the executing skill, draft
+status, edition number, repository file paths, requirement identifiers (`IR-…`,
+`CC-…`, `DLO-…`), provenance lines such as "based on `drafts/…`", explanations of
+the author's methodological decisions, lists of gaps, meta-text on how the
+material was aligned with the learning outcomes, or "Evidence status" sections.
 
-Простежуваність, стан, прогалини й докази ведуться в `specification.md`, `checklists/`,
-`reviews/`, записах походження та `artifacts/registry.yaml` — не в матеріалі, який
-отримує здобувач освіти або викладач-користувач. Виняток — відомості, яких вимагає
-сама форма документа: бібліографічні посилання, рядок «Джерело:» під таблицею чи
-рисунком, вихідні дані видання, гриф і реквізити затвердження.
+Traceability, status, gaps and evidence are kept in `specification.md`,
+`checklists/`, `reviews/`, provenance records and `artifacts/registry.yaml` — not
+in the material that the learner or the educator-user receives. The exception is
+information required by the form of the document itself: bibliographic
+references, a "Source:" line under a table or figure, publication details, and
+the approval details of an official document.
 
-Перед здачею перечитай артефакт очима адресата: кожен абзац має відповідати на
-питання «що робити, як робити, за чим оцінять». Абзац, який пояснює, чому матеріал
-саме такий або як його створювали, вилучають.
+Before handing over, reread the artifact through the eyes of its audience: every
+paragraph must answer "what to do, how to do it, and against what it will be
+assessed". A paragraph that explains why the material is the way it is, or how it
+was produced, is removed.
 
-## Два рівні результатів навчання
+## Three levels of learning outcomes
 
-Distinguish the two outcome levels. **ПРН** come verbatim from the approved
-programme's component-mapping row and are never renumbered or rephrased. **ДРН**
-are the constitution's and specification's methodological decomposition and must
-each trace to at least one ПРН. A lecture may be steered by ДРН, but every ДРН it
-declares must name the ПРН it serves; never present ДРН as the component's
-normative outcomes.
+Distinguish the outcome levels. **MLO** come verbatim from the module description
+in the module handbook (supporting the programme's **PLO**) and are never
+renumbered or rephrased. **DLO** are the constitution's and specification's
+methodological decomposition and must each trace to at least one MLO. A lecture
+may be steered by DLOs, but every DLO it declares must name the MLO it serves;
+never present DLOs as the module's normative outcomes.
 
 ---
 
-# Частина 1. Наратив
+# Part 1. Narrative
 
 Build a teachable narrative, not a slide inventory. Supply enough substance for
 the scheduled session.
 
-## Три правила (Dan Roam, «Show and Tell»)
+## Three rules (Dan Roam, *Show and Tell*)
 
-1. **Говори правду.** Не прикрашай, не обіцяй того, чого лекція не дає, познач межі
-   й невідоме. Чесність дає впевненість і довіру аудиторії.
-2. **Розкажи це історією.** Історія робить складне зрозумілим, а ідеї — запам'ятовуваними.
-3. **Покажи це малюнком.** Зображення дає аудиторії побачити те, що ти маєш на увазі.
+1. **Tell the truth.** Do not embellish, do not promise what the lecture does not
+   deliver, and mark limits and unknowns. Honesty gives confidence and earns the
+   audience's trust.
+2. **Tell it with a story.** A story makes the complex understandable and ideas
+   memorable.
+3. **Show it with a picture.** An image lets the audience see what you mean.
 
-Роум розрізняє чотири форми: **звіт** подає факти, **пояснення** навчає нового розуміння
-або вміння, **пропозиція** рекомендує розв'язання проблеми, **драма** змінює погляд на світ.
-Академічна лекція — це передусім **пояснення**; звіт без пояснення перетворює лекцію на
-перелік означень.
+Roam distinguishes four forms: a **report** presents facts, an **explanation**
+teaches a new understanding or skill, a **pitch** recommends a solution to a
+problem, and a **drama** changes how the audience sees the world. An academic
+lecture is above all an **explanation**; a report without explanation turns a
+lecture into a list of definitions.
 
-## Драматургія лекції
+## Dramaturgy of the lecture
 
-- Починай із **напруження**, а не з означення: задача, яку наявні засоби не розв'язують;
-  реальний інцидент; питання, на яке аудиторія не має відповіді.
-- Веди від «як є» до «як могло б бути» і назад — чергування створює рух.
-- Дай **розв'язання** й покажи його ціну: у техніці не буває вибору без компромісу.
-- Заверши поверненням до початкового напруження: аудиторія має відчути, що питання закрито.
-- Кожні 10–15 хвилин — зміна режиму: питання, мікроактивність, розбір прикладу.
+- Start with **tension**, not a definition: a problem that existing means do not
+  solve, a real incident, a question the audience cannot answer.
+- Move from "as it is" to "as it could be" and back — the alternation creates
+  momentum.
+- Give the **resolution** and show its price: in engineering there is no choice
+  without a trade-off.
+- End by returning to the initial tension: the audience must feel the question is
+  closed.
+- Change mode every 10–15 minutes: a question, a micro-activity, a worked example.
 
-## Конкретність
+## Concreteness
 
-Абстракція без прикладу не запам'ятовується. Кожен змістовий блок потребує:
+An abstraction without an example is not remembered. Every content block needs:
 
-- **Історії розвитку питання**: хто, коли, через яке обмеження це створив. Дата, ім'я,
-  організація й число роблять матеріал відчутним.
-- **Зв'язку з реальністю**: документований випадок, реальна система, справжні цифри.
-  Задокументований інцидент навчає краще за десять абстрактних застережень.
-- **Показаного прикладу**: справжній фрагмент схеми, документа, запиту, конфігурації —
-  а не переказ прикладу словами.
-- **Цікавого факту**: те, що аудиторія перекаже комусь після пари.
+- **The history of the question**: who created it, when, and because of which
+  limitation. A date, a name, an organisation and a number make the material
+  tangible.
+- **A link to reality**: a documented case, a real system, real figures. A
+  documented incident teaches better than ten abstract warnings.
+- **A shown example**: a genuine fragment of a schema, document, query or
+  configuration — not an example retold in words.
+- **An interesting fact**: something the audience will retell to someone after
+  class.
 
-## Легкий гумор
+## Light humour
 
-Доречний жарт знімає втому в середині пари й утримує увагу. Розміщуй у нотатках окремим
-елементом, щоб викладач вирішував за станом аудиторії. Жарт має стосуватися теми
-й не бути на чиюсь адресу.
+A well-placed joke relieves fatigue in the middle of a session and holds
+attention. Put it in the notes as a separate element, so that the educator decides
+according to the state of the audience. The joke must relate to the topic and must
+not be at anyone's expense.
 
 ---
 
-# Частина 2. Форма слайда
+# Part 2. Slide form
 
-**Слайд — це опора для пояснення, а не його текст.** Якщо слайд можна зачитати вголос
-і лекція від цього не постраждає, це конспект, а не слайд.
+**A slide supports the explanation; it is not its text.** If a slide can be read
+aloud without the lecture suffering, it is a handout, not a slide.
 
-## Принципи навчального дизайну (Richard Mayer)
+## Principles of instructional design (Richard Mayer)
 
-Це доказові принципи мультимедійного навчання, і вони прямо визначають форму слайда:
+These are evidence-based principles of multimedia learning, and they directly
+determine the form of a slide:
 
-- **Coherence** — зайві слова, зображення й звуки шкодять: усе, що не працює на розуміння,
-  вилучають.
-- **Signaling** — виділяй те, що структурує матеріал: заголовки, підписи, акценти.
-- **Redundancy** — люди гірше вчаться, коли одночасно чують і читають той самий текст.
-  Це головний аргумент проти слайда, повного речень: викладач говорить, слайд показує.
-- **Segmenting** — складний матеріал подають частинами, керованими за темпом.
+- **Coherence** — extraneous words, images and sounds harm learning: everything
+  that does not serve understanding is removed.
+- **Signaling** — highlight what structures the material: headings, labels,
+  emphasis.
+- **Redundancy** — people learn worse when they hear and read the same text at
+  the same time. This is the main argument against a slide full of sentences: the
+  educator speaks, the slide shows.
+- **Segmenting** — complex material is presented in learner-paced segments.
 
-Практичний наслідок: **на слайді — структура, зіставлення, схема, приклад, число;
-речення промовляє викладач**.
+Practical consequence: **the slide carries structure, comparison, diagram,
+example and number; the educator speaks the sentences**.
 
-## Типологія слайдів
+## Slide typology
 
-| Тип | Коли застосовувати | Форма |
+| Type | When to use | Form |
 |---|---|---|
-| Означення | Вводиться новий термін | Термін, розшифровка, одне речення суті, приклад |
-| Порівняння | Два-чотири варіанти з різними компромісами | **Таблиця**: об'єкт / критерій / наслідок |
-| Схема процесу | Послідовність кроків або потік даних | Блоки зі стрілками, 3–5 вузлів |
-| Класифікація | Паралельні категорії | Колонки або таблиця |
-| Розбір прикладу | Абстракція потребує втілення | Справжній фрагмент схеми, JSON, запиту |
-| Хронологія | Розвиток питання, причини виникнення | Часова вісь або таблиця «рік / подія / що змінилося» |
-| Контраст «до / після» | Демонстрація межі можливостей | Два блоки поруч із конкретними значеннями |
-| Головна теза | Закріплення висновку блоку | Одне речення, layout `MAIN_POINT` |
-| Розділювач | Перехід між темами | Лише назва теми, layout `SECTION_HEADER` |
+| Definition | A new term is introduced | Term, expansion, one sentence of essence, example |
+| Comparison | Two to four options with different trade-offs | **Table**: object / criterion / consequence |
+| Process diagram | A sequence of steps or a data flow | Boxes with arrows, 3–5 nodes |
+| Classification | Parallel categories | Columns or a table |
+| Worked example | An abstraction needs embodiment | A genuine fragment of a schema, JSON, query |
+| Timeline | Development of the question, origins | Time axis or a "year / event / what changed" table |
+| Before / after contrast | Demonstrating the limit of capabilities | Two blocks side by side with concrete values |
+| Key message | Consolidating the conclusion of a block | One sentence, layout `MAIN_POINT` |
+| Section divider | Transition between topics | Topic title only, layout `SECTION_HEADER` |
 
-**Ознака дефекту**: блок, де підряд ідуть лише заголовок і маркований список. Якщо в блоці
-немає жодної таблиці, схеми чи розібраного прикладу — блок спроєктовано неправильно.
-Орієнтир з робочих академічних презентацій — близько одного візуального об'єкта на слайд.
+**Defect indicator**: a block consisting only of a heading and a bulleted list in
+a row. If a block contains no table, diagram or worked example, the block is
+designed wrongly. A benchmark from working academic presentations is roughly one
+visual object per slide.
 
-## Заголовки
+## Headings
 
-Номінативні. Без слоганів і без пояснення через двокрапку — заголовок називає тему слайда,
-а не проголошує тезу.
+Nominal. No slogans and no explanation after a colon — the heading names the
+slide's topic rather than proclaiming a thesis.
 
-- Правильно: `Фреймворк агрегації`, `Межа агрегату`, `Метрики подібності`
-- Неправильно: `Фреймворк агрегації: обчислення поруч із даними`, `Надійна БД починається з гарантій`
+- Correct: `Aggregation framework`, `Aggregate boundary`, `Similarity metrics`
+- Incorrect: `Aggregation framework: computing next to the data`, `A reliable DB starts with guarantees`
 
-Виняток — слайд типу «головна теза», де теза і є змістом.
+The exception is a "key message" slide, where the thesis is the content.
 
-## Щільність
+## Density
 
-- До 6 рядків основного тексту; краще 4–5.
-- Рядок — теза, а не складнопідрядне речення. Орієнтир: до 10–12 слів.
-- Один слайд — одна думка. Дві думки означають два слайди.
-- Довгі пояснення, приклади й цифри — у нотатки доповідача.
+- Up to 6 lines of body text; 4–5 is better.
+- A line is a point, not a complex sentence. Benchmark: up to 10–12 words.
+- One slide — one idea. Two ideas mean two slides.
+- Long explanations, examples and figures go into the speaker notes.
 
-## Зміст має відповідати заголовку
+## Content must match the heading
 
-Не перевантажуй слайд стороннім матеріалом. Якщо слайд присвячено порівнянню, а половина
-рядків — означення сторонніх скорочень, слайд втратив тему. Означення виносять туди, де
-термін уводиться вперше, і далі на нього посилаються.
-
----
-
-# Частина 3. Мова й термінологія
-
-**Це навчальна лекція, а не презентація продукту.**
-
-- **Кожну абревіатуру розшифровують при першій появі на слайді**, а не лише в нотатках:
-  `HNSW (Hierarchical Navigable Small World)`, `ANN (approximate nearest neighbor)`.
-  Для іншомовних термінів дають український відповідник.
-- **Означення вплітають у пояснення**, а не складають у глосарій.
-- **Загальноприйнята академічна лексика галузі.** Не вигадуй і не бери екзотичних
-  або маловживаних слів там, де є усталений термін.
-- **Логічна точність формулювань.** Перевіряй, що сполучники не створюють хибної
-  класифікації: «векторні бази даних **і** Qdrant» ставить продукт в один ряд із класом
-  систем; правильно — «на прикладі Qdrant». Така помилка може бути успадкована з
-  нормативного документа — тоді виправляй і документ, і похідні матеріали.
+Do not overload a slide with unrelated material. If a slide is devoted to a
+comparison and half of its lines define unrelated abbreviations, the slide has
+lost its topic. Definitions belong where the term is first introduced and are
+referred to afterwards.
 
 ---
 
-# Частина 4. Джерела
+# Part 3. Language and terminology
+
+**This is a teaching lecture, not a product presentation.** Write in academic
+English (British or American spelling, applied consistently across the module).
+
+- **Every abbreviation is expanded at its first appearance on a slide**, not only
+  in the notes: `HNSW (Hierarchical Navigable Small World)`, `ANN (approximate
+  nearest neighbour)`. Where a German term is established in the module handbook
+  or in professional practice in Germany, give it in italics at first use.
+- **Definitions are woven into the explanation**, not collected into a glossary.
+- **Use the established academic vocabulary of the field.** Do not invent or
+  borrow exotic or rare words where an established term exists.
+- **Keep wording logically precise.** Check that conjunctions do not create a
+  false classification: "vector databases **and** Qdrant" places a product in one
+  row with a class of systems; correct is "using Qdrant as an example". Such an
+  error may be inherited from a normative document — then correct the document
+  (through the proper procedure) and the derived materials.
+
+---
+
+# Part 4. Sources
 
 Map every externally verifiable claim and non-original visual to its specific
 source in the slide or notes. A repeated bibliography without claim-level or
 visual-level mapping is not evidence.
 
-- Мінімальні метадані: автор або організація, назва, **стабільна вебадреса**, версія
-  або дата, дата доступу для змінних онлайн-матеріалів. Посилання без адреси не є
-  перевірним.
-- Перевіряй за першоджерелом: офіційна документація, стаття, власний постмортем компанії.
-  Переказ у блозі не замінює першоджерела.
-- Перевіряй **фактично**: відкрий сторінку. Якщо документація змінила структуру, зафіксуй
-  адресу після редиректу.
-- **Оригінальні педагогічні конструкції й синтетичні приклади познач окремо** — вони
-  не мають і не повинні мати посилання.
-- Не переноси успадковану бібліографію механічно: залиш лише те, що підтримує новий
-  матеріал, і додай джерела для нового змісту.
+- Minimum metadata: author or organisation, title, **stable web address**, version
+  or date, and access date for changeable online material. A reference without an
+  address is not verifiable.
+- Check against the primary source: official documentation, a paper, the
+  company's own post-mortem. A blog retelling does not replace the primary source.
+- Check **in fact**: open the page. If the documentation has changed its
+  structure, record the address after the redirect.
+- **Mark original pedagogical constructions and synthetic examples separately** —
+  they have, and need, no reference.
+- Do not carry over an inherited bibliography mechanically: keep only what
+  supports the new material, and add sources for the new content.
+- Third-party images and excerpts shared through the LMS must be licensed or
+  covered by the German teaching exception (UrhG § 60a) and attributed.
 
 ---
 
-# Частина 5. Нотатки доповідача
+# Part 5. Speaker notes
 
-Для викладацького комплекту кожен змістовий слайд потребує нотаток, придатних для
-проведення пари:
+For the educator's package, every content slide needs notes fit for conducting the
+session:
 
-- мета слайда і його місце в наративі;
-- пояснення, яке викладач промовляє (те, чого немає на слайді);
-- приклад, демонстрація або мікроактивність із зазначеною педагогічною метою;
-- перехід до наступного слайда;
-- реалістичний таймінг;
-- адресна прив'язка джерел до конкретних тверджень;
-- за потреби — текстова альтернатива схеми для доступності;
-- за бажанням — жарт для розрядки окремим елементом.
+- the purpose of the slide and its place in the narrative;
+- the explanation the educator speaks (what is not on the slide);
+- an example, demonstration or micro-activity with its stated pedagogical purpose;
+- the transition to the next slide;
+- realistic timing;
+- claim-level mapping of sources to specific statements;
+- where needed, a text alternative to a diagram for accessibility;
+- optionally, a joke for relief as a separate element.
 
-Сума таймінгів має відповідати запланованій тривалості заняття за правилом академічної
-години, прийнятим у редакції.
+The sum of the timings must match the scheduled duration of the session (at
+Hochschule Fulda a teaching unit is normally 90 minutes, i.e. two 45-minute
+periods; use the unit fixed in the edition).
 
 ---
 
-# Частина 6. Технічні пастки та перевірка
+# Part 6. Technical pitfalls and inspection
 
-## Пастки Google Slides на темній темі
+## Google Slides pitfalls on a dark theme
 
-- **Нова таблиця має темний текст за замовчуванням** — на темному тлі нечитабельна.
-  Після `createTable` задавай світлий колір тексту в **кожній** комірці та заливку шапки.
-  Успадковані таблиці зазвичай беруть колір із теми й уже читаються — перевіряй, а не
-  переспрямовуй наосліп.
-- **Темний текст не використовують у темній темі взагалі.** Після будь-якої серії правок
-  скануй усі текстові фрагменти на явно темний колір і на комірки без заданого кольору:
-  комірка без кольору успадковує типовий темний, а не колір теми.
-- **Перерваний пакет лишає напівзастосований об'єкт.** Якщо пакет упав посередині,
-  таблиця може бути створена без стилю, а фігура — без заливки й тексту. Після кожної
-  помилки звіряй фактичний стан слайда, а не припускай, що нічого не застосувалося.
-- **`updatePageElementTransform` з `applyMode: ABSOLUTE` і `scaleX: 1` руйнує ширину боксів**:
-  фактичну ширину задає масштаб від базового розміру. Обчислюй
-  `scaleX = потрібна ширина / базовий розмір`.
-- **Вкладені стилі markdown не переносяться**: backticks усередині жирного фрагмента
-  потраплять на слайд як символи.
-- **`objectId` має бути не коротшим за 5 символів.**
-- Ці дефекти **не видно в readback API** — лише на рендері.
+- **A new table has dark text by default** — illegible on a dark background.
+  After `createTable`, set a light text colour in **every** cell and the header
+  fill. Inherited tables usually take their colour from the theme and are already
+  legible — check rather than restyle blindly.
+- **Dark text is never used in a dark theme.** After any series of edits, scan all
+  text runs for explicitly dark colours and for cells without a set colour: a cell
+  without a colour inherits the default dark, not the theme colour.
+- **An interrupted batch leaves a half-applied object.** If a batch failed midway,
+  a table may have been created without style and a shape without fill or text.
+  After every error, check the actual state of the slide rather than assuming that
+  nothing was applied.
+- **`updatePageElementTransform` with `applyMode: ABSOLUTE` and `scaleX: 1` breaks
+  box widths**: the actual width is set by the scale from the base size. Compute
+  `scaleX = required width / base size`.
+- **Nested markdown styles are not carried over**: backticks inside a bold run
+  reach the slide as literal characters.
+- **An `objectId` must be at least 5 characters long.**
+- These defects are **not visible in the API readback** — only on the render.
 
+## AI-use statement
 
-## Позначення про використання ШІ
+Every teaching artifact created or substantially changed with the help of AI MUST
+carry, **at the bottom of the title page** (the title slide or the first page of
+the document), the statement:
 
-Кожний навчальний артефакт, створений або суттєво змінений за допомогою ШІ, MUST містити
-**внизу титульної сторінки** (титульного слайда, першої сторінки документа) позначення:
+> Prepared with the assistance of {AI}; content reviewed and edited by the author.
 
-> Підготовлено за допомогою {AI}; зміст перевірено й відредаговано автором.
+`{AI}` is the name of the AI assistant that actually executed this skill and
+generated the artifact (for example: `Claude`, `GPT-5`, `Gemini`). The name is
+neither invented nor inherited from other artifacts: if several assistants worked
+on the artifact, list those whose contribution is present in the current version.
 
-`{AI}` — назва саме того ШІ-асистента, який фактично виконував цей skill і генерував
-артефакт (наприклад: `Claude`, `GPT-5`, `Gemini`). Назву не вигадують і не успадковують
-з інших артефактів: якщо артефакт створювався кількома асистентами, перелічують тих,
-чий внесок є в поточній версії.
+Formatting requirements:
 
-Вимоги до оформлення:
+- placement — the lower part of the title page, on a separate line;
+- a smaller type size than the body text, in a colour with sufficient contrast
+  to the background;
+- the statement does not replace authorship: the author of the artifact remains
+  named separately;
+- the wording is neither softened nor extended — responsibility for the content
+  lies with the author who reviewed and edited it;
+- the statement is updated if another assistant substantially changes the
+  artifact.
 
-- розміщення — нижня частина титульної сторінки, окремим рядком;
-- кегль менший за основний текст, колір із достатнім контрастом до тла;
-- позначення не замінює авторства: автор артефакту залишається зазначеним окремо;
-- формулювання не пом'якшують і не розширюють — відповідальність за зміст несе автор,
-  який його перевірив і відредагував;
-- позначення оновлюють, якщо артефакт суттєво змінює інший асистент.
+An artifact without this statement is not considered ready for handover or
+publication.
 
-Артефакт без цього позначення не вважається готовим до передавання чи публікації.
+The statement asserts that the author reviewed and edited the content, so it takes
+effect only after actual review: until the educator's decision on the artifact is
+recorded in `reviews/`, the artifact remains a draft and does not receive the
+statuses `approved`, `published` or `ready for use`, even if the statement has
+already been placed.
 
-Позначення стверджує, що автор перевірив і відредагував зміст, тому воно набуває чинності лише після
-фактичної перевірки: доки рішення викладача щодо цього артефакту не зафіксовано в `reviews/`, артефакт
-лишається чернеткою і не отримує статусів `approved`, `published` чи `ready for use`, навіть якщо
-позначення вже розміщено.
-
-## Обов'язкова перевірка
+## Mandatory inspection
 
 Render the exact candidate and inspect every slide for legibility, clipping,
 overlap, contrast, hierarchy and instructional value. Perform an
@@ -283,22 +314,23 @@ Record criterion-level evidence with slide/note addresses. Never infer
 API readback. Missing substantive, source, accessibility, visual or approval
 evidence keeps the lecture incomplete.
 
-## Чеклист перед здачею
+## Pre-handover checklist
 
-- [ ] Зміст покриває відповідну тему силабуса; звірку «тема → слайди» зафіксовано
-- [ ] У матеріалі немає службових деталей процесу: шляхів репозиторію, ID вимог, стану чернетки, метатексту про узгодження й пояснень методики укладача
-- [ ] Матеріал за межею компонента вилучено; перевірено повнотекстовим пошуком
-- [ ] Наратив має напруження, розв'язання й повернення до початкового питання
-- [ ] Є історія розвитку питання, зв'язок із реальністю, цікавий факт
-- [ ] У кожному блоці є щонайменше одна таблиця, схема або розібраний приклад
-- [ ] Немає слайда з понад 6 рядками суцільного тексту
-- [ ] Заголовки номінативні, без слоганів
-- [ ] Кожну абревіатуру розшифровано при першій появі на слайді
-- [ ] Означення вплетені в пояснення, а не зібрані в глосарій
-- [ ] Лексика — усталена академічна термінологія галузі
-- [ ] Формулювання логічно точні, без хибних класифікацій
-- [ ] Кожне джерело має стабільну вебадресу й дату доступу
-- [ ] Авторські конструкції та синтетичні приклади позначено
-- [ ] Нотатки містять мету, пояснення, приклад, перехід і таймінг; сума таймінгів збігається
-- [ ] Презентацію експортовано й **переглянуто посторінково**, а не прочитано через API
-- [ ] Контраст тексту таблиць і схем перевірено на рендері
+- [ ] The content covers the corresponding content item of the module description; the "topic → slides" check is recorded
+- [ ] The material contains no process details: repository paths, requirement IDs, draft status, meta-text on alignment or explanations of the author's method
+- [ ] Material outside the module boundary has been removed; checked by full-text search
+- [ ] The narrative has tension, resolution and a return to the initial question
+- [ ] There is a history of the question, a link to reality and an interesting fact
+- [ ] Every block has at least one table, diagram or worked example
+- [ ] No slide has more than 6 lines of continuous text
+- [ ] Headings are nominal, without slogans
+- [ ] Every abbreviation is expanded at its first appearance on a slide
+- [ ] Definitions are woven into the explanation, not collected into a glossary
+- [ ] The vocabulary is the established academic terminology of the field, in consistent academic English
+- [ ] Wording is logically precise, without false classifications
+- [ ] Every source has a stable web address and an access date
+- [ ] The author's own constructions and synthetic examples are marked
+- [ ] The notes contain purpose, explanation, example, transition and timing; the timings add up
+- [ ] The presentation has been exported and **inspected page by page**, not read through the API
+- [ ] The contrast of table and diagram text has been checked on the render
+- [ ] The AI-use statement is at the bottom of the title slide

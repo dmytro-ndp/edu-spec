@@ -1,77 +1,88 @@
 ---
 name: "develop-study-aid"
-description: "Створювати або оновлювати навчальні посібники, роздаткові матеріали, розв’язані приклади, збірники кейсів, ілюстрації та впорядковані каталоги освітніх ресурсів."
+description: "Create or update study guides, handouts, worked examples, case collections, illustrations and curated catalogues of learning resources."
 ---
 
-# Розроблення навчального ресурсу
+# Developing a Learning Resource
 
 Read [artifact routing](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md), the
 project constitution, applicable IDs in `specification.md`, and the single
 `checklists/requirements.md`. Use this for a reusable explanatory/reference
 resource that is not a lecture, guided activity, assignment, assessment or
-normative course document.
+normative module document.
 
-State the outcome level explicitly. **ПРН** are the programme's verbatim
-outcomes; **ДРН** are the constitution's and specification's decomposition and
-must each trace to at least one ПРН. A resource may be organized around ДРН, but
-its declared alignment must reach ПРН.
+State the outcome level explicitly. **MLO** are the verbatim learning outcomes of
+the module description (supporting the programme's **PLO**); **DLO** are the
+constitution's and specification's decomposition and must each trace to at least
+one MLO. A resource may be organized around DLOs, but its declared alignment must
+reach MLOs.
 
 Define users, learning purpose, scope, prerequisites, intended use, alignment
 and accessibility. Provide accurate explanation, appropriate worked examples or
 cases, navigation, terminology and boundaries.
 
 Map claims and non-original media to specific sources; distinguish authoritative,
-recommended, illustrative, inherited and synthetic content. Verify licenses,
-attribution and practical access. Inspect the exact distributed format using the
+recommended, illustrative, inherited and synthetic content. Verify licenses
+(including German copyright rules for teaching, UrhG § 60a, where material is shared
+through the LMS), attribution and practical access. Inspect the exact distributed format using the
 relevant artifact skill.
 
 Record criterion-level evidence by page, section, item or asset. Publication or
 technical readability does not establish `ready for use`; missing accuracy,
 source, access, accessibility or authorized-review evidence keeps it incomplete.
 
-## Артефакт містить лише те, що потрібно його адресатові
+## The artifact contains only what its audience needs
 
-Готовий артефакт — навчальний документ, а не звіт про його виготовлення. Не вноси
-до нього службових деталей процесу: тип артефакту й виконавця skill, стан чернетки,
-номер редакції, шляхи до файлів репозиторію, ідентифікатори вимог (`IR-…`, `CC-…`,
-`ДРН-…`), рядки походження на кшталт «за `drafts/…`», пояснення методичних рішень
-укладача, переліки прогалин, метатекст про те, як матеріал узгоджено з результатами
-навчання, і розділи «Стан доказу».
+A finished artifact is a teaching document, not a report on how it was made. Do
+not put process details into it: the artifact type and the executing skill, draft
+status, edition number, repository file paths, requirement identifiers (`IR-…`,
+`CC-…`, `DLO-…`), provenance lines such as "based on `drafts/…`", explanations of
+the author's methodological decisions, lists of gaps, meta-text on how the
+material was aligned with the learning outcomes, or "Evidence status" sections.
 
-Простежуваність, стан, прогалини й докази ведуться в `specification.md`, `checklists/`,
-`reviews/`, записах походження та `artifacts/registry.yaml` — не в матеріалі, який
-отримує здобувач освіти або викладач-користувач. Виняток — відомості, яких вимагає
-сама форма документа: бібліографічні посилання, рядок «Джерело:» під таблицею чи
-рисунком, вихідні дані видання, гриф і реквізити затвердження.
+Traceability, status, gaps and evidence are kept in `specification.md`,
+`checklists/`, `reviews/`, provenance records and `artifacts/registry.yaml` — not
+in the material that the learner or the educator-user receives. The exception is
+information required by the form of the document itself: bibliographic
+references, a "Source:" line under a table or figure, publication details, and
+the approval details of an official document.
 
-Перед здачею перечитай артефакт очима адресата: кожен абзац має відповідати на
-питання «що робити, як робити, за чим оцінять». Абзац, який пояснює, чому матеріал
-саме такий або як його створювали, вилучають.
+Before handing over, reread the artifact through the eyes of its audience: every
+paragraph must answer "what to do, how to do it, and against what it will be
+assessed". A paragraph that explains why the material is the way it is, or how it
+was produced, is removed.
 
-## Позначення про використання ШІ
+## AI-use statement
 
-Кожний навчальний артефакт, створений або суттєво змінений за допомогою ШІ, MUST містити
-**внизу титульної сторінки** (титульного слайда, першої сторінки документа) позначення:
+Every teaching artifact created or substantially changed with the help of AI MUST
+carry, **at the bottom of the title page** (the title slide or the first page of
+the document), the statement:
 
-> Підготовлено за допомогою {AI}; зміст перевірено й відредаговано автором.
+> Prepared with the assistance of {AI}; content reviewed and edited by the author.
 
-`{AI}` — назва саме того ШІ-асистента, який фактично виконував цей skill і генерував
-артефакт (наприклад: `Claude`, `GPT-5`, `Gemini`). Назву не вигадують і не успадковують
-з інших артефактів: якщо артефакт створювався кількома асистентами, перелічують тих,
-чий внесок є в поточній версії.
+`{AI}` is the name of the AI assistant that actually executed this skill and
+generated the artifact (for example: `Claude`, `GPT-5`, `Gemini`). The name is
+neither invented nor inherited from other artifacts: if several assistants worked
+on the artifact, list those whose contribution is present in the current version.
 
-Вимоги до оформлення:
+Formatting requirements:
 
-- розміщення — нижня частина титульної сторінки, окремим рядком;
-- кегль менший за основний текст, колір із достатнім контрастом до тла;
-- позначення не замінює авторства: автор артефакту залишається зазначеним окремо;
-- формулювання не пом'якшують і не розширюють — відповідальність за зміст несе автор,
-  який його перевірив і відредагував;
-- позначення оновлюють, якщо артефакт суттєво змінює інший асистент.
+- placement — the lower part of the title page, on a separate line;
+- a smaller type size than the body text, in a colour with sufficient contrast
+  to the background;
+- the statement does not replace authorship: the author of the artifact remains
+  named separately;
+- the wording is neither softened nor extended — responsibility for the content
+  lies with the author who reviewed and edited it;
+- the statement is updated if another assistant substantially changes the
+  artifact.
 
-Артефакт без цього позначення не вважається готовим до передавання чи публікації.
+An artifact without this statement is not considered ready for handover or
+publication.
 
-Позначення стверджує, що автор перевірив і відредагував зміст, тому воно набуває чинності лише після
-фактичної перевірки: доки рішення викладача щодо цього артефакту не зафіксовано в `reviews/`, артефакт
-лишається чернеткою і не отримує статусів `approved`, `published` чи `ready for use`, навіть якщо
-позначення вже розміщено.
+The statement asserts that the author reviewed and edited the content, so it takes
+effect only after actual review: until the educator's decision on the artifact is
+recorded in `reviews/`, the artifact remains a draft and does not receive the
+statuses `approved`, `published` or `ready for use`, even if the statement has
+already been placed.
+

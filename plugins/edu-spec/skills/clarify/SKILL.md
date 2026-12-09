@@ -1,26 +1,26 @@
 ---
 name: "clarify"
-description: "Identify and resolve underspecified Educational Needs, implementation requirements, and the normative Educational Component Profile, including semesters, workload, educational-process forms, class types, assessment, authority, learning alignment, AI use, data, and human oversight."
+description: "Identify and resolve underspecified Educational Needs, implementation requirements, and the normative module profile, including semesters, workload, educational-process forms, class types, assessment, authority, learning alignment, AI use, data, and human oversight."
 ---
 
-## Educational Component Core Profile
+## Module Lifecycle Core Profile
 
-If the spec concerns an educational component, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md), including its Educational Component Profile. Prioritize missing or contradictory normative characteristics before optional implementation details. Do not resolve missing normative or pedagogical authority by assumption.
+If the spec concerns a module, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md), including its module profile. Prioritize missing or contradictory normative characteristics before optional implementation details. Do not resolve missing normative or pedagogical authority by assumption.
 
 
-## Два рівні результатів навчання
+## Three levels of learning outcomes
 
-Розрізняй **програмні результати навчання (ПРН)**, визначені затвердженою ОПП та її матрицею відповідності, і **деталізовані результати навчання (ДРН)**, визначені конституцією та специфікацією редакції. ПРН нормативні: коди й формулювання відтворюються дослівно за рядком компонента в матриці ОП, не перенумеровуються й не переформульовуються. ДРН — авторська методична декомпозиція; кожен ДРН MUST трасуватися щонайменше до одного ПРН. У нормативних документах перелік результатів складається лише з ПРН; у навчальних і контрольних матеріалах ДРН допустимі за видимого зв'язку з ПРН.
+Distinguish **programme learning outcomes (PLO)** — the qualification objectives of the degree programme in the SPO, module handbook or accreditation documents — from **module learning outcomes (MLO)** in the module description of the module handbook, and both from **detailed learning outcomes (DLO)** defined by the constitution and the edition specification. PLOs and MLOs are normative: their codes and wording are reproduced verbatim from the source, never renumbered or rephrased (unnumbered MLOs are referred to as `MLO1`, `MLO2`, ... in their order of appearance). DLOs are the educator's methodological decomposition; every DLO MUST trace to at least one MLO, and the `MLO → PLO` mapping is taken from the programme where it exists. In normative documents the list of learning outcomes consists of MLOs only; in teaching and assessment materials DLOs are permitted provided their link to MLOs is visible.
 
-Якщо джерела вживають «результати навчання» без указання рівня, це неоднозначність, яку MUST бути усунено до реалізації. Не розв'язуй її припущенням і не виводь ПРН зі змісту наявних матеріалів.
+If sources use "learning outcomes" without naming the level, this is an ambiguity that MUST be resolved before development. Do not resolve it by assumption and do not infer MLOs or PLOs from the content of existing materials.
 
-## Уточнення типів освітніх артефактів
+## Clarifying educational artifact types
 
-Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Для навчальних матеріалів усунь неоднозначність щодо `Artifact type`, аудиторії, способу використання, обсягу/тривалості, складу комплекту, джерел, доступності, доказів приймання та ролі остаточного рішення. Не пропонуй однаковий мінімальний шаблон для різних педагогічних функцій.
+Read the [routing of educational artifacts](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). For teaching materials, resolve ambiguity about the `Artifact type`, audience, mode of use, scope/duration (including the ECTS workload it consumes), composition of the package, sources, accessibility, acceptance evidence and the role of the final decision. Do not propose the same minimal template for different pedagogical functions.
 
-## Єдиний checklist редакції
+## A single edition checklist
 
-Для кожної редакції використовуй лише `checklists/requirements.md`. Не створюй паралельні `release-readiness.md`, domain-specific checklist-и або окремі gate-файли. Якщо такі файли успадковані, перенеси всі унікальні вимоги до `requirements.md`, семантично об’єднай перетини без втрати трасування й вилучи дублікати. Не вводь позначення gate A/B або інші назви додаткових рівнів перевірки: достатньо статусів пунктів `requirements.md`.
+For each edition use only `checklists/requirements.md`. Do not create parallel `release-readiness.md`, domain-specific checklists or separate gate files. If such files are inherited, move all unique requirements into `requirements.md`, merge overlaps semantically without losing traceability and remove duplicates. Do not introduce gate A/B labels or other names for additional verification levels: the status of the items of `requirements.md` is sufficient.
 
 ## User Input
 
@@ -85,59 +85,59 @@ Execution steps:
 
 3. Load the current spec file. Perform a structured ambiguity & coverage scan using this taxonomy. For each category, mark status: Clear / Partial / Missing. Produce an internal coverage map used for prioritization (do not output raw map unless no questions will be asked).
 
-   Нормативний профіль освітнього компонента (перевірити значення, authoritative source і статус кожного застосовного поля):
-   - Заклад освіти; офіційна назва і код компонента; рівень/ступінь освіти; галузь, спеціальність і спеціалізація; назва ОП/ОПП
-   - Форма здобуття освіти; мова викладання; обов’язковий/вибірковий статус; структурний підрозділ; відповідальні особи
-   - Курс/рік навчання; номери семестрів; явна кількість семестрів
-   - Кредити ЄКТС; загальний обсяг годин; розподіл навчального навантаження
-   - Форми освітнього процесу: навчальні заняття, самостійна робота, практична підготовка, контрольні заходи
-   - Види й обсяг навчальних занять: лекції, лабораторні, практичні, семінарські, індивідуальні заняття, консультації та інші встановлені закладом види
-   - Компетентності; програмні й компонентні результати навчання; зміст і логічна послідовність; передумови та залежності
-   - Поточний, семестровий і підсумковий контроль; система та критерії оцінювання; максимальні бали
-   - Навчальний рік/період дії; LMS/цифрове середовище; методи навчання; політики компонента; канали комунікації; рекомендовані джерела
+   Normative module profile (check the value, the authoritative source and the status of every applicable field):
+   - Hochschule Fulda faculty (*Fachbereich*); degree programme and degree; applicable SPO and ABPO versions and effective dates
+   - Official module title and number; module coordinator and teaching staff; compulsory / compulsory elective / elective status
+   - Language of instruction and of examination (artifacts are written in English; a German-language module is a gap for the educator)
+   - Semester of study; frequency of offer (winter/summer); duration and explicit number of semesters
+   - ECTS credits; hours per credit as fixed by the ABPO/SPO; total workload; split into contact hours (SWS) and self-study
+   - Teaching formats and their hours: lecture, exercise, seminar, laboratory/practical, project, tutorial and other formats established by the faculty
+   - PLOs supported, MLOs (verbatim from the module description), content and its sequence; formal and recommended prerequisites and dependencies
+   - Examination (*Prüfungsleistung*): form, scope/duration, graded or pass/fail; ungraded coursework (*Studienleistung*); examination prerequisites (*Prüfungsvorleistung*); grading scale and any announced points-to-grade conversion; weight in the final grade; retake regime; examiners
+   - Semester / period of validity; LMS or digital environment; permitted aids and AI-use rules; disadvantage-compensation procedure; communication channels; recommended literature
 
-   Семестрова чутливість і суперечності:
-   - Якщо компонент охоплює кілька семестрів, окремо перевірити для кожного семестру види занять, години, зміст, форми контролю, види оцінюваних робіт і максимальні бали
-   - Зіставити ОП/ОПП, навчальний план, робочу програму/силабус і методичні матеріали; не стискати різні семестрові значення до одного
-   - Виявляти не лише відсутні значення, а й суперечності на кшталт «практичні» проти «лабораторних» або загальний «залік» проти різних форм контролю за семестрами
-   - Не запитувати повторно те, що однозначно отримано з чинного authoritative source; за відсутності значення спочатку шукати його у джерелі вищої авторитетності, потім запитувати уповноважену особу
+   Semester sensitivity and contradictions:
+   - If the module spans several semesters, or its examination form is chosen per semester, check teaching formats, hours, content, examination form, assessed work and grading separately for each semester or run
+   - Compare the SPO, the module handbook, the study plan, the semester announcements and the teaching materials; do not collapse different semester values into one
+   - Detect not only missing values but also contradictions such as "exercise" versus "laboratory", or a written exam in the module handbook versus a portfolio in the semester announcement
+   - Do not ask again for what has been obtained unambiguously from an authoritative source in force; when a value is missing, first look for it in a source of higher authority, then ask the authorised person (module coordinator, examiner, examination board)
 
-   Межі й освітня поведінка:
+   Boundaries and educational behaviour:
    - Core Educational Needs & success criteria
    - Explicit out-of-scope declarations
    - Educational-process participants and authorized-role differentiation
 
-   Предметна область і дані (лише якщо застосовно):
+   Subject domain and data (only if applicable):
    - Entities, attributes, relationships
    - Identity & uniqueness rules
    - Lifecycle/state transitions
    - Data volume / scale assumptions
 
-   Освітній процес і взаємодія:
+   Educational process and interaction:
    - Critical educational-process sequences and lifecycle transitions
    - Error/empty/loading states
    - Accessibility or localization notes
 
-   Якісні та нормативні обмеження:
+   Quality and regulatory constraints:
    - Performance (latency, throughput targets)
    - Scalability (horizontal/vertical, limits)
    - Reliability & availability (uptime, recovery expectations)
    - Observability (logging, metrics, tracing signals)
    - Security & privacy (authN/Z, data protection, threat assumptions)
-   - Compliance / regulatory constraints (if any)
+   - Compliance / regulatory constraints (if any), including the GDPR and the EU AI Act
 
-   Зовнішні системи й залежності:
+   External systems and dependencies:
    - External services/APIs and failure modes
    - Data import/export formats
    - Protocol/versioning assumptions
 
-   Особливі випадки та опрацювання відхилень:
+   Special cases and handling of deviations:
    - Negative scenarios
    - Rate limiting / throttling
    - Conflict resolution (e.g., concurrent edits)
 
    Constraints & Tradeoffs:
-   - Технічні або організаційні обмеження, лише якщо вони стосуються редакції
+   - Technical or organisational constraints, only where they concern the edition
    - Explicit tradeoffs or rejected alternatives
 
    Terminology & Consistency:
@@ -145,17 +145,17 @@ Execution steps:
    - Avoided synonyms / deprecated terms
 
    Completion Signals:
-   - Простежуваність критеріїв `CC-###` до освітніх потреб `EN#` і вимог `IR-###`
-   - Відмежування критеріїв відповідності вимогам від критеріїв оцінювання навчальних досягнень
+   - Traceability of the `CC-###` criteria to the educational needs `EN#` and the requirements `IR-###`
+   - Separation of conformance criteria from criteria for assessing learning achievement
    - Measurable Definition of Done style indicators
-   - Для кожного навчального артефакту: явний очікуваний стан (`outline`, чернетка, reviewed, approved, published, ready for use) і критерії переходу між станами
-   - Артефакт-специфічні критерії готовності: змістова повнота, педагогічна придатність, навчальне узгодження, формат/доступність і докази фактичної перевірки
-   - Відмежування технічної успішності запису (створено, відкривається, правильна папка/MIME) від готовності матеріалу до викладання або навчання
-   - Для презентацій: очікувані наратив, глибина пояснення, приклади, візуальний підхід, допустима щільність і спосіб візуальної перевірки
-   - Для методичних матеріалів: обов’язкові інструкції, входи, результати, процедура, приклади/шаблони, критерії, правила подання/захисту та механізм перевірки
-   - Для кожного артефакту: потрібні типи джерел, ієрархія авторитетності, допустима актуальність, мінімальні метадані, спосіб прив’язки джерела до твердження/візуалу та правила ліцензування/атрибуції
-   - Відмежування перевірених джерел від рекомендованої літератури, успадкованих посилань, оригінальних педагогічних конструкцій і синтетичних прикладів
-   - Рішення для відсутніх, недоступних, застарілих, суперечливих або непідтверджених джерел і вплив такої прогалини на готовність артефакту
+   - For each teaching artifact: the explicit expected state (`outline`, draft, reviewed, approved, published, ready for use) and the criteria for moving between states
+   - Artifact-specific readiness criteria: substantive completeness, pedagogical usability, learning alignment, format/accessibility and evidence of actual review
+   - Separation of technical write success (created, opens, correct folder/MIME) from the readiness of the material for teaching or learning
+   - For presentations: the expected narrative, depth of explanation, examples, visual approach, permitted density and means of visual inspection
+   - For exercise and laboratory guidance: mandatory instructions, inputs, outputs, procedure, examples/templates, criteria, submission/defence rules and the checking mechanism
+   - For each artifact: the required source types, the authority hierarchy, acceptable currency, minimum metadata, the means of linking a source to a claim/visual and the licensing/attribution rules
+   - Separation of verified sources from recommended literature, inherited references, original pedagogical constructions and synthetic examples
+   - Decisions for missing, unavailable, outdated, contradictory or unconfirmed sources and the effect of such a gap on the artifact's readiness
 
    Misc / Placeholders:
    - TODO markers / unresolved decisions
@@ -226,13 +226,13 @@ Execution steps:
        - Under it, create (if not present) a `### Session YYYY-MM-DD` subheading for today.
     - Append a bullet line immediately after acceptance: `- Q: <question> → A: <final answer>`.
     - Then immediately apply the clarification to the most appropriate section(s):
-       - Неоднозначність реалізації → оновити або додати пункт у «Вимоги до реалізації».
+       - Implementation ambiguity → update or add an item in "Implementation Requirements".
        - Participant or need distinction → Update the relevant Educational Need (`EN#`) with the clarified participant, desired result/capability, value, constraint, or acceptance case.
        - Data shape / entities → Update Data Model (add fields, types, relationships) preserving ordering; note added constraints succinctly.
        - Non-functional constraint → Add/modify measurable criteria in Success Criteria > Measurable Outcomes (convert vague adjective to metric or explicit target).
        - Artifact readiness ambiguity → add or update implementation requirements and conformance criteria covering maturity state, substantive/pedagogical completeness, artifact-type quality, format/accessibility, and required review evidence. Do not record a tool-specific proxy such as file existence or MIME type as the readiness criterion.
        - Source ambiguity → add or update requirements and conformance criteria for required source classes, authority and currency, claim-level traceability, learner-visible citation where applicable, minimum metadata, licensing/attribution, and handling of unavailable or unsupported sources.
-       - Особливий випадок / відхилення → додати пункт до «Особливі випадки» (або створити цей підрозділ, якщо шаблон передбачає його).
+       - Special case / deviation → add an item to "Special Cases" (or create that subsection if the template provides for it).
        - Terminology conflict → Normalize term across spec; retain original only if necessary by adding `(formerly referred to as "X")` once.
     - If the clarification invalidates an earlier ambiguous statement, replace that statement instead of duplicating; leave no obsolete contradictory text.
     - Save the spec file AFTER each integration to minimize risk of context loss (atomic overwrite).

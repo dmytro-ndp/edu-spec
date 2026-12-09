@@ -3,24 +3,24 @@ name: "complete"
 description: "Assess implementation or educational artifacts against spec, plan, and tasks, then append remaining work, including missing alignment, review, provenance, registry, and external-system updates."
 ---
 
-## Educational Component Core Profile
+## Module Lifecycle Core Profile
 
-If convergence concerns an educational component, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md). Treat authoritative external artifacts and verified system state—not repository files alone—as implementation evidence. Append tasks for unresolved context, source conflicts, alignment gaps, required educator decisions, downstream artifact drift, registry/provenance gaps, and unverified controlled writes. Never ingest learner submissions merely to prove convergence.
+If convergence concerns a module, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md). Treat authoritative external artifacts and verified system state—not repository files alone—as implementation evidence. Append tasks for unresolved context, source conflicts, alignment gaps, required educator decisions, downstream artifact drift, registry/provenance gaps, and unverified controlled writes. Never ingest learner submissions merely to prove convergence.
 
 
-## Два рівні результатів навчання
+## Three levels of learning outcomes
 
-Розрізняй **програмні результати навчання (ПРН)**, визначені затвердженою ОПП та її матрицею відповідності, і **деталізовані результати навчання (ДРН)**, визначені конституцією та специфікацією редакції. ПРН нормативні: коди й формулювання відтворюються дослівно за рядком компонента в матриці ОП, не перенумеровуються й не переформульовуються. ДРН — авторська методична декомпозиція; кожен ДРН MUST трасуватися щонайменше до одного ПРН. У нормативних документах перелік результатів складається лише з ПРН; у навчальних і контрольних матеріалах ДРН допустимі за видимого зв'язку з ПРН.
+Distinguish **programme learning outcomes (PLO)** — the qualification objectives of the degree programme in the SPO, module handbook or accreditation documents — from **module learning outcomes (MLO)** in the module description of the module handbook, and both from **detailed learning outcomes (DLO)** defined by the constitution and the edition specification. PLOs and MLOs are normative: their codes and wording are reproduced verbatim from the source, never renumbered or rephrased (unnumbered MLOs are referred to as `MLO1`, `MLO2`, ... in their order of appearance). DLOs are the educator's methodological decomposition; every DLO MUST trace to at least one MLO, and the `MLO → PLO` mapping is taken from the programme where it exists. In normative documents the list of learning outcomes consists of MLOs only; in teaching and assessment materials DLOs are permitted provided their link to MLOs is visible.
 
-Змішування рівнів є розбіжністю реалізації, а не редакційною дрібницею. Додавай залишкову задачу, якщо нормативний документ подає ДРН як результати компонента, якщо матеріали посилаються на ДРН без трасування до ПРН або якщо перелік ПРН розійшовся з матрицею ОП.
+Mixing levels is an implementation discrepancy, not an editorial trifle. Append a remaining task if a normative document presents DLOs as the module's outcomes, if materials refer to DLOs without a trace to MLOs, or if the list of MLOs has diverged from the module handbook.
 
-## Конвергенція за типом артефакту
+## Convergence by artifact type
 
-Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Для кожного фактичного артефакту визнач спеціалізований `Executor` і оцінюй адресні докази проти застосовних ID у `requirements.md`. Не використовуй `[X]` вимоги, кількість сторінок/слайдів, URL, публікацію, MIME-тип або readback як заміну педагогічному доказу. Залишкова задача повинна містити `Artifact type`, `Executor`, джерело вимоги, прогалину й очікуваний доказ.
+Read the [routing of educational artifacts](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). For each actual artifact determine the specialised `Executor` and assess specific evidence against the applicable IDs in `requirements.md`. Do not use a requirement's `[X]`, page/slide counts, a URL, publication, a MIME type or a readback as a substitute for pedagogical evidence. A remaining task must contain the `Artifact type`, `Executor`, the source requirement, the gap and the expected evidence.
 
-## Єдиний checklist редакції
+## A single edition checklist
 
-Для кожної редакції використовуй лише `checklists/requirements.md`. Не створюй паралельні `release-readiness.md`, domain-specific checklist-и або окремі gate-файли. Якщо такі файли успадковані, перенеси всі унікальні вимоги до `requirements.md`, семантично об’єднай перетини без втрати трасування й вилучи дублікати. Не вводь позначення gate A/B або інші назви додаткових рівнів перевірки: достатньо статусів пунктів `requirements.md`.
+For each edition use only `checklists/requirements.md`. Do not create parallel `release-readiness.md`, domain-specific checklists or separate gate files. If such files are inherited, move all unique requirements into `requirements.md`, merge overlaps semantically without losing traceability and remove duplicates. Do not introduce gate A/B labels or other names for additional verification levels: the status of the items of `requirements.md` is sufficient.
 
 ## User Input
 
@@ -77,7 +77,7 @@ Close the gap between what an edition's specification, plan, and tasks call for 
 implementation currently provides. Read `specification.md`, `plan.md`, and `tasks.md` as the
 engineering statement of intent (with the constitution as governing constraints and, for
 educational work, authoritative sources retaining normative precedence), assess the current
-state of educational artifacts, determine which вимоги до реалізації, критерії відповідності вимогам, plan decisions, and
+state of educational artifacts, determine which implementation requirements, conformance criteria, plan decisions, and
 existing tasks are unmet, incomplete, or only partially satisfied, and **append each piece
 of remaining work as a new, traceable task** at the bottom of `tasks.md` so that
 `/edu-spec:develop` can complete it. This command MUST run only after
@@ -102,7 +102,7 @@ When the implementation already satisfies everything, the command MUST leave `ta
 **byte-for-byte unchanged** (no empty Convergence header) and report a clean result.
 
 **Constitution Authority**: The project constitution (`.specify/memory/constitution.md`) is
-**non-negotiable** among engineering artifacts (it remains subordinate to authoritative sources and the approved syllabus). Work that violates a MUST principle is the highest-severity finding and
+**non-negotiable** among engineering artifacts (it remains subordinate to authoritative sources and the module description). Work that violates a MUST principle is the highest-severity finding and
 produces a corresponding remediation task. If the constitution is an unfilled template,
 skip constitution checks gracefully rather than failing.
 
@@ -127,12 +127,12 @@ Load only the minimal necessary context from each artifact:
 
 **From specification.md:**
 
-- Вимоги до реалізації (IR-###)
+- Implementation Requirements (IR-###)
 - Success Criteria (SC-###) — include only items requiring buildable work; exclude
   post-launch outcome metrics and business KPIs
 - Educational Needs (`EN#`)
-- Особливі випадки (якщо наявні)
-- Критерії відповідності вимогам (`CC-###`), відмежовані від критеріїв оцінювання здобувачів
+- Special Cases (if any)
+- Conformance Criteria (`CC-###`), kept distinct from learner-assessment criteria
 
 **From plan.md:**
 
@@ -178,7 +178,7 @@ For each item in the intent inventory, inspect the current code in scope and pro
 Each `Finding` records: a stable id, the `source-ref` it traces to, the `gap-type`, a
 severity, and a short human-readable description with the evidence (the file/area observed).
 
-**Особливі випадки:**
+**Special Cases:**
 
 - **Little or no code yet**: treat the entire specified scope as `missing` remaining work
   rather than failing.
@@ -206,13 +206,13 @@ Before appending anything, output a compact, severity-graded summary (no file wr
 
 **Summary metrics:**
 
-- Вимоги до реалізації / критерії відповідності вимогам перевірені
+- Implementation requirements / conformance criteria checked
 - Plan decisions checked
 - Constitution principles checked (or "skipped — template")
 - Findings by gap type (missing / partial / contradicts / unrequested)
 - Findings by severity
 
-### 7. Append Convergence Задачі (or report converged)
+### 7. Append Convergence Tasks (or report converged)
 
 **If there are one or more actionable findings** (`tasks_appended` outcome):
 

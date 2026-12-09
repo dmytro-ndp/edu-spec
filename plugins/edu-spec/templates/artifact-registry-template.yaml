@@ -1,5 +1,5 @@
 schema_version: 2
-educational_component:
+educational_component:               # the module (Modul) of the degree programme
   id: "[COMPONENT_ID]"
   name: "[COMPONENT_NAME]"
 verified_at: "[YYYY-MM-DD]"            # date on which the registry was last reconciled with the systems of record
@@ -16,7 +16,7 @@ artifacts:
     version: "[VERSION_OR_REVISION_ID]"
     source_edition: "specs/[###-edition-name]"
     source_refs: []                   # authoritative sources: stable ID, URL or path, version, effective date
-    learning_outcomes: []             # ДРН identifiers with their ПРН, e.g. "ДРН-2 -> ПРН-4"
+    learning_outcomes: []             # DLO identifiers with their MLO, e.g. "DLO-2 -> MLO3"
     dependencies: []                  # ids of artifacts whose change requires a review of this one
     ai_contributors: []               # assistants whose substantive contribution is present in the current version
     contains_personal_data: false

@@ -1,26 +1,26 @@
 ---
 name: "plan"
-description: "Plan implementation of an educational-component edition and its Educational Needs, including artifact systems of record, traceability, pedagogical alignment, controlled integrations, provenance, and review gates."
+description: "Plan implementation of a module edition and its Educational Needs, including artifact systems of record, traceability, pedagogical alignment, controlled integrations, provenance, and review gates."
 ---
 
-## Educational Component Core Profile
+## Module Lifecycle Core Profile
 
-If the plan concerns an educational component, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md). Plan artifact authoring in the authoritative system, repository registry updates, source and learning-outcome traceability, downstream impact, controlled external writes, and meaningful educator review. Classify whether the change affects context/material only, reusable skill behavior, intended purpose/risk, or multiple layers.
+If the plan concerns a module, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md). Plan artifact authoring in the authoritative system, repository registry updates, source and learning-outcome traceability, downstream impact, controlled external writes, and meaningful educator review. Classify whether the change affects context/material only, reusable skill behavior, intended purpose/risk, or multiple layers.
 
 
-## Два рівні результатів навчання
+## Three levels of learning outcomes
 
-Розрізняй **програмні результати навчання (ПРН)**, визначені затвердженою ОПП та її матрицею відповідності, і **деталізовані результати навчання (ДРН)**, визначені конституцією та специфікацією редакції. ПРН нормативні: коди й формулювання відтворюються дослівно за рядком компонента в матриці ОП, не перенумеровуються й не переформульовуються. ДРН — авторська методична декомпозиція; кожен ДРН MUST трасуватися щонайменше до одного ПРН. У нормативних документах перелік результатів складається лише з ПРН; у навчальних і контрольних матеріалах ДРН допустимі за видимого зв'язку з ПРН.
+Distinguish **programme learning outcomes (PLO)** — the qualification objectives of the degree programme in the SPO, module handbook or accreditation documents — from **module learning outcomes (MLO)** in the module description of the module handbook, and both from **detailed learning outcomes (DLO)** defined by the constitution and the edition specification. PLOs and MLOs are normative: their codes and wording are reproduced verbatim from the source, never renumbered or rephrased (unnumbered MLOs are referred to as `MLO1`, `MLO2`, ... in their order of appearance). DLOs are the educator's methodological decomposition; every DLO MUST trace to at least one MLO, and the `MLO → PLO` mapping is taken from the programme where it exists. In normative documents the list of learning outcomes consists of MLOs only; in teaching and assessment materials DLOs are permitted provided their link to MLOs is visible.
 
-План MUST передбачати задачу звірки ПРН з матрицею ОП і ведення відображення `ДРН → ПРН` у матриці узгодження. Плануй нормативні документи та навчальні матеріали як різні цілі: перші оперують лише ПРН.
+The plan MUST include a task to check the MLOs against the module handbook and to maintain the `DLO → MLO` (and, where available, `MLO → PLO`) mapping in the alignment matrix. Plan normative documents and teaching materials as different targets: the former use MLOs only.
 
-## Планування спеціалізованої реалізації
+## Planning specialised development
 
-Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). У плані створи однозначне відображення `Artifact type → Executor → система обліку → профільний інструмент → докази → роль рішення`. Не дублюй нормативні критерії з `requirements.md`; посилайся на їхні ID. Різні самостійно приймані артефакти плануй як окремі одиниці.
+Read the [routing of educational artifacts](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). In the plan create an unambiguous mapping `Artifact type → Executor → system of record → profile tool → evidence → decision role`. Do not duplicate normative criteria from `requirements.md`; refer to their IDs. Plan separately accepted artifacts as separate units.
 
-## Єдиний checklist редакції
+## A single edition checklist
 
-Для кожної редакції використовуй лише `checklists/requirements.md`. Не створюй паралельні `release-readiness.md`, domain-specific checklist-и або окремі gate-файли. Якщо такі файли успадковані, перенеси всі унікальні вимоги до `requirements.md`, семантично об’єднай перетини без втрати трасування й вилучи дублікати. Не вводь позначення gate A/B або інші назви додаткових рівнів перевірки: достатньо статусів пунктів `requirements.md`.
+For each edition use only `checklists/requirements.md`. Do not create parallel `release-readiness.md`, domain-specific checklists or separate gate files. If such files are inherited, move all unique requirements into `requirements.md`, merge overlaps semantically without losing traceability and remove duplicates. Do not introduce gate A/B labels or other names for additional verification levels: the status of the items of `requirements.md` is sufficient.
 
 ## User Input
 
@@ -157,7 +157,7 @@ The command ends after Phase 1 (design); task generation is done by `/edu-spec:t
    - For educational authoring without a data model, skip this file and capture artifact/source relationships in the plan and registry instead
 
 2. **Define interface contracts** (if project has external interfaces) → `/contracts/`:
-   - Identify what controlled interfaces the educational-component integration exposes to authorized roles or external systems
+   - Identify what controlled interfaces the module integration exposes to authorized roles or external systems
    - Document the contract format appropriate for the project type
    - Examples: public APIs for libraries, command schemas for CLI tools, endpoints for web services, grammars for parsers, UI contracts for applications
    - Skip if project is purely internal (build scripts, one-off tools, etc.)

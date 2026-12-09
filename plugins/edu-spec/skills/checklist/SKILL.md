@@ -1,22 +1,22 @@
 ---
 name: "checklist"
-description: "Generate a requirements-quality checklist for an educational-component edition, its Educational Needs, and its normative Educational Component Profile, including semesters, workload, educational-process forms, class types, assessment, traceability, pedagogy, AI oversight, privacy, provenance, and change impact."
+description: "Generate a requirements-quality checklist for a module edition, its Educational Needs, and its normative module profile, including semesters, workload, educational-process forms, class types, assessment, traceability, pedagogy, AI oversight, privacy, provenance, and change impact."
 ---
 
-## Educational Component Core Profile
+## Module Lifecycle Core Profile
 
-If the checklist concerns an educational component, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md), including its Educational Component Profile. Select applicable dimensions from normative-profile completeness and semester sensitivity, authority/source traceability, learning alignment, authorial pedagogical vision, assessment reproducibility and fairness, ambiguity/escalation, academic integrity and AI transparency, oversight, privacy/data governance, artifact registry, provenance, and downstream impact. Keep items as tests of requirement quality rather than implementation steps.
+If the checklist concerns a module, read and apply [the shared lifecycle profile](${CLAUDE_PLUGIN_ROOT}/references/educational-component-lifecycle.md), including its module profile. Select applicable dimensions from normative-profile completeness and semester sensitivity, authority/source traceability, learning alignment, authorial pedagogical vision, assessment reproducibility and fairness, ambiguity/escalation, academic integrity and AI transparency, oversight, privacy/data governance, artifact registry, provenance, and downstream impact. Keep items as tests of requirement quality rather than implementation steps.
 
 
-## Два рівні результатів навчання
+## Three levels of learning outcomes
 
-Розрізняй **програмні результати навчання (ПРН)**, визначені затвердженою ОПП та її матрицею відповідності, і **деталізовані результати навчання (ДРН)**, визначені конституцією та специфікацією редакції. ПРН нормативні: коди й формулювання відтворюються дослівно за рядком компонента в матриці ОП, не перенумеровуються й не переформульовуються. ДРН — авторська методична декомпозиція; кожен ДРН MUST трасуватися щонайменше до одного ПРН. У нормативних документах перелік результатів складається лише з ПРН; у навчальних і контрольних матеріалах ДРН допустимі за видимого зв'язку з ПРН.
+Distinguish **programme learning outcomes (PLO)** — the qualification objectives of the degree programme in the SPO, module handbook or accreditation documents — from **module learning outcomes (MLO)** in the module description of the module handbook, and both from **detailed learning outcomes (DLO)** defined by the constitution and the edition specification. PLOs and MLOs are normative: their codes and wording are reproduced verbatim from the source, never renumbered or rephrased (unnumbered MLOs are referred to as `MLO1`, `MLO2`, ... in their order of appearance). DLOs are the educator's methodological decomposition; every DLO MUST trace to at least one MLO, and the `MLO → PLO` mapping is taken from the programme where it exists. In normative documents the list of learning outcomes consists of MLOs only; in teaching and assessment materials DLOs are permitted provided their link to MLOs is visible.
 
-Додавай до `requirements.md` пункти на обидва рівні окремо: чи звірено ПРН дослівно з матрицею ОП, чи визначено ДРН, чи має кожен ДРН трасування до ПРН і чи не містить нормативний документ ДРН у переліку результатів.
+Add separate items to `requirements.md` for each level: whether the MLOs were checked verbatim against the module description, whether the PLOs supported by the module were taken from the programme, whether DLOs are defined, whether every DLO traces to an MLO, and whether a normative document contains DLOs in its outcome list.
 
-## Якість вимог до спеціалізованих артефактів
+## Quality of requirements for specialised artifacts
 
-Прочитай [маршрутизацію освітніх артефактів](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Додавай до єдиного `requirements.md` питання про те, чи визначені для кожного застосовного типу артефакту його аудиторія, використання, достатність, педагогічна структура, джерела, доступність, докази й уповноважене рішення. Позначка `[X]` підтверджує лише якість формулювання вимоги й ніколи не є доказом відповідності реалізованого артефакту.
+Read the [routing of educational artifacts](${CLAUDE_PLUGIN_ROOT}/references/educational-artifact-routing.md). Add to the single `requirements.md` questions on whether, for each applicable artifact type, its audience, use, sufficiency, pedagogical structure, sources, accessibility, evidence and authorised decision are defined. The `[X]` mark confirms only the quality of the requirement's wording and is never evidence that the produced artifact conforms.
 
 ## Checklist Purpose: "Unit Tests for English"
 
@@ -35,7 +35,7 @@ If the checklist concerns an educational component, read and apply [the shared l
 - ✅ "Is 'prominent display' quantified with specific sizing/positioning?" (clarity)
 - ✅ "Are hover state requirements consistent across all interactive elements?" (consistency)
 - ✅ "Are accessibility requirements defined for keyboard navigation?" (coverage)
-- ✅ "Чи визначено у специфікації дії за недоступності авторитетного артефакта?" (особливі випадки)
+- ✅ "Does the specification define what to do when an authoritative artifact is unavailable?" (special cases)
 
 **Metaphor**: If your spec is code written in English, the checklist is its unit test suite. You're testing whether the requirements are well-written, complete, unambiguous, and ready for implementation - NOT whether the implementation works.
 
@@ -98,10 +98,10 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Prefer precision over breadth
 
    Generation algorithm:
-   1. Extract signals: educational component type, programme context, semester count, workload, forms of educational process, class types, assessment, normative risk, stakeholder roles, and explicit deliverables. Use software-specific signals only when the edition actually includes software.
+   1. Extract signals: module type, programme context (SPO, module handbook), semester count, workload, teaching formats, assessment categories and grading, normative risk, stakeholder roles, and explicit deliverables. Use software-specific signals only when the edition actually includes software.
    2. Cluster signals into candidate focus areas (max 4) ranked by relevance.
    3. Identify probable audience & timing (author, reviewer, QA, release) if not explicit.
-   4. Detect missing dimensions: scope breadth, depth/rigor, risk emphasis, exclusion boundaries, measurable критерії відповідності вимогам.
+   4. Detect missing dimensions: scope breadth, depth/rigor, risk emphasis, exclusion boundaries, measurable conformance criteria.
    5. Formulate questions chosen from these archetypes:
       - Scope refinement (e.g., "Should this include integration touchpoints with X and Y or stay limited to local module correctness?")
       - Risk prioritization (e.g., "Which of these potential risk areas should receive mandatory gating checks?")
@@ -133,7 +133,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - specification.md: Educational Needs, edition requirements, and scope
    - plan.md (if exists): Technical details, dependencies
    - tasks.md (if exists): Implementation tasks
-   - authoritative programme, curriculum, syllabus/work-programme references needed to evaluate the Educational Component Profile; if unavailable, require the checklist to expose the gap rather than infer values
+   - authoritative programme and module references (SPO, ABPO, module handbook, semester announcements) needed to evaluate the module profile; if unavailable, require the checklist to expose the gap rather than infer values
 
    **Context Loading Strategy**:
    - Load only necessary portions relevant to active focus areas (avoid full-file dumping)
@@ -150,7 +150,7 @@ You **MUST** consider the user input before proceeding (if not empty).
      - If file exists: inspect existing items first; update or strengthen the matching item when the new concern overlaps, and append a new globally numbered item only when the concern is genuinely distinct.
    - Preserve decisions and traceability, but merge duplicates instead of accumulating repeated formulations.
    - Use only the completed/incomplete status of items in `requirements.md`; do not introduce gate A/B or another named verification level.
-   - Write the items generated by this command under the section `## Якість вимог`. Never write requirement-quality items into `## Відповідність результату`: that section records conformance of delivered artifacts with addressed evidence and is maintained by `/edu-spec:develop-*` and `/edu-spec:complete`. If the file has no such sections yet, create both headings and leave the second one empty.
+   - Write the items generated by this command under the section `## Requirement quality`. Never write requirement-quality items into `## Result conformance`: that section records conformance of delivered artifacts with addressed evidence and is maintained by `/edu-spec:develop-*` and `/edu-spec:complete`. If the file has no such sections yet, create both headings and leave the second one empty.
 
    **CORE PRINCIPLE - Test the Requirements, Not the Implementation**:
    Every checklist item MUST evaluate the REQUIREMENTS THEMSELVES for:
@@ -158,53 +158,53 @@ You **MUST** consider the user input before proceeding (if not empty).
    - **Clarity**: Are requirements unambiguous and specific?
    - **Consistency**: Do requirements align with each other?
    - **Measurability**: Can requirements be objectively verified?
-   - **Coverage**: Чи охоплено всі освітні потреби та особливі випадки?
+   - **Coverage**: Are all educational needs and special cases covered?
 
    **Category Structure** - Group items by requirement quality dimensions:
-   - **Повнота нормативного профілю освітнього компонента**
-   - **Семестрова чутливість і навчальне навантаження**
-   - **Форми освітнього процесу та види навчальних занять**
+   - **Completeness of the normative module profile**
+   - **Semester sensitivity and ECTS workload**
+   - **Teaching formats and assessment categories** (lecture, exercise, seminar, laboratory, project; *Prüfungsleistung*, *Studienleistung*, *Prüfungsvorleistung*)
    - **Requirement Completeness** (Are all necessary requirements documented?)
    - **Requirement Clarity** (Are requirements specific and unambiguous?)
    - **Requirement Consistency** (Do requirements align without conflicts?)
-   - **Якість критеріїв відповідності вимогам** (Чи є вони вимірюваними?)
-   - **Термінологічна межа** (Чи не змішані критерії відповідності вимогам із критеріями оцінювання результатів навчання?)
+   - **Quality of conformance criteria** (Are they measurable?)
+   - **Terminological boundary** (Are conformance criteria kept apart from the criteria for assessing learning outcomes?)
    - **Scenario Coverage** (Are all flows/cases addressed?)
    - **Edge Case Coverage** (Are boundary conditions defined?)
-   - **Нефункціональні вимоги до реалізації** (продуктивність, безпека, доступність тощо — чи визначені вони?)
+   - **Non-functional implementation requirements** (performance, security, accessibility, etc. — are they defined?)
    - **Dependencies & Assumptions** (Are they documented and validated?)
    - **Ambiguities & Conflicts** (What needs clarification?)
-   - **Готовність навчальних артефактів** (Чи визначено, що відрізняє структуру/чернетку від завершеного й придатного до використання матеріалу?)
-   - **Джерела та атрибуція навчальних артефактів** (Чи визначено необхідні джерела, їхню авторитетність, актуальність, простежуваність і правила використання?)
+   - **Readiness of teaching artifacts** (Is it defined what distinguishes a structure/draft from a complete material fit for use?)
+   - **Sources and attribution of teaching artifacts** (Are the required sources, their authority, currency, traceability and terms of use defined?)
 
-   **Обов’язкове покриття готовності навчальних артефактів**:
-   - Чи визначено для кожного типу артефакту цільову аудиторію, сценарій використання, очікуваний рівень деталізації та стан життєвого циклу? [Completeness]
-   - Чи відмежовано outline/каркас/чернетку, змістово схвалений матеріал, технічно опублікований файл і готовий до навчального використання артефакт? [Clarity, Consistency]
-   - Чи задано вимірювані критерії змістової повноти, педагогічної придатності, узгодження з РН/активностями/оцінюванням, форматної та доступнісної якості? [Measurability, Coverage]
-   - Чи визначено артефакт-специфічну повноту: для презентацій — наратив, достатній навчальний зміст, приклади, навмисний візуальний підхід і фактична візуальна перевірка; для методичних матеріалів — повні інструкції, входи, результати, процедура, приклади/шаблони, критерії, правила подання/захисту та механізми перевірки? [Completeness, Gap]
-   - Чи визначено докази, які мають бути перевірені в кінцевому артефакті перед схваленням, публікацією та зміною статусу? [Traceability, Measurability]
-   - Чи забороняють вимоги вважати сам факт створення файла, ненульовий readback, правильну папку або MIME-тип достатнім доказом готовності? [Clarity, Gap]
-   - Чи визначено поведінку за непроходження критерію: точний неповний статус, незакриті залежні задачі, перелік залишкової роботи й окреме прийняття викладачем навмисно неповної публікації? [Exception Flow, Recovery]
+   **Mandatory coverage of teaching-artifact readiness**:
+   - Are the target audience, usage scenario, expected level of detail and lifecycle state defined for each artifact type? [Completeness]
+   - Are outline/skeleton/draft, substantively approved material, a technically published file and an artifact ready for teaching use kept distinct? [Clarity, Consistency]
+   - Are measurable criteria set for substantive completeness, pedagogical usability, alignment with learning outcomes/activities/assessment, and format and accessibility quality? [Measurability, Coverage]
+   - Is artifact-specific completeness defined: for presentations — narrative, sufficient teaching content, examples, an intentional visual approach and actual visual inspection; for exercise and laboratory guidance — complete instructions, inputs, outputs, procedure, examples/templates, criteria, submission/defence rules and checking mechanisms? [Completeness, Gap]
+   - Is the evidence defined that must be checked in the final artifact before approval, publication and a change of status? [Traceability, Measurability]
+   - Do the requirements forbid treating the mere creation of a file, a non-empty readback, the correct folder or MIME type as sufficient evidence of readiness? [Clarity, Gap]
+   - Is the behaviour on failing a criterion defined: the exact incomplete status, open dependent tasks, a list of remaining work and the educator's separate acceptance of an intentionally incomplete publication? [Exception Flow, Recovery]
 
-   **Обов’язкове покриття джерел**:
-   - Чи вимагають специфікація або план джерела для перевірних тверджень, визначень, статистики, стандартів, фактичних прикладів, даних, цитат, зображень, діаграм і адаптованих фрагментів? [Completeness, Gap]
-   - Чи визначено ієрархію авторитетності та перевагу первинних/офіційних джерел для нормативних, технічних, наукових і продукт-специфічних тверджень? [Clarity, Authority]
-   - Чи задано мінімальні метадані джерела: автор/організація, назва, стабільний URL/ID/шлях, версія або дата чинності/публікації та дата доступу для змінних онлайн-матеріалів? [Completeness, Traceability]
-   - Чи визначено зв’язок цитати або посилання з конкретним твердженням чи елементом, а не лише наявність загальної бібліографії? [Measurability, Traceability]
-   - Чи відмежовано авторитетні джерела вимог, рекомендовану літературу, ілюстративні джерела, оригінальні педагогічні конструкції та синтетичні приклади? [Clarity, Consistency]
-   - Чи визначено правила ліцензування й атрибуції стороннього тексту, даних, зображень і медіа? [Compliance, Gap]
-   - Чи забороняють вимоги вигадані, неперевірені, нерелевантні або механічно успадковані посилання, що не підтримують новий матеріал? [Integrity, Coverage]
-   - Чи визначено, що відсутнє, недоступне, застаріле або неоднозначне джерело блокує готовність відповідної частини артефакту або потребує явного прийняття обмеження викладачем? [Exception Flow, Authority]
+   **Mandatory coverage of sources**:
+   - Do the specification or plan require sources for verifiable claims, definitions, statistics, standards, factual examples, data, quotations, images, diagrams and adapted fragments? [Completeness, Gap]
+   - Are an authority hierarchy and a preference for primary/official sources defined for normative, technical, scientific and product-specific claims? [Clarity, Authority]
+   - Are minimum source metadata set: author/organisation, title, stable URL/ID/path, version or effective/publication date, and access date for changeable online material? [Completeness, Traceability]
+   - Is the link between a citation or reference and a specific claim or element defined, rather than only the presence of a general bibliography? [Measurability, Traceability]
+   - Are authoritative sources of requirements, recommended literature, illustrative sources, original pedagogical constructions and synthetic examples kept distinct? [Clarity, Consistency]
+   - Are licensing and attribution rules defined for third-party text, data, images and media, including the German copyright limits for teaching (UrhG § 60a)? [Compliance, Gap]
+   - Do the requirements forbid invented, unverified, irrelevant or mechanically inherited references that do not support the new material? [Integrity, Coverage]
+   - Is it defined that a missing, unavailable, outdated or ambiguous source blocks the readiness of the corresponding part of the artifact or requires the educator's explicit acceptance of the limitation? [Exception Flow, Authority]
 
-   **Обов’язкове покриття профілю освітнього компонента**:
-   - Чи визначено заклад, назву й код компонента, рівень/ступінь, галузь, спеціальність, ОП/ОПП, форму здобуття освіти, мову та статус компонента або наведено однозначні authoritative references?
-   - Чи визначено курс, номери й кількість семестрів, кредити ЄКТС, загальні години та розподіл навантаження?
-   - Чи перелічено застосовні форми освітнього процесу: навчальні заняття, самостійну роботу, практичну підготовку й контрольні заходи?
-   - Чи визначено наявність і години лекцій, лабораторних, практичних, семінарських, індивідуальних занять, консультацій та інших встановлених видів?
-   - Чи визначено компетентності, результати навчання, змістову послідовність, передумови, форми контролю, систему й критерії оцінювання?
-   - Чи визначено період дії, відповідальних осіб, структурний підрозділ, LMS, методи навчання, політики, комунікацію та джерела, коли вони застосовні?
-   - Для кількох семестрів: чи окремо й несуперечливо задано години, види занять, зміст, контроль, оцінювані роботи й максимальні бали кожного семестру?
-   - Для кожного поля: чи є конкретне значення, однозначне джерело або обґрунтована позначка `не застосовується`; чи позначено невідомі й суперечливі значення без AI-припущень?
+   **Mandatory coverage of the module profile**:
+   - Are the faculty, degree programme and degree, the applicable SPO and ABPO versions, the module title and number, the module coordinator, the module type and the language of instruction and examination defined, or are unambiguous authoritative references given?
+   - Are the semester of study, frequency of offer, number of semesters, ECTS credits, hours per credit, total workload and its split into contact hours and self-study defined?
+   - Are the applicable teaching formats (lecture, exercise, seminar, laboratory/practical, project, tutorial) and their hours (SWS) defined?
+   - Are the examination (*Prüfungsleistung*) form, scope and grading, ungraded coursework (*Studienleistung*), examination prerequisites (*Prüfungsvorleistung*), the grading scale and any announced points-to-grade conversion, the retake regime and the examiners defined?
+   - Are the PLOs supported, the MLOs (verbatim), the content sequence and the formal and recommended prerequisites defined?
+   - Are the period of validity, LMS, permitted aids and AI-use rules, disadvantage-compensation procedure, communication channels and literature defined where applicable?
+   - For several semesters or runs: are the hours, teaching formats, content, examination form and grading set separately and without contradiction for each?
+   - For each field: is there a concrete value, an unambiguous source or a justified `not applicable` mark; are unknown and contradictory values flagged without AI assumptions?
 
    **HOW TO WRITE CHECKLIST ITEMS - "Unit Tests for English"**:
 
@@ -218,7 +218,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - "Is 'prominent display' quantified with specific sizing/positioning?" [Clarity]
    - "Are hover state requirements consistent across all interactive elements?" [Consistency]
    - "Are keyboard navigation requirements defined for all interactive UI?" [Coverage]
-   - "Чи визначено резервну процедуру за недоступності авторитетного артефакта?" [Особливі випадки]
+   - "Is a fallback procedure defined for when an authoritative artifact is unavailable?" [Special Cases]
    - "Are loading states defined for asynchronous episode data?" [Completeness]
    - "Does the spec define visual hierarchy for competing UI elements?" [Clarity]
 
@@ -232,12 +232,12 @@ You **MUST** consider the user input before proceeding (if not empty).
 
    **EXAMPLES BY QUALITY DIMENSION**:
 
-   Нормативний профіль:
-   - "Чи визначено кількість семестрів і номери семестрів реалізації компонента? [Completeness, Gap]"
-   - "Чи розподілено години лекцій, лабораторних, практичних, семінарських, індивідуальних занять, консультацій і самостійної роботи за семестрами? [Coverage, Gap]"
-   - "Чи узгоджено назви видів занять між навчальним планом, силабусом і методичними матеріалами? [Consistency]"
-   - "Чи визначено форму контролю, оцінювані роботи й максимальні бали окремо для кожного семестру? [Completeness, Gap]"
-   - "Чи має кожна нормативно значуща характеристика значення, authoritative reference або обґрунтовану позначку `не застосовується`? [Traceability]"
+   Normative profile:
+   - "Are the number of semesters and the semesters in which the module runs defined? [Completeness, Gap]"
+   - "Are the hours of lectures, exercises, seminars, laboratory sessions, projects and self-study distributed by semester? [Coverage, Gap]"
+   - "Are the names of teaching formats consistent between the module handbook, the study plan and the teaching materials? [Consistency]"
+   - "Are the examination form, assessed work and grading defined separately for each semester or run? [Completeness, Gap]"
+   - "Does every normatively significant characteristic have a value, an authoritative reference or a justified `not applicable` mark? [Traceability]"
 
    Completeness:
    - "Are error handling requirements defined for all API failure modes? [Gap]"
@@ -259,9 +259,9 @@ You **MUST** consider the user input before proceeding (if not empty).
    - "Are requirements specified for partial data loading failures? [Coverage, Exception Flow]"
 
    Measurability:
-   - "Чи є вимоги до структури матеріалу вимірюваними й перевірними? [Критерії відповідності вимогам, Spec §IR-1]"
+   - "Are the requirements on the structure of the material measurable and verifiable? [Conformance Criteria, Spec §IR-1]"
    - "Can 'balanced visual weight' be objectively verified? [Measurability, Spec §IR-2]"
-   - "Чи можна об’єктивно відрізнити завершену презентацію від текстового каркаса за визначеними вимогами до змісту, прикладів, наративу, візуальної системи та перевірки макета? [Measurability, Gap]"
+   - "Can a finished presentation be objectively distinguished from a text skeleton by the defined requirements on content, examples, narrative, visual system and layout inspection? [Measurability, Gap]"
 
    **Scenario Classification & Coverage** (Requirements Quality Focus):
    - Check if requirements exist for: Primary, Alternate, Exception/Error, Recovery, Non-Functional scenarios
@@ -272,7 +272,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    **Traceability Requirements**:
    - MINIMUM: ≥80% of items MUST include at least one traceability reference
    - Each item should reference: spec section `[Spec §X.Y]`, or use markers: `[Gap]`, `[Ambiguity]`, `[Conflict]`, `[Assumption]`
-   - If no ID system exists: "Чи встановлено схему ID для вимог і критеріїв відповідності вимогам? [Traceability]"
+   - If no ID system exists: "Is an ID scheme established for requirements and conformance criteria? [Traceability]"
 
    **Surface & Resolve Issues** (Requirements Quality Problems):
    Ask questions about the requirements themselves:
@@ -285,7 +285,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    **Content Consolidation**:
    - Soft cap: If raw candidate items > 40, prioritize by risk/impact
    - Merge near-duplicates checking the same requirement aspect
-   - If >5 low-impact special cases, create one item: "Чи враховано особливі випадки X, Y, Z у вимогах? [Coverage]"
+   - If >5 low-impact special cases, create one item: "Are special cases X, Y, Z addressed in the requirements? [Coverage]"
 
    **🚫 ABSOLUTELY PROHIBITED** - These make it an implementation test, not a requirements test:
    - ❌ Any item starting with "Verify", "Test", "Confirm", "Check" + implementation behavior
@@ -300,7 +300,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - ✅ "Is [vague term] quantified/clarified with specific criteria?"
    - ✅ "Are requirements consistent between [section A] and [section B]?"
    - ✅ "Can [requirement] be objectively measured/verified?"
-   - ✅ "Чи враховано [особливі випадки] у вимогах?"
+   - ✅ "Are [special cases] addressed in the requirements?"
    - ✅ "Does the spec define [missing aspect]?"
 
 7. **Structure Reference**: Generate the checklist following the canonical template in `${CLAUDE_PLUGIN_ROOT}/templates/checklist-template.md` for title, meta section, category headings, and ID formatting. If template is unavailable, use: H1 title, purpose/created meta lines, `##` category sections containing `- [ ] CHK### <requirement item>` lines with globally incrementing IDs starting at CHK001.
@@ -315,30 +315,30 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Sample Items by Focus Area
 
-All focus areas are written into the single `checklists/requirements.md`, section `## Якість вимог`; a focus area is a group of items, never a separate file.
+All focus areas are written into the single `checklists/requirements.md`, section `## Requirement quality`; a focus area is a group of items, never a separate file.
 
-**Профіль освітнього компонента**
+**Module profile**
 
-- "Чи визначено форму семестрового контролю окремо для кожного семестру? [Completeness, Spec §Профіль]"
-- "Чи має кожна характеристика профілю значення, посилання на авторитетне джерело або позначку «не застосовується» з обґрунтуванням? [Completeness]"
-- "Чи зафіксовано суперечності між ОП, навчальним планом і силабусом разом із власником рішення? [Consistency, Gap]"
+- "Is the examination form defined separately for each semester or run? [Completeness, Spec §Profile]"
+- "Does every profile characteristic have a value, a reference to an authoritative source or a "not applicable" mark with justification? [Completeness]"
+- "Are contradictions between the SPO, the module handbook and the semester announcements recorded together with the owner of the decision? [Consistency, Gap]"
 
-**Результати навчання та узгодження**
+**Learning outcomes and alignment**
 
-- "Чи відтворено ПРН дослівно за матрицею ОП і чи має кожен ДРН трасування щонайменше до одного ПРН? [Traceability]"
-- "Чи визначено для кожного ДРН навчальну активність і спосіб отримання свідчень досягнення? [Coverage]"
+- "Are the MLOs reproduced verbatim from the module description, and does every DLO trace to at least one MLO? [Traceability]"
+- "Is a learning activity and a means of obtaining evidence of attainment defined for each DLO? [Coverage]"
 
-**Оцінювання**
+**Assessment**
 
-- "Чи сформульовано критерії оцінювання кожного виду роботи вимірюваними ознаками? [Measurability, Spec §IR-…]"
-- "Чи відмежовано критерії відповідності вимогам `CC-###` від критеріїв оцінювання здобувачів? [Clarity]"
-- "Чи визначено вимоги до зіставності варіантів завдання? [Completeness, Gap]"
+- "Are the assessment criteria for each type of work formulated as measurable indicators, and is the conversion to the German grade scale the one announced by the examiner? [Measurability, Spec §IR-…]"
+- "Are the conformance criteria `CC-###` kept apart from the criteria for assessing learners? [Clarity]"
+- "Are requirements on the comparability of assignment variants defined? [Completeness, Gap]"
 
-**ШІ, нагляд і дані**
+**AI, oversight and data**
 
-- "Чи визначено глибину інтеграції ШІ, режим людського нагляду та точку рішення для кожного ризикового результату? [Completeness]"
-- "Чи визначено у вимогах дії за недоступності авторитетного артефакта або зовнішньої системи? [Edge Case, Gap]"
-- "Чи заборонено у вимогах копіювання робіт, оцінок і персональних даних здобувачів до репозиторію? [Coverage]"
+- "Are the depth of AI integration, the human-oversight mode and the decision point defined for every risky output? [Completeness]"
+- "Do the requirements define what to do when an authoritative artifact or external system is unavailable? [Edge Case, Gap]"
+- "Do the requirements forbid copying learners' work, grades and personal data into the repository (GDPR)? [Coverage]"
 
 ## Anti-Examples: What NOT To Do
 
